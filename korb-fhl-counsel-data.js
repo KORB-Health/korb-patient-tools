@@ -51,11 +51,18 @@
    Gateway/Peak add-on is unchanged. Every "never a Foundation option" line is
    gone. Both keys are one agent, so they share ONE formulary row - see
    FORMULARY_ROW - rather than printing GHK-Cu twice.
+
+   2026-11-30 (v1.2): TB-500, EPITALON AND THYMOSIN ALPHA-1 ARE NOT RETIRED,
+   Don's decision. They were only left out of the first launch, and adding them
+   back is decided. They move from "Not currently offered" to a new section,
+   "Decided, not yet available", with its own approved patient answer, until
+   each is built into korb-dosing-data.js. AOD-9604 and troches stay not offered.
+   "Epithalon" is now spelled Epitalon, as in the HHS policy and the Apex deck.
    ============================================================================ */
 var KORB_FHL_COUNSEL = {
   meta: {
-    version: '1.1',
-    updated: '2026-10-13',
+    version: '1.2',
+    updated: '2026-11-30',
     source: 'KORB Provider Peptide QA Counseling Guide.docx (2026-07-04), corrected'
   },
 
@@ -66,19 +73,28 @@ var KORB_FHL_COUNSEL = {
       "doc:fhlcounsel": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-21",
-        "fingerprint": "fp-caede2b3-16443",
-        "covers": "15317 characters, 30 headings",
+        "date": "2026-11-30",
+        "fingerprint": "fp-e7c700d8-16847",
+        "covers": "15692 characters, 31 headings",
         "attests": "Reviewed this provider document as rendered - the program structure, the agent positioning, every question and answer, the regulatory language, the safety, contraindication, documentation and escalation lists, and the approved and forbidden wording - and approve it for use by the provider team.",
-        "note": "Re-signed 2026-11-21 on Don's instruction in chat (\"Re-sign the FH&L Peptide Q&A and Counseling Guide\"). The rendered page was compared with the one signed 2026-10-13 (commit b5a42c7) and the ONLY difference is the live version line: korb-dosing-data.js v2.15 to v2.19 and korb-pharmacies.js v1.7 to v1.17. Every question, answer and language list is word for word what Don signed. Clinical and compliance review, as before. RE-FINGERPRINTED the same day, no new reading: at Don's request artifact-signoff.js stopped reading the live version line (.live), so the fingerprint was taken again over the same wording without that line (was fp-3b362f9e-16566 over 15440 characters; the 123 removed are the version line).",
+        "note": "Re-signed 2026-11-30 on Don's instruction in chat (\"Push and re-sign\"), after he reviewed the before and after of v1.2 in chat. The only change from the 2026-11-21 signature: TB-500, Epitalon and Thymosin Alpha-1 move from \"Not currently offered\" to a new section, \"Decided, not yet available\", with its own approved patient answer (\"That therapy is planned for the program but is not available yet...\"); Epithalon is respelled Epitalon. AOD-9604 and troches stay not offered. Every other question, answer and language list is unchanged. Clinical and compliance review, as before.",
         "superseded": {
           "signedBy": "Donald Stevenson, PA-C",
           "role": "Director of Clinical Operations and Lead Provider",
-          "date": "2026-10-13",
-          "fingerprint": "fp-dd790679-16565",
-          "covers": "15439 characters, 30 headings",
+          "date": "2026-11-21",
+          "fingerprint": "fp-caede2b3-16443",
+          "covers": "15317 characters, 30 headings",
           "attests": "Reviewed this provider document as rendered - the program structure, the agent positioning, every question and answer, the regulatory language, the safety, contraindication, documentation and escalation lists, and the approved and forbidden wording - and approve it for use by the provider team.",
-          "note": "First signature, 2026-10-13, after GHK-Cu joined Foundation (four Foundation agents, one GHK-Cu formulary row, the two-regimen answer, partner-only tier prices). Don read it on screen and said \"approved\". This is both the clinical and the compliance review: Don confirmed 2026-10-13 that he is compliance for this document, so no separate review of questions 4 to 7 or the language lists is pending."
+          "note": "Re-signed 2026-11-21 on Don's instruction in chat (\"Re-sign the FH&L Peptide Q&A and Counseling Guide\"). The rendered page was compared with the one signed 2026-10-13 (commit b5a42c7) and the ONLY difference is the live version line: korb-dosing-data.js v2.15 to v2.19 and korb-pharmacies.js v1.7 to v1.17. Every question, answer and language list is word for word what Don signed. Clinical and compliance review, as before. RE-FINGERPRINTED the same day, no new reading: at Don's request artifact-signoff.js stopped reading the live version line (.live), so the fingerprint was taken again over the same wording without that line (was fp-3b362f9e-16566 over 15440 characters; the 123 removed are the version line).",
+          "superseded": {
+            "signedBy": "Donald Stevenson, PA-C",
+            "role": "Director of Clinical Operations and Lead Provider",
+            "date": "2026-10-13",
+            "fingerprint": "fp-dd790679-16565",
+            "covers": "15439 characters, 30 headings",
+            "attests": "Reviewed this provider document as rendered - the program structure, the agent positioning, every question and answer, the regulatory language, the safety, contraindication, documentation and escalation lists, and the approved and forbidden wording - and approve it for use by the provider team.",
+            "note": "First signature, 2026-10-13, after GHK-Cu joined Foundation (four Foundation agents, one GHK-Cu formulary row, the two-regimen answer, partner-only tier prices). Don read it on screen and said \"approved\". This is both the clinical and the compliance review: Don confirmed 2026-10-13 that he is compliance for this document, so no separate review of questions 4 to 7 or the language lists is pending."
+          }
         }
       }
     }
@@ -140,10 +156,18 @@ var KORB_FHL_COUNSEL = {
       }
     },
 
-    notOffered: ['TB-500', 'AOD-9604', 'Epithalon', 'Thymosin Alpha-1',
-                 'Troches or sublingual formats'],
+    notOffered: ['AOD-9604', 'Troches or sublingual formats'],
     notOfferedAnswer:
       '"That therapy is not part of KORB\'s current active peptide formulary. The ' +
+      'provider can discuss current program options during your visit."',
+
+    /* Decided to add back, not yet built into a program (Don, 2026-11-30). They
+       were only left out of the first launch, never retired. Until each has
+       doses, a pharmacy and a program slot in korb-dosing-data.js, providers do
+       not prescribe or quote them. */
+    plannedAgents: ['TB-500', 'Epitalon', 'Thymosin Alpha-1'],
+    plannedAnswer:
+      '"That therapy is planned for the program but is not available yet. The ' +
       'provider can discuss current program options during your visit."',
 
     cycle: [
@@ -485,6 +509,11 @@ var KORB_FHL_COUNSEL = {
           body: ['Do not reference these as active options.'],
           bullets: C.notOffered,
           callouts: ['If a patient asks about one of these, the approved answer is: ' + C.notOfferedAnswer] },
+        { id: 'planned', heading: 'Decided, not yet available', render: 'bullets',
+          body: ['These are being added back. They were left out of the first launch, not retired. ' +
+                 'Until each one is built into a program, do not prescribe or quote it.'],
+          bullets: C.plannedAgents,
+          callouts: ['If a patient asks about one of these, the approved answer is: ' + C.plannedAnswer] },
         { id: 'cycle', heading: 'Cycle structure', render: 'bullets',
           bullets: C.cycle, callouts: [C.cycleWhy] },
         { id: 'qa', heading: 'Provider Q&A', render: 'qa',
