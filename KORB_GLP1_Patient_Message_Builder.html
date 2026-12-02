@@ -28,6 +28,16 @@
       cancel-and-rewrite rule: the FarmaKeio prescription is cancelled and a new
       one written rather than renewed (Don, 2026-10-25).
 
+  CHANGING PHARMACY, ANY DIRECTION (Don, 2026-12-02). The second mode was
+    Moving from FarmaKeio. Premier lost Virginia and Mississippi, so Ops asked
+    for "switching from Premier", and Don asked for all three pharmacies each
+    way. The provider picks the pharmacy the patient is at NOW; where they go
+    is still the state's one pharmacy, never a choice. Rules are
+    KORB_GLP1.pharmacySwitch, which hands FarmaKeio products to
+    farmakeioConversion unchanged, so a FarmaKeio conversion writes exactly
+    what it wrote before. ?mode=convert still opens this mode at FarmaKeio;
+    ?mode=convert&from=premier (or belmar) opens it at that pharmacy.
+
   Nothing clinical is typed here. Routing is KORB_GLP1.states.routeTo, the
   conversion is KORB_GLP1.farmakeioConversion, the Tebra entry is the dose
   record through korb-rx-block.js, and the patient links are
@@ -134,7 +144,7 @@ a{color:var(--navy)}
       <div class="steplbl">2. What is this prescription?</div>
       <div class="seg two" id="mode" role="radiogroup" aria-label="Prescription type">
         <button type="button" data-mode="new" role="radio" aria-checked="true" class="on">New prescription or dose change<span>Any patient at Premier or Belmar</span></button>
-        <button type="button" data-mode="convert" role="radio" aria-checked="false">Moving from FarmaKeio<span>Converts the dose to the new pharmacy</span></button>
+        <button type="button" data-mode="convert" role="radio" aria-checked="false">Changing pharmacy<span>From FarmaKeio, Premier or Belmar. Converts the dose</span></button>
       </div>
     </div>
   </div>
@@ -156,15 +166,22 @@ a{color:var(--navy)}
     </div>
   </div>
 
-  <!-- MOVING FROM FARMAKEIO -->
+  <!-- CHANGING PHARMACY: FARMAKEIO, PREMIER OR BELMAR TO THE STATE'S PHARMACY -->
   <div class="panel hide" id="convPanel">
-    <div class="grid">
-      <div class="f"><label for="med">3. FarmaKeio medication</label><select id="med"><option value="">Select...</option></select></div>
-      <div class="f"><label for="dose">4. FarmaKeio dose</label><select id="dose" disabled><option value="">Select medication first</option></select></div>
-      <div class="f"><label for="sup">5. New program length</label><select id="sup" disabled><option value="">-</option></select></div>
+    <div class="steplbl">3. Pharmacy the patient is at now</div>
+    <div class="seg" id="fromph" role="radiogroup" aria-label="Current pharmacy">
+      <button type="button" data-from="farmakeio" role="radio" aria-checked="true" class="on">FarmaKeio<span>&nbsp;</span></button>
+      <button type="button" data-from="premier" role="radio" aria-checked="false">Premier<span>&nbsp;</span></button>
+      <button type="button" data-from="belmar" role="radio" aria-checked="false">Belmar<span>&nbsp;</span></button>
+    </div>
+    <p class="stephint" id="fromHint">The new pharmacy is always the one for the patient's state.</p>
+    <div class="grid" style="margin-top:14px">
+      <div class="f"><label for="med" id="medLbl">4. Current medication</label><select id="med"><option value="">Select...</option></select></div>
+      <div class="f"><label for="dose" id="doseLbl">5. Current dose</label><select id="dose" disabled><option value="">Select medication first</option></select></div>
+      <div class="f"><label for="sup">6. New program length</label><select id="sup" disabled><option value="">-</option></select></div>
     </div>
     <div class="stepwrap">
-      <div class="steplbl">6. Dose at conversion</div>
+      <div class="steplbl">7. Dose at conversion</div>
       <div class="seg" id="seg" role="radiogroup" aria-label="Dose at conversion">
         <button type="button" data-step="-1" role="radio" aria-checked="false" disabled>One step lower<span>-</span></button>
         <button type="button" data-step="0" role="radio" aria-checked="true" class="on" disabled>Equivalent<span>-</span></button>
@@ -186,7 +203,7 @@ a{color:var(--navy)}
 </div>
 
 <script src="korb-pharmacies.js?v=5b9ac047"></script>
-<script src="korb-glp1-data.js?v=55fb59e2"></script>
+<script src="korb-glp1-data.js?v=c0b0caa1"></script>
 <script src="korb-rx-block.js?v=c20c31df"></script>
 <script>
 (function(){
@@ -273,13 +290,28 @@ a{color:var(--navy)}
   (G.states.korbActive || []).slice().sort().forEach(function(s){
     var o = document.createElement('option'); o.value = s; o.textContent = s + ' - ' + P.stateName(s); $('st').appendChild(o);
   });
-  C.rules.forEach(function(r){
-    var p = G.products[r.from], o = document.createElement('option');
-    o.value = r.from; o.textContent = drugName(p) + (isOral(p) ? ' (oral)' : ' (injection)'); $('med').appendChild(o);
-  });
-
+  var S = G.pharmacySwitch;
+  var shortPh = function(k){ return S.shortName(k); };
   var mode = /[?&]mode=convert\b/.test(location.search) ? 'convert' : 'new';
   var chosenSup = 'supply4', chosenStep = 0, chosenVit = 'b12';
+  var fromPh = ((location.search.match(/[?&]from=(premier|belmar|farmakeio)\b/) || [])[1]) || 'farmakeio';
+
+  /* The medications a patient can be on at the pharmacy they are leaving.
+     FarmaKeio keeps its list as before (drug and form); Premier names the
+     additive, because B-12, B-6 and glycine are separate products there. */
+  function fillFromMeds(){
+    var sel = $('med'), keep = sel.value;
+    var list = S.productsAt(fromPh).filter(function(p){ return !(fromPh === 'farmakeio' && p.key === 'farmakeio_oral_sema_ar'); });
+    sel.innerHTML = '<option value="">Select...</option>' + list.map(function(p){
+      var lbl = fromPh === 'farmakeio' ? drugName(p) + (isOral(p) ? ' (oral)' : ' (injection)')
+              : shortLabel(p) + (isOral(p) ? '' : ' (injection)');
+      return '<option value="' + p.key + '">' + esc(lbl) + '</option>';
+    }).join('');
+    if (list.some(function(p){ return p.key === keep; })) sel.value = keep;
+    $('medLbl').textContent = '4. ' + shortPh(fromPh) + ' medication';
+    $('doseLbl').textContent = '5. ' + shortPh(fromPh) + ' dose';
+  }
+  fillFromMeds();
 
   /* wk = program length in weeks, so the page can say how many vials are in the
      box (Don, 2026-11-25). The page works without it and then lists every length. */
@@ -326,7 +358,14 @@ a{color:var(--navy)}
   }
 
   /* ---------- the Tebra rule, Don 2026-10-25 ---------- */
-  function tebraRule(ph){
+  function tebraRule(ph, from){
+    /* Any pharmacy to any other (2026-12-02): the same cancel-and-rewrite, since
+       a renewal in Tebra goes back to the pharmacy it was written to. The
+       FarmaKeio favorites and billing lines are FarmaKeio's alone. */
+    if (from && from !== 'farmakeio') {
+      return '<div class="alert warn"><strong>In Tebra:</strong> cancel the ' + esc(shortPh(from)) + ' prescription and write a new one to ' + esc(ph) +
+        ' from the entry below, rather than renewing it, since a renewal goes back to ' + esc(shortPh(from)) + '.</div>';
+    }
     /* Worded softly on purpose (Don, 2026-10-25): KORB no longer uses FarmaKeio
        for GLP-1 because of LegitScript, not because FarmaKeio cannot fill. */
     return '<div class="alert warn"><strong>In Tebra:</strong> cancel the FarmaKeio prescription and write a new one to ' + esc(ph) +
@@ -491,7 +530,7 @@ a{color:var(--navy)}
       (sup === 'supply12' ? '<div class="alert warn"><strong>12-week supply.</strong> The patient must start within 5 days of delivery; the beyond-use date leaves no room. Use 8-week for anyone who cannot start promptly.</div>' : '') +
       (function(){ var xs = G.states.b6ExceptionFor(st); return xs && xs.noOption && !isOral(prod) ? '<div class="alert info"><strong>No B-6 in ' + esc(P.stateName(st)) + '.</strong> ' + esc(xs.noOption) + '</div>' : ''; })() +
       (byException ? b6ExceptionNote(st, exc.avoids) : prod.pharmacy === 'farmakeio' ? arkansasNote(st)
-        : '<div class="alert info"><strong>Changing pharmacy from FarmaKeio?</strong> Use "Moving from FarmaKeio" above instead, so the dose converts.</div>') +
+        : '<div class="alert info"><strong>Moving the patient from another pharmacy?</strong> Use "Changing pharmacy" above instead, so the dose converts.</div>') +
       '</div>';
     if (rec){
       h += '<div class="panel"><h2>Tebra prescription</h2><p class="sub">Send to ' + esc(ph) + '. Same fields as the ' + esc(drug) + ' monograph.</p>' + pharmAddress(prod.pharmacy) +
@@ -538,8 +577,15 @@ a{color:var(--navy)}
     var ph = phName(c.pharmacy), drug = drugName(c.toProduct);
     var f = c.fromDose, t = c.toDose;
     var fu = f.units !== undefined ? ' (' + f.units + ' units)' : '', tu = t.units !== undefined ? ' (' + t.units + ' units)' : '';
+    /* The pharmacy being left. FarmaKeio texts below are word for word what
+       they were before 2026-12-02; only the name is a variable. */
+    var from = c.fromPharmacy || 'farmakeio', isFK = from === 'farmakeio', fn = shortPh(from);
     var ruleText = { sameStep: 'same step on the new dose ladder', nearestLower: 'nearest lower dose on the new ladder', sameDose: 'same dose' }[c.rule];
     if (c.rule === 'sameDose' && c.fromDose.mg !== c.toDose.mg) ruleText = 'lowest dose available, ' + c.fromDose.dose + ' is no longer made';
+    if (c.fit === 'capped') ruleText = 'highest dose ' + ph + ' makes; it has no step matching ' + c.fromDose.dose;
+    if (c.fit === 'raised') ruleText = 'lowest dose ' + ph + ' makes, above the current ' + c.fromDose.dose;
+    var why = isFK ? 'KORB has phased out FarmaKeio for GLP-1; ' + ph + ' is the pharmacy for ' + P.stateName(st) + '.'
+                   : ph + ' is the GLP-1 pharmacy for ' + P.stateName(st) + '.';
     var unitsNote = '';
     if (!oral){
       if (f.units === t.units && f.mg !== t.mg) unitsNote = 'Units stay at ' + t.units + ', but the new medication is a different strength, so ' + t.units + ' units is now ' + t.dose + ' (was ' + f.dose + ').';
@@ -549,22 +595,23 @@ a{color:var(--navy)}
       var os = String((f.rx||{}).ptInstructions||''), ns = String((t.rx||{}).ptInstructions||'');
       if (os && ns && os.toUpperCase() !== ns.toUpperCase()) unitsNote = (f.mg === t.mg ? 'Same dose, different directions: ' : 'New directions: ') + ns.toLowerCase();
     }
-    var b12 = !oral && /B-?12|cobalamin/i.test(c.toProduct.additive || '');
-    var summary = today() + ': GLP-1 pharmacy changed FarmaKeio to ' + ph + ' (FarmaKeio phased out for GLP-1). ' +
-      drug + ' ' + f.dose + fu + ' converted to ' + shortLabel(c.toProduct) + ' ' +
+    /* The red-pink line only when the colour is new to the patient. */
+    var b12 = !oral && /B-?12|cobalamin/i.test(c.toProduct.additive || '') && !/B-?12|cobalamin/i.test(c.fromProduct.additive || '');
+    var summary = today() + ': GLP-1 pharmacy changed ' + fn + ' to ' + ph + (isFK ? ' (FarmaKeio phased out for GLP-1). ' : ' (' + ph + ' is the GLP-1 pharmacy for ' + st + '). ') +
+      (isFK ? drug : shortLabel(c.fromProduct)) + ' ' + f.dose + fu + ' converted to ' + shortLabel(c.toProduct) + ' ' +
       (c.step ? e.dose + eu + ' (' + ruleText + '), then ' + stepWord + ' one step to ' + t.dose + tu + '.'
               : t.dose + tu + ', ' + ruleText + '.');
     var plan = [
-      'Pharmacy change: FarmaKeio to ' + ph + '. KORB has phased out FarmaKeio for GLP-1; ' + ph + ' is the pharmacy for ' + P.stateName(st) + '.',
-      'FarmaKeio GLP-1 prescription cancelled in Tebra. New Rx written to ' + ph + ' (not a renewal): ' + (rec ? rec.name : shortLabel(c.toProduct) + ' ' + t.dose) + '. ' + (t.drugFormulation || '') + '.',
-      'Dose: FarmaKeio ' + f.dose + fu + ' converts to ' + ph + ' ' + e.dose + eu + ' (' + ruleText + ', per KORB conversion rule).',
+      'Pharmacy change: ' + fn + ' to ' + ph + '. ' + why,
+      fn + ' GLP-1 prescription cancelled in Tebra. New Rx written to ' + ph + ' (not a renewal): ' + (rec ? rec.name : shortLabel(c.toProduct) + ' ' + t.dose) + '. ' + (t.drugFormulation || '') + '.',
+      'Dose: ' + fn + ' ' + f.dose + fu + ' converts to ' + ph + ' ' + e.dose + eu + ' (' + ruleText + ', per KORB conversion rule).',
       c.step ? 'Dose adjusted at conversion: ' + stepWord + ' one step to ' + t.dose + tu + '. Reason: [' +
         (c.step > 0 ? 'tolerating current dose, ready to titrate' : 'side effects') + ' - document].' : null,
       unitsNote ? 'Patient instructed: ' + unitsNote : null,
       b12 ? 'Patient told the new medication is red or pink from the vitamin B-12, which is expected.' : null,
       high ? C.highDose.plan : null,
       sup === 'supply12' ? '12-week supply: patient counseled to start within 5 days of delivery.' : null,
-      'Patient counseled to finish current FarmaKeio supply first using FarmaKeio instructions, then start the new ' + ph + ' medication at the new dose and units.',
+      'Patient counseled to finish current ' + fn + ' supply first using ' + fn + ' instructions, then start the new ' + ph + ' medication at the new dose and units.',
       'Portal message sent with link to the patient dosing page. Patient to contact KORB with questions.'
     ].filter(Boolean).map(function(l){ return '- ' + l; }).join('\n');
     /* ONE PORTAL MESSAGE, ALWAYS (Don, 2026-11-10). With a step chosen the
@@ -573,29 +620,30 @@ a{color:var(--navy)}
        page behind the link carries the full text, including C.highDose.patient.
        The longest case (semaglutide 2.5 mg one step up, B-12, 12 weeks) must
        stay under 1000: KORB_MSG_SELFCHECK fails it otherwise. */
-    var msg = 'Hi,\n\nYour next GLP-1 prescription will come from ' + ph + ' instead of FarmaKeio.\n\n' +
+    var msg = 'Hi,\n\nYour next GLP-1 prescription will come from ' + ph + ' instead of ' + fn + '.\n\n' +
       (oral ? (f.mg === t.mg ? 'Your dose stays ' + t.dose + ' a day.' : 'Your new dose is ' + t.dose + ' a day. The ' + f.dose + ' is no longer made, so this is the lowest dose available.') : 'Your new dose is ' + t.dose + ' once a week, which is ' + t.units + ' units on your syringe.') +
       (oral ? (unitsNote ? ' How you take it has changed, so please follow the new directions.' : '')
             : (f.units === t.units && f.mg === t.mg ? ' Same dose, same units as now.'
                : f.units === t.units ? ' Same units, but the new medication is a different strength, so ' + t.units + ' units is now ' + t.dose + '.'
                                    : ' The new medication is a different strength, so the units differ from the ' + f.units + ' you draw now. The mg is your dose.') +
                (t.units > 100 ? ' This dose takes two syringes: 100 units, then ' + (t.units - 100) + ' units.' : '')) +
+      (c.fit && !c.step ? ' This is the closest dose ' + ph + ' makes.' : '') +
       (c.step ? ' Your provider also moved your dose one step ' + (c.step > 0 ? 'up' : 'down') + '.' : '') +
       (b12 ? ' It is red or pink from the vitamin B-12, which is normal.' : '') +
       (high ? '\n\nHIGHER DOSE: follow your provider\'s instructions for this dose. Unsure? Contact KORB before your next injection.' : '') +
       (C.glycineVialNote && C.glycineVialNote(c.toProduct.key, t, 'message') ? ' ' + C.glycineVialNote(c.toProduct.key, t, 'message') : '') +
       (sup === 'supply12' ? '\n\n12-week supply: start your first dose within 5 days of delivery.' : '') +
       '\n\nYour instructions' + (oral ? '' : ' and syringe picture') + ' (copy and paste into your browser):\n\n' + withWeeks(c.patientLink, sup) +
-      '\n\nFinish your FarmaKeio supply first, at your current FarmaKeio dose. Then start ' + ph + ' with the new instructions. Questions? Reply here.';
+      '\n\nFinish your ' + fn + ' supply first, at your current ' + fn + ' dose. Then start ' + ph + ' with the new instructions. Questions? Reply here.';
     return { summary: ascii(summary), plan: ascii(plan), msg: ascii(msg), rec: rec, unitsNote: unitsNote, high: high, ruleText: ruleText, stepWord: stepWord, eu: eu, fu: fu, tu: tu };
   }
 
   function renderConvert(st, route){
     var from = $('med').value, ds = $('dose').value, out = $('out');
-    var b6rule = C.ruleFor(from) && C.ruleFor(from).b6;
-    var b6ok = !!(route && route.pharmacy === 'premier' && b6rule);
-    paintVit('c', b6ok, b6ok ? G.products[b6rule.premier] : null);
-    if (!from || !ds){ fillSupply($('sup'), null); paintSeg(null); out.innerHTML = '<div class="panel empty">Pick the current FarmaKeio medication and dose.</div>'; return; }
+    var fam = from ? S.familyOf(from) : null;
+    var b6ok = !!(route && fam && fam.b6 && fam.b6[route.pharmacy]);
+    paintVit('c', b6ok, b6ok ? G.products[fam.b6[route.pharmacy]] : null);
+    if (!from || !ds){ fillSupply($('sup'), null); paintSeg(null); out.innerHTML = '<div class="panel empty">Pick the current ' + esc(shortPh(fromPh)) + ' medication and dose.</div>'; return; }
     /* B-6 exception: a FarmaKeio patient in a Belmar state who cannot have the
        Belmar additive stays on FarmaKeio. Said before the conversion, so the
        provider decides which applies before reading the new prescription. */
@@ -603,11 +651,20 @@ a{color:var(--navy)}
     if (xs && xs.drugs) for (var dk in xs.drugs) if (xs.drugs[dk].to === from)
       stayNote = '<div class="alert warn"><strong>Can this patient have ' + esc(xs.drugs[dk].avoids) + '?</strong> If not (a documented allergy, or a documented reaction to it), ' +
         'they stay on FarmaKeio under the B-6 exception: renew the FarmaKeio prescription and put the reason in the plan. If they can, convert to Belmar below.</div>';
+    /* A Premier B-6 patient moving to a Belmar state (2026-12-02). Belmar has
+       no B-6; if they are on B-6 because they cannot have the Belmar additive,
+       the B-6 exception sends them to FarmaKeio instead. */
+    var fp = G.products[from];
+    if (xs && xs.drugs && fp.pharmacy !== 'farmakeio' && /B-?6|pyridox/i.test(fp.additive || ''))
+      for (var dk2 in xs.drugs) if (dk2 === fp.drug)
+        stayNote = '<div class="alert warn"><strong>Belmar has no B-6.</strong> If this patient is on B-6 because they cannot have ' + esc(xs.drugs[dk2].avoids) +
+          ' (a documented allergy, or a documented reaction to it), do not convert to Belmar: use "New prescription or dose change" with B-6 by exception, which goes to FarmaKeio. If they can have ' +
+          esc(xs.drugs[dk2].avoids) + ', convert to Belmar below.</div>';
     var opt = { b6: b6ok && chosenVit === 'b6' };
-    paintSeg(function(step){ return C.convert(from, ds, st, { b6: opt.b6, step: step }); });
-    var c = C.convert(from, ds, st, { b6: opt.b6, step: chosenStep });
-    if (c.stays){ out.innerHTML = '<div class="panel">' + arkansasNote(st) + '<div class="alert info"><strong>No conversion.</strong> ' + esc(c.error) +
-      ' Use "New prescription or dose change" above for the Tebra entry, plan and portal message.</div></div>'; return; }
+    paintSeg(function(step){ return S.convert(from, ds, st, { b6: opt.b6, step: step }); });
+    var c = S.convert(from, ds, st, { b6: opt.b6, step: chosenStep });
+    if (c.stays){ out.innerHTML = '<div class="panel">' + (c.fromPharmacy === 'farmakeio' ? arkansasNote(st) : '') + '<div class="alert info"><strong>No conversion.</strong> ' + esc(c.error) +
+      (c.fromPharmacy === 'farmakeio' ? ' Use "New prescription or dose change" above for the Tebra entry, plan and portal message.' : '') + '</div></div>'; return; }
     if (c.error){ out.innerHTML = '<div class="panel"><div class="alert err"><strong>Cannot convert.</strong> ' + esc(c.error) + '</div></div>'; return; }
     fillSupply($('sup'), c.toProduct);
     var oral = isOral(c.toProduct), sup = $('sup').value || 'rx';
@@ -615,12 +672,14 @@ a{color:var(--navy)}
     var ph = phName(c.pharmacy), drug = drugName(c.toProduct), f = c.fromDose, t = c.toDose, e = c.equivDose;
 
     var h = (stayNote ? '<div class="panel">' + stayNote + '</div>' : '') + '<div class="panel"><div class="move">' +
-      '<div class="side"><div class="k">Now, FarmaKeio</div><div class="v">' + esc(f.dose) + esc(T.fu) + '</div><div class="s">' + esc(G.products[from].label.replace(/\s*\(RETIRED\)\s*$/,'')) + '</div></div>' +
+      '<div class="side"><div class="k">Now, ' + esc(shortPh(c.fromPharmacy || 'farmakeio')) + '</div><div class="v">' + esc(f.dose) + esc(T.fu) + '</div><div class="s">' + esc(G.products[from].label.replace(/\s*\(RETIRED\)\s*$/,'')) + '</div></div>' +
       '<div class="arrow">&rarr;</div>' +
       '<div class="side now"><div class="k">Convert to, ' + esc(ph) + '</div><div class="v">' + esc(t.dose) + esc(T.tu) + '</div><div class="s">' + esc(c.toProduct.label) +
         (c.step ? '<br><strong>' + (c.step > 0 ? 'One step higher' : 'One step lower') + '</strong> than the equivalent ' + esc(e.dose) + esc(T.eu) : '') + '</div></div></div>' +
       '<div class="alert info"><strong>Dose rule:</strong> ' + esc(T.ruleText) + ', equivalent ' + esc(e.dose) + esc(T.eu) + '.' + (c.step ? ' <strong>Provider ' + T.stepWord + ' one step to ' + esc(t.dose) + '.</strong>' : '') + '</div>' +
-      tebraRule(ph) +
+      fitNote(c) +
+      tebraRule(ph, c.fromPharmacy) +
+      (c.pharmacy === 'farmakeio' && c.fromPharmacy !== 'farmakeio' ? arkansasNote(st) : '') +
       (T.unitsNote ? '<div class="alert warn"><strong>Tell the patient:</strong> ' + esc(T.unitsNote) + '</div>' : '') +
       (T.high ? '<div class="alert warn"><strong>' + esc(t.dose) + ' is a higher dose.</strong> ' + esc(C.highDose.provider) + '</div>' : '') +
       (sup === 'supply12' ? '<div class="alert warn"><strong>12-week supply.</strong> The patient must start within 5 days of delivery. Use 8-week for anyone who cannot start promptly.</div>' : '') +
@@ -636,6 +695,23 @@ a{color:var(--navy)}
     h += msgBoxes('convert', T.msg);
     h += '<div class="panel"><a href="' + esc(withWeeks(c.patientLink, $('sup').value)) + '" target="_blank" rel="noopener">Preview the patient page</a></div>';
     out.innerHTML = h;
+  }
+
+  /* Where the new ladder does not line up (2026-12-02). capped and raised are
+     the ends of a ladder; a large drop is nearest-lower landing well under the
+     current dose because the next step up is above it (Premier tirzepatide
+     4 mg to Belmar 2.5 mg, Belmar 12.5 mg to Premier 8.5 mg). Nothing is
+     changed for the provider: the one-step buttons are how they act on it. */
+  function fitNote(c){
+    var f = c.fromDose, e = c.equivDose, up = c.toProduct.doses[c.toProduct.doses.indexOf(e) + 1];
+    if (c.fit === 'capped') return '<div class="alert err"><strong>Dose reduced.</strong> ' + esc(phName(c.pharmacy)) + ' makes nothing above ' + esc(e.dose) +
+      ', so the patient on ' + esc(f.dose) + ' converts to its highest dose. Consider tirzepatide or a brand option if this reduction is not acceptable.</div>';
+    if (c.fit === 'raised') return '<div class="alert warn"><strong>Dose slightly higher.</strong> ' + esc(phName(c.pharmacy)) + ' makes nothing below ' + esc(e.dose) +
+      ', so the patient on ' + esc(f.dose) + ' converts to its lowest dose.</div>';
+    if (!isOral(c.toProduct) && e.mg < f.mg * 0.8) return '<div class="alert warn"><strong>Large step down.</strong> The nearest lower dose, ' + esc(e.dose) + ', is ' +
+      Math.round((1 - e.mg / f.mg) * 100) + '% below the current ' + esc(f.dose) + '.' +
+      (up ? ' One step higher is ' + esc(up.dose) + ' (' + Math.round((up.mg / f.mg - 1) * 100) + '% above). Choose with the buttons above.' : '') + '</div>';
+    return '';
   }
 
   /* DOSE AT CONVERSION. Equivalent by default; one step either way on the new
@@ -665,6 +741,15 @@ a{color:var(--navy)}
     });
     $('newPanel').classList.toggle('hide', mode !== 'new');
     $('convPanel').classList.toggle('hide', mode !== 'convert');
+    /* The pharmacy the patient is at now. The state's own pharmacy says so,
+       since there is nothing to convert from it. */
+    [].forEach.call(document.querySelectorAll('#fromph button'), function(b){
+      var k = b.getAttribute('data-from'), on = k === fromPh;
+      b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.querySelector('span').textContent = route && route.pharmacy === k ? "This state's pharmacy" : ' ';
+    });
+    $('fromHint').textContent = route ? 'Moving to ' + phName(route.pharmacy) + ', the GLP-1 pharmacy for ' + P.stateName(st) + '. The new pharmacy is always the one for the state.'
+                                      : "The new pharmacy is always the one for the patient's state.";
     $('sendto').innerHTML = route ? '<div class="sendto"><span>Send to</span><strong>' + esc(phName(route.pharmacy)) + '</strong><span>' + esc(cap(String(route.basis || ''))) + '. Only this pharmacy is offered below.</span></div>' : '';
     fillNewMeds(route);
     if (!st){ $('out').innerHTML = '<div class="panel empty">Pick a state.</div>'; return; }
@@ -674,6 +759,11 @@ a{color:var(--navy)}
   $('mode').addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
     mode = b.getAttribute('data-mode'); chosenStep = 0; render();
+  });
+  $('fromph').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    fromPh = b.getAttribute('data-from'); chosenStep = 0;
+    $('med').value = ''; fillFromMeds(); fillDoses(); render();
   });
   $('seg').addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b || b.disabled) return;
@@ -765,6 +855,39 @@ a{color:var(--navy)}
                 var T = convertTexts(c, probe[ph], k);
                 checkMsg('convert ' + r.from + ' ' + d.dose + ' to ' + ph + (b6 ? ' B-6' : '') + (step ? ' step ' + step : '') + ' ' + k, T.msg);
                 if (/undefined|NaN|null/.test(T.msg + T.plan)) problems.push('convert ' + r.from + ' ' + d.dose + ' ' + k + ': undefined in text');
+              });
+            });
+          });
+        });
+      });
+    });
+    /* Premier and Belmar to every other pharmacy (2026-12-02), every step,
+       B-6 where offered. Arkansas is the FarmaKeio probe. A pharmacy that does
+       not make the form (oral) is a refusal the page shows, not a failure. */
+    var probe3 = { premier: 'TX', belmar: 'VA', farmakeio: 'AR' };
+    ['premier', 'belmar'].forEach(function(from){
+      S.productsAt(from).forEach(function(fp){
+        var fam = S.familyOf(fp.key);
+        fp.doses.forEach(function(d){
+          Object.keys(probe3).forEach(function(ph){
+            if (ph === from) {
+              if (!S.convert(fp.key, d.dose, probe3[ph], {}).stays) problems.push('switch ' + fp.key + ' to own pharmacy did not stay');
+              return;
+            }
+            [false, true].forEach(function(b6){
+              if (b6 && !(fam.b6 && fam.b6[ph])) return;
+              [0, -1, 1].forEach(function(step){
+                var c = S.convert(fp.key, d.dose, probe3[ph], { b6: b6, step: step });
+                if (c.error) { if (!step && !c.notMade) problems.push('switch ' + fp.key + ' ' + d.dose + ' to ' + ph + ': ' + c.error); return; }
+                (isOral(c.toProduct) ? ['rx'] : SUP.map(function(o){ return o[0]; }).filter(function(k){ return c.toDose[k]; })).forEach(function(k){
+                  n++;
+                  var T = convertTexts(c, probe3[ph], k);
+                  var lbl = 'switch ' + fp.key + ' ' + d.dose + ' to ' + ph + (b6 ? ' B-6' : '') + (step ? ' step ' + step : '') + ' ' + k;
+                  checkMsg(lbl, T.msg);
+                  if (/undefined|NaN|null/.test(T.msg + T.plan + T.summary)) problems.push(lbl + ': undefined in text');
+                  if (/FarmaKeio/.test(T.msg + T.plan + T.summary) && ph !== 'farmakeio') problems.push(lbl + ': names FarmaKeio');
+                  if (c.patientLink.indexOf('&from=' + fp.key) === -1) problems.push(lbl + ': link does not carry from');
+                });
               });
             });
           });

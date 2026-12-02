@@ -864,7 +864,7 @@ var KORB_GLP1 = {
 
 
   meta: {
-    version: '2.45',
+    version: '2.46',
     created: '2026-08-06',
     lastUpdated: '2026-11-25',
     owner: 'Director of Clinical Operations',
@@ -884,6 +884,7 @@ var KORB_GLP1 = {
       'Zepbound_and_Oral_Wegovy'
     ],
     changelog: [
+      '2026-12-02 (v2.46): ANY PHARMACY TO ANY PHARMACY (Don, 2 Dec, after Ops asked for a switching-from-Premier button: Premier lost Virginia and Mississippi). New pharmacySwitch converts a GLP-1 prescription from FarmaKeio, Premier or Belmar to the one pharmacy for the state, by the FarmaKeio rules of 2026-10-22 applied to every pair: same step for semaglutide, nearest lower for tirzepatide, same dose for oral. Off the end of a ladder it lands on the highest (capped) or lowest (raised) dose the new pharmacy makes and flags it. FarmaKeio products are handed to farmakeioConversion unchanged. medPage switchExpect and vitaminChanged take {oldPharmacy} and {oldAdditive} instead of the word FarmaKeio; FarmaKeio links render exactly as before. Read by KORB_GLP1_Patient_Message_Builder.html and korb-med-page.js (&from=). Rules not yet confirmed by Don. No dose, product, price or code change.',
       '2026-11-25 (v2.45): GREENWICH RETIRED IN EVERY PROGRAM. NO GLP-1 ROUTING, DOSE, PRICE OR CODE CHANGE. Greenwich Rx issued a voluntary nationwide recall of its compounded sterile products on 2026-11-20 and KORB sends nothing to Greenwich in any program from 2026-11-25 (Don Stevenson, PA-C; korb-pharmacies.js v1.18). Greenwich GLP-1 was already retired on 2026-09-11, so nothing here routes differently. The Greenwich record statusNote, shipsToNote and last note no longer say it remains a peptide pharmacy, and the California routing note no longer names it.',
       '2026-11-21 (v2.44): B-12 SYRINGE COLOUR (Don, 21 Nov). medPage.b12Colour gains syringe (#D6336C) and plain (#00B2C3). The medication pages and the Dose Guide fill the syringe drawing red-pink for any product whose additive names B-12 (Premier semaglutide, glycine semaglutide and tirzepatide, Belmar semaglutide) and teal for the rest, including the FarmaKeio Before syringe on a conversion. Drawing only: no patient wording changed. Don Stevenson, PA-C.',
       '2026-11-19 (v2.43): GLYCINE TWO-VIAL WORDING FOR PATIENTS (Don, 19 Nov). Glycine semaglutide comes in 1 mL vials only, so at 4.5 mg every dose uses two vials and the patient keeps the half vial, and at 6 mg every dose uses two full vials. The provider reference already said so (PREMIER-GLYCINE-45-SPLIT-VIAL); the patient medication page and the portal messages did not. New glycineVials text and glycineVialNote(), read by korb-med-page.js and KORB_GLP1_Patient_Message_Builder.html. No dose, product or price change. Don Stevenson, PA-C.',
@@ -7360,6 +7361,10 @@ var KORB_GLP1 = {
     if (KORB_GLP1.farmakeioConversion) {
       KORB_GLP1.farmakeioConversion.check().forEach(function (p) { problems.push(p); });
     }
+    /* Premier, Belmar and FarmaKeio in every direction (2026-12-02). */
+    if (KORB_GLP1.pharmacySwitch) {
+      KORB_GLP1.pharmacySwitch.check().forEach(function (p) { problems.push(p); });
+    }
 
     /* ARKANSAS IS THE ONLY FARMAKEIO STATE (Don, 2026-10-28). Belmar cannot be
        paid for Arkansas; nowhere else goes back to FarmaKeio. */
@@ -7851,6 +7856,178 @@ KORB_GLP1.farmakeioConversion = {
   }
 };
 
+/* ANY PHARMACY TO ANY PHARMACY (Don, 2026-12-02). FarmaKeio, Premier and
+   Belmar in every direction, for the GLP-1 prescription tool. Asked for by
+   Ops: Premier lost Virginia and Mississippi, so Premier patients there move
+   to Belmar, and a patient who moves state, or a state Premier gets back,
+   needs the same conversion the other way.
+
+   The destination is ALWAYS the state's one pharmacy (routeTo). Nothing here
+   lets a provider pick a pharmacy the state does not route to: the provider
+   says where the patient IS, and the state says where they go.
+
+   FarmaKeio products with a farmakeioConversion rule are handed to it
+   unchanged, so every FarmaKeio conversion, its link and the signed patient
+   pages render exactly as before. Everything else uses the same rules Don set
+   for FarmaKeio on 2026-10-22, by drug:
+     semaglutide injection  same step on the new ladder
+     tirzepatide injection  nearest lower dose on the new ladder
+     oral                   same dose, or no conversion
+   Two ends of a ladder have no match, and both are flagged to the provider
+   rather than refused, because the patient has to move either way:
+     capped  same step does not exist (Premier semaglutide 4.5 or 6 mg has no
+             Belmar or FarmaKeio step): the highest dose the new pharmacy makes.
+     raised  nothing lower exists (Premier tirzepatide 2 mg): the lowest dose
+             the new pharmacy makes, which is above the current dose.
+   Oral has no fallback: Belmar makes 1 mg only, so Premier 5 to 20 mg Dots
+   cannot move to Belmar by tablet, and oral tirzepatide is Premier only.
+   STATUS: built 2026-12-02, rules not yet confirmed by Don. */
+KORB_GLP1.pharmacySwitch = {
+  requestedBy: 'Don Stevenson',
+  requestedOn: '2026-12-02',
+  families: [
+    { drug: 'semaglutide', oral: false, rule: 'sameStep',
+      at: { farmakeio: ['farmakeio_sema'], premier: ['premier_sema', 'premier_sema_b6', 'premier_sema_glycine'], belmar: ['belmar_sema'] },
+      to: { farmakeio: 'farmakeio_sema', premier: 'premier_sema', belmar: 'belmar_sema' },
+      b6: { premier: 'premier_sema_b6' } },
+    { drug: 'tirzepatide', oral: false, rule: 'nearestLower',
+      at: { farmakeio: ['farmakeio_tirz'], premier: ['premier_tirz', 'premier_tirz_b6'], belmar: ['belmar_tirz'] },
+      to: { farmakeio: 'farmakeio_tirz', premier: 'premier_tirz', belmar: 'belmar_tirz' },
+      b6: { premier: 'premier_tirz_b6' } },
+    { drug: 'semaglutide', oral: true, rule: 'sameDose',
+      at: { farmakeio: ['farmakeio_oral_sema', 'farmakeio_oral_sema_ar'], premier: ['premier_oral_sema'], belmar: ['belmar_oral_sema'] },
+      to: { farmakeio: 'farmakeio_oral_sema_ar', premier: 'premier_oral_sema', belmar: 'belmar_oral_sema' } },
+    { drug: 'tirzepatide', oral: true, rule: 'sameDose',
+      at: { premier: ['premier_oral_tirz'] },
+      to: { premier: 'premier_oral_tirz' } }
+  ],
+
+  familyOf: function (key) {
+    return this.families.filter(function (f) {
+      return Object.keys(f.at).some(function (ph) { return f.at[ph].indexOf(key) !== -1; });
+    })[0] || null;
+  },
+
+  /* What a patient can be on now at one pharmacy, for the tool's list. */
+  productsAt: function (pharmacy) {
+    var out = [];
+    this.families.forEach(function (f) {
+      (f.at[pharmacy] || []).forEach(function (k) { if (KORB_GLP1.products[k]) out.push(KORB_GLP1.products[k]); });
+    });
+    return out;
+  },
+
+  shortName: function (pharmacy) {
+    return ((KORB_GLP1.pharmacies[pharmacy] || {}).name || pharmacy).replace(/\s+Pharmacy$/, '');
+  },
+
+  pick: function (rule, fromProd, fromDose, toProd) {
+    var t = toProd.doses;
+    if (rule === 'sameStep') {
+      var i = fromProd.doses.indexOf(fromDose);
+      if (i < 0) return null;
+      return i < t.length ? { dose: t[i] } : { dose: t[t.length - 1], fit: 'capped' };
+    }
+    if (rule === 'nearestLower') {
+      var best = null;
+      t.forEach(function (d) { if (d.mg <= fromDose.mg && (!best || d.mg > best.mg)) best = d; });
+      return best ? { dose: best } : { dose: t[0], fit: 'raised' };
+    }
+    if (rule === 'sameDose') {
+      var same = t.filter(function (d) { return d.mg === fromDose.mg; })[0];
+      return same ? { dose: same } : null;
+    }
+    return null;
+  },
+
+  /* fromKey: the product the patient is on now, at any pharmacy. doseStr: its
+     dose. state: two-letter code. opts.b6, opts.step as in farmakeioConversion.
+     Same result shape as farmakeioConversion.convert, plus fromPharmacy and
+     fit ('capped', 'raised' or undefined). notMade: true when the new pharmacy
+     does not make this form or dose at all. */
+  convert: function (fromKey, doseStr, state, opts) {
+    opts = opts || {};
+    var FK = KORB_GLP1.farmakeioConversion;
+    var fromProd = KORB_GLP1.products[fromKey];
+    if (!fromProd) return { error: 'Unknown medication ' + fromKey + '.' };
+    if (fromProd.pharmacy === 'farmakeio' && FK && FK.ruleFor(fromKey)) {
+      var c0 = FK.convert(fromKey, doseStr, state, opts);
+      c0.fromPharmacy = 'farmakeio';
+      return c0;
+    }
+    var fam = this.familyOf(fromKey);
+    if (!fam) return { error: 'No conversion rule for ' + fromProd.label + '.' };
+    var fromDose = fromProd.doses.filter(function (d) { return d.dose === doseStr; })[0];
+    if (!fromDose) return { error: fromProd.label + ' has no ' + doseStr + '.' };
+    var route = KORB_GLP1.states.routeTo(state);
+    if (!route) return { error: 'No GLP-1 route for ' + state + '.' };
+    var ph = route.pharmacy, from = fromProd.pharmacy;
+    var phNm = (KORB_GLP1.pharmacies[ph] || {}).name || ph;
+    if (ph === from) {
+      return { stays: true, fromPharmacy: from, error: phNm + ' is already the GLP-1 pharmacy for ' + state + '. Nothing to convert: use New prescription or dose change.' };
+    }
+    var key = (opts.b6 && fam.b6 && fam.b6[ph]) || fam.to[ph];
+    if (!key) return { notMade: true, fromPharmacy: from, error: phNm + ' does not make ' + (fam.oral ? 'oral ' : '') + fam.drug + '. Choose another medication under New prescription or dose change, or a brand option.' };
+    var toProd = KORB_GLP1.products[key];
+    var got = this.pick(fam.rule, fromProd, fromDose, toProd);
+    if (!got) return { notMade: true, fromPharmacy: from, error: phNm + ' does not make ' + fam.drug + ' tablets at ' + doseStr + ' (it makes ' +
+      toProd.doses.map(function (d) { return d.dose; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') +
+      '). Choose another medication under New prescription or dose change, or a brand option.' };
+    var equivDose = got.dose;
+    var step = opts.step === 1 ? 1 : opts.step === -1 ? -1 : 0;
+    var ei = toProd.doses.indexOf(equivDose);
+    var toDose = toProd.doses[ei + step];
+    if (!toDose) return { error: 'There is no dose one step ' + (step > 0 ? 'above ' : 'below ') + equivDose.dose + ' at ' + phNm + '.' };
+    var page = FK.patientPages[key];
+    var n = function (s) { return String(s).replace(/\s*\(.*\)\s*$/, '').replace(/\s*mg$/i, ''); };
+    return {
+      rule: fam.rule, fit: got.fit, state: state, pharmacy: ph, route: route, fromPharmacy: from,
+      b6Requested: !!opts.b6, b6Available: !!(fam.b6 && fam.b6[ph]),
+      fromProduct: fromProd, fromDose: fromDose,
+      toProduct: toProd, toDose: toDose, equivDose: equivDose, step: step,
+      canStepDown: ei > 0, canStepUp: ei < toProd.doses.length - 1,
+      /* &from= tells the patient page which product the patient is leaving,
+         so it names that pharmacy instead of FarmaKeio. A product key, nothing
+         about the patient. */
+      patientLink: page ? FK.siteBase + page + '?dose=' + encodeURIComponent(n(toDose.dose)) +
+        '&was=' + encodeURIComponent(n(fromDose.dose)) + '&from=' + encodeURIComponent(fromKey) : null
+    };
+  },
+
+  /* Every dose of every product at every pharmacy, to each of the other two.
+     A conversion must land on a product with a patient page; nearest lower
+     never moves up unless flagged raised; same step never moves down unless
+     flagged capped; the only refusals allowed are notMade (oral). */
+  check: function () {
+    var self = this, problems = [];
+    var probe = { premier: 'TX', belmar: 'CA', farmakeio: 'AR' };
+    this.families.forEach(function (f) {
+      Object.keys(f.at).forEach(function (from) {
+        f.at[from].forEach(function (k) {
+          var p = KORB_GLP1.products[k];
+          if (!p) { problems.push('switch: ' + k + ' is missing'); return; }
+          p.doses.forEach(function (d) {
+            Object.keys(probe).forEach(function (ph) {
+              [false, true].forEach(function (b6) {
+                if (b6 && !(f.b6 && f.b6[ph])) return;
+                var c = self.convert(k, d.dose, probe[ph], { b6: b6 });
+                if (ph === from) { if (!c.stays && !(c.error && p.retired)) problems.push('switch: ' + k + ' ' + d.dose + ' to its own pharmacy did not stay'); return; }
+                if (c.stays) { problems.push('switch: ' + k + ' ' + d.dose + ' to ' + ph + ' stayed'); return; }
+                if (c.error) { if (!c.notMade) problems.push('switch: ' + k + ' ' + d.dose + ' to ' + ph + ': ' + c.error); return; }
+                if (!c.patientLink) problems.push('switch: no patient page for ' + c.toProduct.key);
+                if (c.toProduct.pharmacy !== ph) problems.push('switch: ' + k + ' to ' + ph + ' landed at ' + c.toProduct.pharmacy);
+                if (c.rule === 'nearestLower' && c.toDose.mg > d.mg && c.fit !== 'raised') problems.push('switch: ' + k + ' ' + d.dose + ' moves UP to ' + c.toDose.dose);
+                if (c.rule === 'sameStep' && c.toDose.mg < d.mg * 0.8 && c.fit !== 'capped') problems.push('switch: ' + k + ' ' + d.dose + ' drops to ' + c.toDose.dose + ' unflagged');
+              });
+            });
+          });
+        });
+      });
+    });
+    return problems;
+  }
+};
+
 /* PATIENT MEDICATION PAGE WORDING: why the pharmacy changed, what to expect,
    what the added vitamin is for, and the 12-week start window. Read by
    korb-med-page.js. Drafted 2026-10-25 and approved as drafted by Don the
@@ -7879,17 +8056,17 @@ KORB_GLP1.medPage = {
   /* Shown only with ?was=. `injection` for vials, `oral` for tablets. */
   switchExpect: {
     injection: [
-      'Your new vial will look different from your FarmaKeio vial, and the label will be from {pharmacy}.',
+      'Your new vial will look different from your {oldPharmacy} vial, and the label will be from {pharmacy}.',
       'Most patients notice no difference in how the medication works. Because it is made differently, some notice mild nausea again for the first week or two. Smaller, lower-fat meals usually help.',
       'If your dose was set a little lower to match the new strength, you may notice your appetite come back slightly. Tell your provider at your next visit rather than changing your dose yourself.'
     ],
     oral: [
-      'Your new tablets and label will be from {pharmacy}, and they may look different from your FarmaKeio tablets.',
+      'Your new tablets and label will be from {pharmacy}, and they may look different from your {oldPharmacy} tablets.',
       'Most patients notice no difference in how the medication works. Some notice mild nausea again for the first week or two.'
     ],
     /* Shown when the vitamin changes, which is every FarmaKeio injectable
        patient moving to B-12 or L-carnitine: all FarmaKeio GLP-1 was B-6. */
-    vitaminChanged: 'Your FarmaKeio medication had vitamin B-6 added. Your new medication has {additive} instead. See What is in your vial below.'
+    vitaminChanged: 'Your {oldPharmacy} medication had {oldAdditive} added. Your new medication has {additive} instead. See What is in your vial below.'
   },
 
   /* STRENGTH, NOT UNITS (Don, 2026-11-09). Patients moving from FarmaKeio read

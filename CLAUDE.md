@@ -156,6 +156,21 @@ shows "No add-ons in Arkansas for now" until KORB decides on FarmaKeio add-ons.
   behind the link carries the full text. Each message has a fixed, generic
   portal subject (`SUBJECT`: no drug or dose, since a subject can show in the
   patient's notification email).
+  **The second mode is "Changing pharmacy", any direction** (Don, 2026-12-02,
+  after Ops asked for "switching from Premier": Premier lost VA and MS). The
+  provider picks the pharmacy the patient is at now (FarmaKeio, Premier,
+  Belmar); the destination is still the state's one pharmacy. Rules are
+  `KORB_GLP1.pharmacySwitch`: FarmaKeio products go to `farmakeioConversion`
+  unchanged (all 213 FarmaKeio cases checked identical against the previous
+  build), everything else uses the same rules by drug (same step semaglutide,
+  nearest lower tirzepatide, same dose oral). Off a ladder end it lands on the
+  highest (`capped`) or lowest (`raised`) dose and says so; a nearest-lower
+  drop over 20% shows a "Large step down" note naming the step up. Oral Dots
+  above 1 mg and oral tirzepatide cannot go to Belmar or FarmaKeio. Patient
+  links carry `&from=<product key>` so `korb-med-page.js` names the pharmacy
+  being left; without it a link reads as FarmaKeio exactly as before, so no
+  medication page signature moved. The `&from=` renders are NOT in the sign-off
+  probe. `?mode=convert&from=premier` opens the mode at Premier.
   `KORB_GLP1_FarmaKeio_Conversion.html` is now a REDIRECT to it with
   `?mode=convert`, because that URL was handed out. Do not restore content there.
 - **Tebra: cancel and rewrite, never renew** (Don, 2026-10-25). A renewal goes

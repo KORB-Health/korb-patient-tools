@@ -86,7 +86,16 @@
 
   /* The FarmaKeio product this one replaces, for the "what changed" box. */
   var conv = G.farmakeioConversion, fromProd = null, was = null;
-  if (conv && qs.was) {
+  /* &from= names the product the patient is leaving, at any pharmacy (Don,
+     2026-12-02: Premier to Belmar and every other direction). Accepted only
+     for the same drug and form. Without it the link is a FarmaKeio one, read
+     exactly as before. */
+  var fq = qs.from && G.products[qs.from];
+  if (fq && qs.was && fq.drug === P.drug && fq.pharmacy !== P.pharmacy &&
+      !(fq.doses[0] && fq.doses[0].units !== undefined) === oral) {
+    fromProd = fq;
+    was = fromProd.doses.filter(function (d) { return num(d) === qs.was; })[0] || null;
+  } else if (conv && qs.was) {
     conv.rules.forEach(function (r) {
       var hit = Object.keys(r.to).some(function (k) { return r.to[k] === KEY; }) ||
                 Object.keys(r.b6 || {}).some(function (k) { return r.b6[k] === KEY; });
@@ -94,6 +103,18 @@
     });
     if (fromProd) was = fromProd.doses.filter(function (d) { return num(d) === qs.was; })[0] || null;
   }
+  /* The pharmacy and additive being left, as the switch wording names them. */
+  var oldName = fromProd ? ((G.pharmacies[fromProd.pharmacy] || {}).name || fromProd.pharmacy).replace(/\s+Pharmacy$/, '') : 'FarmaKeio';
+  var oldAdds = [];
+  if (fromProd) {
+    if (/B-?6|pyridox/i.test(fromProd.additive || '')) oldAdds.push('vitamin B-6');
+    if (/B-?12|cobalamin/i.test(fromProd.additive || '')) oldAdds.push('vitamin B-12');
+    if (/carn/i.test(fromProd.additive || '')) oldAdds.push('L-carnitine');
+    if (/glycine/i.test(fromProd.additive || '')) oldAdds.push('glycine');
+  }
+  var oldAddName = oldAdds.join(' and ') || 'vitamin B-6';
+  var oldHadB12 = oldAdds.indexOf('vitamin B-12') !== -1;
+  var beforeHex = oldHadB12 && BC.syringe ? BC.syringe : plainHex;
 
   document.title = 'Your ' + drug + (oral ? ' (oral)' : '') + ' from ' + pharmacy + ' | KORB Health';
   var h = '';
@@ -108,7 +129,8 @@
     host.innerHTML = h;
     document.getElementById('kmpDose').addEventListener('change', function (e) {
       if (!e.target.value) return;
-      var q = '?dose=' + encodeURIComponent(e.target.value) + (qs.was ? '&was=' + encodeURIComponent(qs.was) : '');
+      var q = '?dose=' + encodeURIComponent(e.target.value) + (qs.was ? '&was=' + encodeURIComponent(qs.was) : '') +
+              (qs.was && qs.from ? '&from=' + encodeURIComponent(qs.from) : '');
       location.search = q;
     });
     return;
@@ -154,11 +176,11 @@
          directions differ, because that is the mistake a patient would make. */
       var oldSig = String((was.rx || {}).ptInstructions || '').toUpperCase();
       var newSig = String((dose.rx || {}).ptInstructions || '').toUpperCase();
-      h += '<div class="kmp-box amber"><strong>Switching from FarmaKeio.</strong> Finish your FarmaKeio supply first, then start your new tablets. ' +
+      h += '<div class="kmp-box amber"><strong>Switching from ' + esc(oldName) + '.</strong> Finish your ' + esc(oldName) + ' supply first, then start your new tablets. ' +
            (was.mg === dose.mg ? 'Your dose stays ' + esc(dose.dose) + ' a day. '
                                : 'Your new dose is ' + esc(dose.dose) + ' a day. The ' + esc(was.dose) + ' is no longer made, so this is the lowest dose available. ') +
            (oldSig && newSig && oldSig !== newSig
-             ? '<p><strong>How you take it has changed.</strong> Follow the directions above and on your new label, not your old FarmaKeio directions.</p>'
+             ? '<p><strong>How you take it has changed.</strong> Follow the directions above and on your new label, not your old ' + esc(oldName) + ' directions.</p>'
              : 'Your new tablets may look different, so follow the directions on your new label.') + '</div>';
     } else {
       /* STRENGTH, NOT JUST UNITS (Don, 2026-11-09). Patients read fewer units
@@ -183,26 +205,27 @@
         sfill(dose.mg > was.mg ? SW.doseUp : dose.mg < was.mg ? SW.doseDown : SW.doseSame),
         sfill(SW.rule)
       ] : [];
-      h += '<div class="kmp-box amber"><strong>Switching from FarmaKeio? Read this first.</strong>' +
+      h += '<div class="kmp-box amber"><strong>Switching from ' + esc(oldName) + '? Read this first.</strong>' +
            '<table class="kmp-cmp"><tr><th></th><th>Strength</th><th>Dose</th><th>Draw to</th></tr>' +
-           '<tr><td>Before, FarmaKeio</td><td>' + esc(perMl(sOld)) + '</td><td>' + esc(was.dose) + '</td><td>' + esc(was.units) + ' units</td></tr>' +
+           '<tr><td>Before, ' + esc(oldName) + '</td><td>' + esc(perMl(sOld)) + '</td><td>' + esc(was.dose) + '</td><td>' + esc(was.units) + ' units</td></tr>' +
            '<tr class="now"><td>Now, ' + esc(pharmacy) + '</td><td>' + esc(perMl(sNew)) + '</td><td>' + esc(dose.dose) + '</td><td>' + esc(dose.units) + ' units</td></tr></table>' +
            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0">' +
              /* Never grey (Don, 2026-11-09): grey fill at the drawing's light
                 opacity read as an empty syringe. Since 2026-11-21 (Don) the new
                 side is red-pink when it carries B-12, so the patient sees the
                 change; FarmaKeio was B-6 and stays teal. Labels say which is which. */
-             syr('Before, FarmaKeio', was, plainHex) + syr('Now, ' + pharmacy, dose, fillHex) + '</div>' +
+             syr('Before, ' + oldName, was, beforeHex) + syr('Now, ' + pharmacy, dose, fillHex) + '</div>' +
            why.map(function (t, i) { return '<p>' + (i === why.length - 1 ? '<strong>' + esc(t) + '</strong>' : esc(t)) + '</p>'; }).join('') +
            (same ? '' : '<p><strong>Your number of units has changed.</strong> Draw to ' + esc(dose.units) + ' units, not your old ' + esc(was.units) + '.</p>') +
-           '<p><strong>Finish your FarmaKeio supply first</strong>, using your FarmaKeio instructions. Then start your new ' + esc(pharmacy) + ' medication at the units on this page. Do not use these instructions with a FarmaKeio vial.</p></div>';
+           '<p><strong>Finish your ' + esc(oldName) + ' supply first</strong>, using your ' + esc(oldName) + ' instructions. Then start your new ' + esc(pharmacy) + ' medication at the units on this page. Do not use these instructions with a ' + esc(oldName) + ' vial.</p></div>';
     }
   }
 
   /* 2b. WHY, and what to expect from the switch. Wording in KORB_GLP1.medPage. */
   var M = G.medPage || null;
   var fill = function (s) {
-    return String(s).replace(/\{pharmacy\}/g, pharmacy).replace(/\{additive\}/g, addName).replace(/\{drug\}/g, P.drug);
+    return String(s).replace(/\{pharmacy\}/g, pharmacy).replace(/\{additive\}/g, addName).replace(/\{drug\}/g, P.drug)
+      .replace(/\{oldPharmacy\}/g, oldName).replace(/\{oldAdditive\}/g, oldAddName);
   };
   if (was && M) {
     h += '<h2>Why your pharmacy changed</h2>' + M.switchWhy.map(function (p) { return '<p>' + esc(fill(p)) + '</p>'; }).join('');
@@ -211,7 +234,7 @@
       return oral || i !== M.switchExpect.injection.length - 1 || dose.mg < was.mg;
     });
     if (!oral && fromProd && fromProd.additive !== P.additive && addName) {
-      if (hasB12 && M.b12Colour) sx.unshift(M.b12Colour.switchLine);
+      if (hasB12 && !oldHadB12 && M.b12Colour) sx.unshift(M.b12Colour.switchLine);
       sx.unshift(M.switchExpect.vitaminChanged);
     }
     h += '<h2>What to expect from the switch</h2><ul>' + sx.map(function (p) { return '<li>' + esc(fill(p)) + '</li>'; }).join('') + '</ul>';
