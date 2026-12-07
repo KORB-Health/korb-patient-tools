@@ -258,7 +258,7 @@
 
 <!-- korb-pharmacies.js MUST load first: korb-glp1-data.js takes its
      pharmacy footprints from it at load, and throws on routing without it. -->
-<script src="korb-pharmacies.js?v=8553954a"></script>
+<script src="korb-pharmacies.js?v=3b55fb7a"></script>
 <!-- korb-charges.js carries the prices. It must load BEFORE the data file:
      this page calls billingFor and reads pricing.* directly, and without it
      every price is null - a blank where a number belongs, not an error. -->
@@ -799,6 +799,8 @@ function renderRx(p){
     brandRows.push({ l:'Allow Substitution', v:'Leave checked' });
     if (p.pharmacyAddress) brandRows.push({ l:'Pharmacy', v:p.pharmacyAddress });
     else brandRows.push({ l:'Pharmacy', v:(K.pharmacies[S.pharmacy] || {}).name || '' });
+    var phx = (typeof KORB_PHARMACIES !== 'undefined' && KORB_PHARMACIES.pharmacies) ? KORB_PHARMACIES.pharmacies[p.pharmacy] : null;
+    if (phx && phx.tebraSearch) brandRows.push({ l:'Finding it in Tebra', v:phx.tebraSearch });
     if (disp && disp.use) brandRows.push({ l:'When to use this', v:disp.use });
     brandRows.push({ l:'Billing', v:'Patient pays the pharmacy directly. KORB bills the $' +
                      K.pricing.brandName.prescriptionVisitFee + ' visit fee only (' +

@@ -1048,7 +1048,12 @@ function sectionBrandRules(doc) {
          esc(PH.address1) + '<br>' +
          esc(PH.cityStateZip || '') +
          (PH.phone ? '<br>' + esc(PH.phone) : '') +
-         '</p></div>';
+         (PH.ncpdp ? '<br>NCPDP ' + esc(PH.ncpdp) : '') +
+         '</p>' +
+         /* How to find it in Tebra, from the pharmacy layer (Don, 2026-12-07:
+            Novocare is hidden while EPCS Certified is ticked). */
+         (PH.tebraSearch ? '<p><strong>Finding it in Tebra:</strong> ' + esc(PH.tebraSearch) + '</p>' : '') +
+         '</div>';
   }
 
   if (R.patientResponsibility) h += '<div class="callout warn"><p>' + esc(R.patientResponsibility) + '</p></div>';
