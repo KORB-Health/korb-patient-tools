@@ -108,13 +108,14 @@
 
 var KORB_PHARMACIES = {
   meta: {
-    version: "1.19",
+    version: "1.20",
     created: "2026-09-11",
-    updated: "2026-11-27",
+    updated: "2026-12-07",
     owner: "Director of Clinical Operations",
     derivedFrom: "korb-glp1-data.js v2.15",
     note: "Products live in the per-program files. This file holds pharmacies and states only.",
     changelog: [
+      "2026-12-07 (v1.20): NOVOCARE MOVED TO BOISE. Don Stevenson, PA-C, 2026-12-07: brand Wegovy prescriptions sent to the Orlando listing (now 'NovoCare Legacy' in Tebra, CoAssist Pharmacy) were being bounced to an unrelated compounding pharmacy. Novo's prescriber page (novocare.com/hcp/delivery.html, read 2026-12-07) names Lifefill I, LLC d/b/a Novocare as the prescribe-to pharmacy: 12639 W Explorer Dr, Ste 125, Boise, ID 83713, phone (866) 898-9368, fax (855) 251-0222, NCPDP 1311961, NPI 1225959968. dispensingName, address1, cityStateZip and phone updated; fax, ncpdp, npi and a doNotUse note added. Do not send to NovoCare Legacy.",
       "2026-11-27 (v1.19): FARMAKEIO ADD-ONS ON HOLD; NO ADD-ONS IN ARKANSAS. Don Stevenson, PA-C, 2026-11-27: FarmaKeio is used for Arkansas semaglutide and tirzepatide injections, and it is the only pharmacy that ships to Arkansas; nothing for Arkansas goes to Premier, Belmar or any other pharmacy. FarmaKeio add-ons stay out until KORB decides on them, so farmakeio.programs.addons is retired and statesFor('farmakeio', 'addons') is empty. KORB_Optimization_Products.html drops the Arkansas FarmaKeio checkbox and shows no add-ons for Arkansas. FarmaKeio GLP-1 in Arkansas is unchanged. WOMEN'S HEALTH IN ARKANSAS, same day (Don): local pharmacy only. belmar.programs.womens excludes AR, and korb-womens-data.js routes Arkansas to the patient's own pharmacy for commercial products; no compounded hormones in Arkansas until KORB says otherwise.",
       "2026-11-25 (v1.18): GREENWICH RETIRED IN EVERY PROGRAM. Greenwich Rx issued a voluntary nationwide recall of its compounded sterile products on 2026-11-20 (potential lack of sterility assurance). Effective 2026-11-25 KORB sends nothing to Greenwich in any program (Don Stevenson, PA-C). Greenwich status is now retired and programs.peptides is retired, so statesFor('greenwich', any program) is empty and no tool can offer it. GLP-1 was already retired here on 2026-09-11. FH&L peptides go to Premier only. Every open FH&L state was already routed to Premier, so no open state changes pharmacy; AR, CA and WA stay closed because no KORB peptide pharmacy is licensed there, and the 30 to 60 day Greenwich restore framing is withdrawn. The footprint is kept as a record of the licence. selfCheck() no longer requires a retired pharmacy to offer an active program, and crossCheck() now fails if korb-dosing-data.js prescribes from a pharmacy whose peptide program is not active.",
       "2026-11-19 (v1.17): MISSISSIPPI WOMEN'S HEALTH TO BELMAR. Don, 2026-11-19, on review of the Women's Health tool: Premier womens excludes MS, so Mississippi routes to Belmar for Women's Health as it already does for GLP-1 and peptides. Premier's MS licence is non-sterile only and the Women's Health products are non-sterile, so Premier could fill them; this is Don's choice of one pharmacy per state, not a licence fact. Women's Health: Premier 40 states and DC, Belmar only in AL, AR, CA, HI, MA, MI, MS, SC, VA, WA.",
@@ -702,10 +703,14 @@ var KORB_PHARMACIES = {
          existed anywhere in the repo - the 2026-08-09 changelog said they had
          been loaded and they had not. Stored here because a pharmacy fact
          belongs in the pharmacy layer and nowhere else. */
-      "dispensingName": "NovoCare Pharmacy",
-      "address1": "2400 Sand Lake Road, Suite 200B",
-      "cityStateZip": "Orlando, FL, 32809",
-      "phone": "(833) 949-5527",
+      "dispensingName": "Novocare",
+      "address1": "12639 W Explorer Dr, Ste 125",
+      "cityStateZip": "Boise, ID, 83713",
+      "phone": "(866) 898-9368",
+      "fax": "(855) 251-0222",
+      "ncpdp": "1311961",
+      "npi": "1225959968",
+      "doNotUse": "NovoCare Legacy, 2400 Sand Lake Rd, Orlando FL (CoAssist). Retired 2026-12-07.",
       "name": "NovoCare",
       "color": "#00695C",
       "type": "manufacturer-direct",
