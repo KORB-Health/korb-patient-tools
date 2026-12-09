@@ -405,27 +405,36 @@ var KORB_PATIENT_ED = {
       "page:womenshealth_program_overview": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-25",
-        "fingerprint": "fp-f7a5e08f-4506",
-        "covers": "4211 characters, 9 headings",
+        "date": "2026-12-09",
+        "fingerprint": "fp-78d6cee6-4479",
+        "covers": "4184 characters, 9 headings",
         "attests": "Reviewed this patient page as rendered and approve it for release to patients.",
-        "note": "Re-signed 2026-11-25 on Don's instruction in chat (\"Sign all 38\") after a sentence-level review of every change since his last signature, each before-render verified against the signed fingerprint: the 2026-11-21 contact block (\"Questions? Contact KORB\", four rows, emergency line), \"our Care Team\" in place of \"KORB Operations\", the Men's Health overview no longer naming Functional Health & Longevity, \"Patient Portal\" capitalised on the Sexual Health handout, and on the injectable GLP-1 medication pages the vial check box of 2026-11-25 (ee82a16).",
+        "note": "Re-signed 2026-12-09 on Don's instruction in chat (\"sign both\") after he was given the changed lines and the live links. One change since his last signature: the KORB Electric nitrate warning no longer says sildenafil is \"the same active as Viagra\" (patient-tools 0e0f94b). The compounding policy, POL-COMPOUND v1.1, lists that phrase under Do not say. Fingerprint from node artifact-signoff.js --sign page:womenshealth_program_overview.",
         "superseded": {
           "signedBy": "Donald Stevenson, PA-C",
           "role": "Director of Clinical Operations and Lead Provider",
-          "date": "2026-09-23",
-          "fingerprint": "fp-e7aba570-4491",
-          "covers": "4202 characters, 9 headings",
+          "date": "2026-11-25",
+          "fingerprint": "fp-f7a5e08f-4506",
+          "covers": "4211 characters, 9 headings",
           "attests": "Reviewed this patient page as rendered and approve it for release to patients.",
-          "note": "Re-read on 2026-09-23 after the Kris Mulkey review changes of 2026-09-22 and the optimization link relabelling of 2026-09-23, in which each button became the guide's own title with its qualifier as a caption beneath. Don approved all three in one pass: \"good to sign off on.\"",
+          "note": "Re-signed 2026-11-25 on Don's instruction in chat (\"Sign all 38\") after a sentence-level review of every change since his last signature, each before-render verified against the signed fingerprint: the 2026-11-21 contact block (\"Questions? Contact KORB\", four rows, emergency line), \"our Care Team\" in place of \"KORB Operations\", the Men's Health overview no longer naming Functional Health & Longevity, \"Patient Portal\" capitalised on the Sexual Health handout, and on the injectable GLP-1 medication pages the vial check box of 2026-11-25 (ee82a16).",
           "superseded": {
             "signedBy": "Donald Stevenson, PA-C",
             "role": "Director of Clinical Operations and Lead Provider",
-            "date": "2026-09-20",
-            "fingerprint": "fp-42a82329-4415",
-            "covers": "4118 characters, 9 headings",
-            "attests": "Reviewed this patient page as rendered, document by document, during the Build Review pass of 2026-09-19 and 2026-09-20. Corrections identified during that read were made and re-checked before the page was marked complete, and approve it for release to patients.",
-            "note": "RECORDED 2026-09-21 FROM A REVIEW DONE 2026-09-19 AND 2026-09-20, dated to when the reading happened. This page was ticked complete in the KORB Build Review artifact and that record was invisible to this register, which until 2026-09-21 enumerated only files named KORB_Patient_Ed_*. Verified unchanged since: rendered at commit 65b8a52 and compared against the current build, byte-identical in rendered text."
+            "date": "2026-09-23",
+            "fingerprint": "fp-e7aba570-4491",
+            "covers": "4202 characters, 9 headings",
+            "attests": "Reviewed this patient page as rendered and approve it for release to patients.",
+            "note": "Re-read on 2026-09-23 after the Kris Mulkey review changes of 2026-09-22 and the optimization link relabelling of 2026-09-23, in which each button became the guide's own title with its qualifier as a caption beneath. Don approved all three in one pass: \"good to sign off on.\"",
+            "superseded": {
+              "signedBy": "Donald Stevenson, PA-C",
+              "role": "Director of Clinical Operations and Lead Provider",
+              "date": "2026-09-20",
+              "fingerprint": "fp-42a82329-4415",
+              "covers": "4118 characters, 9 headings",
+              "attests": "Reviewed this patient page as rendered, document by document, during the Build Review pass of 2026-09-19 and 2026-09-20. Corrections identified during that read were made and re-checked before the page was marked complete, and approve it for release to patients.",
+              "note": "RECORDED 2026-09-21 FROM A REVIEW DONE 2026-09-19 AND 2026-09-20, dated to when the reading happened. This page was ticked complete in the KORB Build Review artifact and that record was invisible to this register, which until 2026-09-21 enumerated only files named KORB_Patient_Ed_*. Verified unchanged since: rendered at commit 65b8a52 and compared against the current build, byte-identical in rendered text."
+            }
           }
         }
       },
@@ -666,27 +675,36 @@ var KORB_PATIENT_ED = {
       "handout:sexual_health": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-25",
-        "fingerprint": "fp-1ec2c125-6261",
-        "covers": "6008 characters, 9 headings",
+        "date": "2026-12-09",
+        "fingerprint": "fp-5b4e1d3e-6230",
+        "covers": "5977 characters, 9 headings",
         "attests": "Reviewed this patient guide as rendered and approve it for release to patients.",
-        "note": "Re-signed 2026-11-25 on Don's instruction in chat (\"Sign all 38\") after a sentence-level review of every change since his last signature, each before-render verified against the signed fingerprint: the 2026-11-21 contact block (\"Questions? Contact KORB\", four rows, emergency line), \"our Care Team\" in place of \"KORB Operations\", the Men's Health overview no longer naming Functional Health & Longevity, \"Patient Portal\" capitalised on the Sexual Health handout, and on the injectable GLP-1 medication pages the vial check box of 2026-11-25 (ee82a16).",
+        "note": "Re-signed 2026-12-09 on Don's instruction in chat (\"sign both\") after he was given the changed lines and the live links. One change since his last signature: KORB Rise now names sildenafil and tadalafil instead of \"the same active ingredients found in Viagra and Cialis\", and KORB Electric no longer says \"the same active ingredient as Viagra\" (patient-tools 0e0f94b). The compounding policy, POL-COMPOUND v1.1, lists that phrase under Do not say. Fingerprint from node artifact-signoff.js --sign handout:sexual_health.",
         "superseded": {
           "signedBy": "Donald Stevenson, PA-C",
           "role": "Director of Clinical Operations and Lead Provider",
-          "date": "2026-09-23",
-          "fingerprint": "fp-14757c41-6236",
-          "covers": "5989 characters, 9 headings",
+          "date": "2026-11-25",
+          "fingerprint": "fp-1ec2c125-6261",
+          "covers": "6008 characters, 9 headings",
           "attests": "Reviewed this patient guide as rendered and approve it for release to patients.",
-          "note": "Re-read on the live Pages site 2026-09-23 and approved in one pass, after the Kris Mulkey review changes of 2026-09-22 and the run of corrections Don called while reading on 2026-09-23. Stuffy nose and upset stomach drop \"Common\" for \"May occur\". Gains the state-availability disclaimer.",
+          "note": "Re-signed 2026-11-25 on Don's instruction in chat (\"Sign all 38\") after a sentence-level review of every change since his last signature, each before-render verified against the signed fingerprint: the 2026-11-21 contact block (\"Questions? Contact KORB\", four rows, emergency line), \"our Care Team\" in place of \"KORB Operations\", the Men's Health overview no longer naming Functional Health & Longevity, \"Patient Portal\" capitalised on the Sexual Health handout, and on the injectable GLP-1 medication pages the vial check box of 2026-11-25 (ee82a16).",
           "superseded": {
             "signedBy": "Donald Stevenson, PA-C",
             "role": "Director of Clinical Operations and Lead Provider",
-            "date": "2026-09-20",
-            "fingerprint": "fp-191275c6-5484",
-            "covers": "5264 characters, 8 headings",
-            "attests": "Reviewed this patient handout as rendered, document by document, during the Build Review pass of 2026-09-19 and 2026-09-20. Corrections identified during that read were made and re-checked before the document was marked complete, and approve it for release to patients.",
-            "note": "RECORDED 2026-09-21 FROM A REVIEW DONE 2026-09-19 AND 2026-09-20, and dated to when the reading happened rather than when the record was written. Don worked through every patient page in the KORB Build Review artifact, raised corrections as he went, verified each one after it was made, and then marked the document complete. His marks saved into that artifact's own state and this register never saw them, which is why it read 'never signed' for two days. THE CONTENT WAS PROVEN UNCHANGED BEFORE THIS WAS WRITTEN, not assumed: every patient page was rendered at commit 65b8a52, the last commit before 2026-09-21, and compared against the current build. 21 of 23 are byte-identical in rendered text. The two that moved are the Testosterone handout and the Injection, Storage and Safety Guide, and neither is covered by this batch. So the fingerprint below is over the same words Don read."
+            "date": "2026-09-23",
+            "fingerprint": "fp-14757c41-6236",
+            "covers": "5989 characters, 9 headings",
+            "attests": "Reviewed this patient guide as rendered and approve it for release to patients.",
+            "note": "Re-read on the live Pages site 2026-09-23 and approved in one pass, after the Kris Mulkey review changes of 2026-09-22 and the run of corrections Don called while reading on 2026-09-23. Stuffy nose and upset stomach drop \"Common\" for \"May occur\". Gains the state-availability disclaimer.",
+            "superseded": {
+              "signedBy": "Donald Stevenson, PA-C",
+              "role": "Director of Clinical Operations and Lead Provider",
+              "date": "2026-09-20",
+              "fingerprint": "fp-191275c6-5484",
+              "covers": "5264 characters, 8 headings",
+              "attests": "Reviewed this patient handout as rendered, document by document, during the Build Review pass of 2026-09-19 and 2026-09-20. Corrections identified during that read were made and re-checked before the document was marked complete, and approve it for release to patients.",
+              "note": "RECORDED 2026-09-21 FROM A REVIEW DONE 2026-09-19 AND 2026-09-20, and dated to when the reading happened rather than when the record was written. Don worked through every patient page in the KORB Build Review artifact, raised corrections as he went, verified each one after it was made, and then marked the document complete. His marks saved into that artifact's own state and this register never saw them, which is why it read 'never signed' for two days. THE CONTENT WAS PROVEN UNCHANGED BEFORE THIS WAS WRITTEN, not assumed: every patient page was rendered at commit 65b8a52, the last commit before 2026-09-21, and compared against the current build. 21 of 23 are byte-identical in rendered text. The two that moved are the Testosterone handout and the Injection, Storage and Safety Guide, and neither is covered by this batch. So the fingerprint below is over the same words Don read."
+            }
           }
         }
       },
