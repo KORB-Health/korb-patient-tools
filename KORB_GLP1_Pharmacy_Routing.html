@@ -215,7 +215,9 @@ h2{font-size:19px;font-weight:800;margin:0;letter-spacing:-.01em;line-height:1.2
   document.getElementById('foot').textContent =
     'Compounded GLP-1 only. Brand through LillyDirect and NovoCare is not state-routed. '
     + 'Live from korb-glp1-data.js v' + (D.meta && D.meta.version || '?')
-    + ' (' + (D.meta && D.meta.lastUpdated || '?') + '), ' + STATES.length + ' states and DC.';
+    + ' (' + (D.meta && D.meta.lastUpdated || '?') + '), '
+    /* STATES already includes DC, so count the 50 states without it (Don, 2026-12-09). */
+    + STATES.filter(function(st){ return st !== 'DC'; }).length + ' states and DC.';
 
   /* ---- self check ---- */
   window.KORB_ROUTING_SELFCHECK = function(){

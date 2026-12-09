@@ -1805,7 +1805,7 @@ var KORB_PATIENT_ED = {
         {
           h: 'For men: KORB Rise',
           paras: [
-            'KORB Rise is a dissolvable troche you place in your mouth. It contains the same active ingredients found in Viagra and Cialis, combined with L-Arginine and oxytocin. L-Arginine is included specifically to reduce headache, which is the most common side effect.',
+            'KORB Rise is a dissolvable troche you place in your mouth. It contains sildenafil and tadalafil, combined with L-Arginine and oxytocin. L-Arginine is included specifically to reduce headache, which is the most common side effect.',
             'Oxytocin does something different from the other ingredients. Sildenafil and tadalafil work on blood flow. Oxytocin acts on the brain, where it plays a part in arousal, desire and feeling relaxed and connected with a partner. It was added to address the side of the response that blood flow alone does not reach, particularly where stress or anxiety is part of the picture. This use of oxytocin is newer and less well established than the other ingredients, so tell your provider how it works for you.'
           ],
           cards: [
@@ -1852,7 +1852,7 @@ var KORB_PATIENT_ED = {
           h: 'For women: KORB Electric',
           paras: [
             'KORB Electric is a topical gel applied directly to the clitoris about 30 minutes before sexual activity, where it increases blood flow to the tissue it is applied to.',
-            '**It contains sildenafil, the same active ingredient as Viagra**, along with L-arginine. Depending on which pharmacy fills your prescription it also contains either theophylline (a medicine that relaxes blood vessels) or DHEA (a hormone your body turns into estrogen and testosterone). Your label names your exact formulation.',
+            '**It contains sildenafil**, a medicine that improves blood flow, along with L-arginine. Depending on which pharmacy fills your prescription it also contains either theophylline (a medicine that relaxes blood vessels) or DHEA (a hormone your body turns into estrogen and testosterone). Your label names your exact formulation.',
             '**The nitrate warning at the top of this page applies to KORB Electric.** Applying it to the skin rather than swallowing it does not remove that risk. If you take nitroglycerin, isosorbide or any similar heart medication, even rarely, do not use KORB Electric and tell your provider.',
             'Apply one to two clicks from the applicator. Wash your hands before and after. One bottle covers roughly 20 uses.'
           ]
@@ -2290,7 +2290,7 @@ var KORB_PATIENT_ED = {
             { href: 'KORB_Patient_Ed_Anti_Aging.html', label: 'Anti-Aging Guide', note: 'NAD+ and metformin' }
           ],
           after: [
-            '**Do not use KORB Electric if you take nitrates for chest pain, such as nitroglycerin or isosorbide, or use recreational "poppers".** It contains sildenafil, the same active as Viagra, and applying it to the skin rather than swallowing it does not remove the risk: the combination can cause a sudden, dangerous drop in blood pressure that can be life-threatening. Tell your provider about every medication you take, including ones you take only occasionally.',
+            '**Do not use KORB Electric if you take nitrates for chest pain, such as nitroglycerin or isosorbide, or use recreational "poppers".** It contains sildenafil, and applying it to the skin rather than swallowing it does not remove the risk: the combination can cause a sudden, dangerous drop in blood pressure that can be life-threatening. Tell your provider about every medication you take, including ones you take only occasionally.',
             '**Never take a hair loss prescription that was written for a man.** Yours is spironolactone. The men’s oral treatment is finasteride, and finasteride can cause serious birth defects if it is taken by a woman who is or could become pregnant. Never take, share or borrow a partner’s prescription.'
           ]
         },
