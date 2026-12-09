@@ -21,6 +21,8 @@ body{font-family:Arial,sans-serif;font-size:14px;color:#1A1A2E;background:#fff;}
 .cg label{font-size:12px;font-weight:700;color:var(--navy);}
 .cg select{width:100%;padding:8px 10px;border:1.5px solid var(--teal);border-radius:6px;font-size:13px;color:var(--navy);background:#fff;font-family:Arial,sans-serif;}
 .cg select:disabled{background:#f2f2f2;color:#999;border-color:var(--bd);}
+.ph-line{font-size:13px;color:var(--navy);margin-top:12px;line-height:1.6;}
+.ph-line button{background:none;border:0;padding:0;color:var(--teal);text-decoration:underline;font:inherit;cursor:pointer;}
 .ctrl-note{font-size:11px;color:var(--mu);margin-top:10px;line-height:1.6;}
 .supply-row{margin-top:12px;display:flex;gap:8px;}
 .supply-row button{flex:1;padding:9px;border-radius:6px;border:1.5px solid var(--teal);background:#fff;font-size:12.5px;font-weight:700;color:var(--navy);cursor:pointer;font-family:Arial,sans-serif;}
@@ -75,21 +77,22 @@ body.korb-site .supply-row button.active:hover{background:var(--ks-teal);border-
   <div class="top-bar">
     <div class="top-bar-title">
       <h1>My GLP-1 Dose &amp; Injection Guide</h1>
-      <p>See your exact injection volume and syringe fill for your medication, pharmacy, and dose.</p>
+      <p>See your exact injection volume and syringe fill for your state, medication, and dose.</p>
     </div>
   </div>
   <div class="controls">
     <div class="ctrl-grid">
-      <div class="cg"><label>Medication</label>
-        <select id="med"><option value="">Select medication…</option><option value="semaglutide">Semaglutide</option><option value="semaglutide_glycine">Semaglutide + Glycine (Premier only)</option><option value="semaglutide_b6">Semaglutide + Vitamin B-6 (Premier only)</option><option value="tirzepatide">Tirzepatide</option><option value="tirzepatide_b6">Tirzepatide + Vitamin B-6 (Premier only)</option></select>
+      <div class="cg"><label for="state">Your State</label>
+        <select id="state"><option value="">Select your state…</option></select>
       </div>
-      <div class="cg"><label>Pharmacy</label>
-        <select id="pharmacy" disabled><option value="">Select medication first…</option></select>
+      <div class="cg"><label for="med">Medication</label>
+        <select id="med" disabled><option value="">Select state first…</option></select>
       </div>
-      <div class="cg"><label>Your Weekly Dose</label>
-        <select id="dose" disabled><option value="">Select pharmacy first…</option></select>
+      <div class="cg"><label for="dose">Your Weekly Dose</label>
+        <select id="dose" disabled><option value="">Select medication first…</option></select>
       </div>
     </div>
+    <div id="phline" class="ph-line" hidden></div>
     <div class="supply-row">
       <button type="button" id="btn4wk" class="active">4-Week Supply</button>
       <button type="button" id="btn8wk">8-Week Supply</button>
@@ -97,7 +100,7 @@ body.korb-site .supply-row button.active:hover{background:var(--ks-teal);border-
     </div>
     <div class="ctrl-note">This tool is for general reference only. Your prescription label is always the final word on your dose, volume, and directions.</div>
   </div>
-  <div id="output"><div class="empty"><h2>Select your medication, pharmacy, and dose</h2><p>Your injection volume and syringe fill will appear here.</p></div></div>
+  <div id="output"><div class="empty"><h2>Select your state, medication, and dose</h2><p>Your injection volume and syringe fill will appear here.</p></div></div>
   <footer>For KORB patient education only. Do not share or reproduce.<br>Questions? Contact our Care Team at info@korbhealth.com or (888) 959-7299.</footer>
 </div>
 <!-- Both MUST load before the inline script below: the dose table is built
@@ -168,6 +171,7 @@ const DATA = (function () {
              : leaving ? phName(ph) + ' (current supply only: your provider will move you to a new pharmacy at your next visit)'
              : group === 'semaglutide_glycine' ? phName(ph) + ' (with glycine, an amino acid the pharmacy adds)'
              : /_b6$/.test(group) ? phName(ph) + ' (with vitamin B-6 instead of B-12)' : phName(ph),
+        name: phName(ph),
         additive: prod.additive || '',
         concentration: prod.formulation || '',
         doses: (prod.doses || []).map(function (d) {
@@ -204,54 +208,102 @@ const DATA = (function () {
 /* The syringe drawing lives in korb-syringe.js, shared with the per-product
    medication pages. Moved 2026-10-22; identical for every unit 1 to 200. */
 function syringeSVG(units,colorHex){ return KORB_SYRINGE.svg(units,colorHex); }
-const medSel=document.getElementById('med'),pharmSel=document.getElementById('pharmacy'),doseSel=document.getElementById('dose');
+/* ── STATE FIRST (Don, 2026-12-09) ─────────────────────────────────────────
+   KORB uses one pharmacy per state, so a patient never chooses a pharmacy:
+   the state decides it (KORB_GLP1.states.routeTo, the same rule the provider
+   tool and the My GLP-1 chooser use). The medication list is that pharmacy's
+   injectables, plus the B-6 exception products in a Belmar state FarmaKeio
+   ships to (b6ExceptionFor). Nothing about which state gets what is typed here.
+
+   A patient can still hold vials from another pharmacy (a FarmaKeio supply, or
+   a state that moved, as VA and MS did from Premier in 2026-12), and units
+   differ by pharmacy. "Different pharmacy on your label?" lists every other
+   pharmacy's products, labelled as current supply only. ?state=TX opens with
+   the state picked; ?state=TX&other=1 opens the other-pharmacy list. */
+const MED_LABELS={semaglutide:'Semaglutide',semaglutide_glycine:'Semaglutide + Glycine',semaglutide_b6:'Semaglutide + Vitamin B-6',tirzepatide:'Tirzepatide',tirzepatide_b6:'Tirzepatide + Vitamin B-6'};
+const PRODUCT_KEY={semaglutide:{premier:'premier_sema',farmakeio:'farmakeio_sema',belmar:'belmar_sema'},tirzepatide:{premier:'premier_tirz',farmakeio:'farmakeio_tirz',belmar:'belmar_tirz'}};
+const stateSel=document.getElementById('state'),medSel=document.getElementById('med'),doseSel=document.getElementById('dose'),phLine=document.getElementById('phline');
 const output=document.getElementById('output'),btn4=document.getElementById('btn4wk'),btn8=document.getElementById('btn8wk'),btn12=document.getElementById('btn12wk');
 const SUPPLY_BTN={4:btn4,8:btn8,12:btn12};
-let supply=4;
+let supply=4,other=false;
+const P=KORB_PHARMACIES;
+(KORB_GLP1.states.korbActive||[]).slice().sort((a,b)=>P.stateName(a).localeCompare(P.stateName(b))).forEach(code=>{
+  const o=document.createElement('option'); o.value=code; o.textContent=P.stateName(code); stateSel.appendChild(o);
+});
+/* Every medication on offer in a state, as [group, pharmacy] pairs. */
+function stateChoices(code){
+  const r=KORB_GLP1.states.routeTo(code); if(!r) return [];
+  const out=[];
+  Object.keys(DATA).forEach(g=>{ if(DATA[g][r.pharmacy]) out.push([g,r.pharmacy,(r.pharmacy==='farmakeio'&&MED_LABELS[g+'_b6'])||MED_LABELS[g]]); });
+  const x=KORB_GLP1.states.b6ExceptionFor(code);
+  if(x&&x.drugs) Object.keys(x.drugs).forEach(drug=>{
+    const ph=x.pharmacy;
+    if(DATA[drug]&&DATA[drug][ph]&&PRODUCT_KEY[drug][ph]===x.drugs[drug].to)
+      out.push([drug,ph,MED_LABELS[drug+'_b6']+' (only if your label says '+DATA[drug][ph].name+')']);
+  });
+  return out;
+}
+function otherChoices(code){
+  const mine=stateChoices(code).map(c=>c[0]+'|'+c[1]),out=[];
+  Object.keys(DATA).forEach(g=>Object.keys(DATA[g]).forEach(ph=>{
+    if(mine.indexOf(g+'|'+ph)===-1) out.push([g,ph,MED_LABELS[g]+', '+DATA[g][ph].name]);
+  }));
+  return out;
+}
+function cur(){ const v=medSel.value.split('|'); return v.length===2&&DATA[v[0]]&&DATA[v[0]][v[1]]?{med:v[0],pharm:v[1]}:null; }
 function setSupply(n){supply=n;Object.keys(SUPPLY_BTN).forEach(k=>SUPPLY_BTN[k].classList.toggle('active',+k===n));}
-/* The 12-week button shows only when the chosen pharmacy offers 12 weeks. If it
+/* The 12-week button shows only when the chosen product offers 12 weeks. If it
    disappears while selected, fall back to 4 rather than showing an empty supply. */
 function sync12(){
-  const pdata=(DATA[medSel.value]||{})[pharmSel.value];
+  const c=cur(),pdata=c&&DATA[c.med][c.pharm];
   const has12=!!(pdata&&pdata.doses.some(d=>d.v12));
   btn12.hidden=!has12;
   if(!has12&&supply===12) setSupply(4);
 }
-medSel.addEventListener('change',()=>{
-  const med=medSel.value;
-  pharmSel.innerHTML='<option value="">Select pharmacy…</option>';
-  doseSel.innerHTML='<option value="">Select pharmacy first…</option>';
-  doseSel.disabled=true; renderEmpty();
-  if(!med){pharmSel.disabled=true;return;}
-  pharmSel.disabled=false;
-  Object.keys(DATA[med]).forEach(key=>{
-    const opt=document.createElement('option'); opt.value=key; opt.textContent=DATA[med][key].label; pharmSel.appendChild(opt);
-  });
-});
-pharmSel.addEventListener('change',()=>{
-  const med=medSel.value,pharm=pharmSel.value;
-  doseSel.innerHTML='<option value="">Select dose…</option>'; renderEmpty();
-  if(!pharm){doseSel.disabled=true;return;}
-  const pdata=DATA[med][pharm];
-  doseSel.disabled=false;
-  pdata.doses.forEach((d,i)=>{
+function fillDoses(){
+  const c=cur();
+  doseSel.innerHTML='<option value="">'+(c?'Select dose…':'Select medication first…')+'</option>';
+  doseSel.disabled=!c;
+  if(c) DATA[c.med][c.pharm].doses.forEach((d,i)=>{
     const opt=document.createElement('option'); opt.value=i; opt.textContent=d.mg+' mg / week'; doseSel.appendChild(opt);
   });
-});
+  sync12(); renderResult();
+}
+function fillMeds(){
+  const code=stateSel.value;
+  medSel.innerHTML='<option value="">'+(code?'Select medication…':'Select state first…')+'</option>';
+  medSel.disabled=!code; phLine.hidden=!code;
+  if(code){
+    const r=KORB_GLP1.states.routeTo(code),home=(KORB_GLP1.pharmacies[r.pharmacy]||{}).name||r.pharmacy;
+    (other?otherChoices(code):stateChoices(code)).forEach(c=>{
+      const o=document.createElement('option'); o.value=c[0]+'|'+c[1]; o.textContent=c[2]; medSel.appendChild(o);
+    });
+    phLine.innerHTML=other
+      ? 'Showing medication from other pharmacies. Use this only until that supply is finished; your next supply comes from <strong>'+home+'</strong>. <button type="button" id="phToggle">Back to '+P.stateName(code)+'’s medication</button>'
+      : 'In '+P.stateName(code)+', KORB medication comes from <strong>'+home+'</strong>. <button type="button" id="phToggle">Different pharmacy on your label?</button>';
+    document.getElementById('phToggle').addEventListener('click',()=>{other=!other;fillMeds();});
+  }
+  fillDoses();
+}
+stateSel.addEventListener('change',()=>{other=false;fillMeds();});
+medSel.addEventListener('change',fillDoses);
 doseSel.addEventListener('change',renderResult);
-medSel.addEventListener('change',sync12);
-pharmSel.addEventListener('change',sync12);
 btn4.addEventListener('click',()=>{setSupply(4);renderResult();});
 btn8.addEventListener('click',()=>{setSupply(8);renderResult();});
 btn12.addEventListener('click',()=>{setSupply(12);renderResult();});
-function renderEmpty(){output.innerHTML='<div class="empty"><h2>Select your medication, pharmacy, and dose</h2><p>Your injection volume and syringe fill will appear here.</p></div>';}
+(function(){
+  const q=new URLSearchParams(location.search),st=String(q.get('state')||'').toUpperCase();
+  if(st&&(KORB_GLP1.states.korbActive||[]).indexOf(st)!==-1){ stateSel.value=st; other=q.get('other')==='1'; fillMeds(); }
+})();
+function renderEmpty(){output.innerHTML='<div class="empty"><h2>Select your state, medication, and dose</h2><p>Your injection volume and syringe fill will appear here.</p></div>';}
 function renderResult(){
-  const med=medSel.value,pharm=pharmSel.value,doseIdx=doseSel.value;
-  if(!med||!pharm||doseIdx===''){renderEmpty();return;}
-  const pdata=DATA[med][pharm],d=pdata.doses[doseIdx];
-  const MED_LABELS={semaglutide:'Semaglutide',semaglutide_glycine:'Semaglutide + Glycine',semaglutide_b6:'Semaglutide + Vitamin B-6',tirzepatide:'Tirzepatide',tirzepatide_b6:'Tirzepatide + Vitamin B-6'};
-  const medLabel=MED_LABELS[med]||med;
-  let html='<div class="result-card"><div class="result-hdr"><strong>'+medLabel+' — '+d.mg+' mg weekly</strong><p>'+pdata.label+'</p></div><div class="result-body">';
+  const c=cur(),doseIdx=doseSel.value;
+  if(!c||doseIdx===''){renderEmpty();return;}
+  const med=c.med,pdata=DATA[med][c.pharm],d=pdata.doses[doseIdx];
+  /* A FarmaKeio product is semaglutide or tirzepatide with B-6. */
+  const r=KORB_GLP1.states.routeTo(stateSel.value),phLabel=(r&&r.pharmacy===c.pharm)?pdata.name:pdata.label;
+  const medLabel=(c.pharm==='farmakeio'&&MED_LABELS[med+'_b6'])||MED_LABELS[med]||med;
+  let html='<div class="result-card"><div class="result-hdr"><strong>'+medLabel+' — '+d.mg+' mg weekly</strong><p>'+phLabel+'</p></div><div class="result-body">';
   html+='<div class="stat-grid"><div class="stat"><div class="lbl">Weekly Dose</div><div class="val">'+d.mg+' mg</div></div>';
   html+='<div class="stat"><div class="lbl">Draw To</div><div class="val">'+d.units+' units</div></div>';
   html+='<div class="stat"><div class="lbl">'+supply+'-Week Supply</div><div class="val" style="font-size:13px;">'+(supply===12?d.v12:supply===8?d.v8:d.v4)+'</div></div></div>';
@@ -272,7 +324,7 @@ function renderResult(){
   /* Units are syringe marks, not milligrams. Mixing the two is the classic
      overdose error with compounded GLP-1s. Said on the result, 2026-09-22. */
   html+='<div class="info-box teal"><strong>Units are not milligrams.</strong> Units are the tick marks on your insulin syringe. Always draw to the units number shown here and on your label, never to the mg number.</div>';
-  html+='<div class="info-box teal" style="margin-top:16px;"><strong>'+medLabel+' — '+pdata.label+'</strong><br>Contains: '+pdata.additive+'<br>Concentration: '+(d.conc?d.conc:pdata.concentration)+(isB12&&BC.vial?'<br>'+BC.vial:'')+'</div>';
+  html+='<div class="info-box teal" style="margin-top:16px;"><strong>'+medLabel+' — '+phLabel+'</strong><br>Contains: '+pdata.additive+'<br>Concentration: '+(d.conc?d.conc:pdata.concentration)+(isB12&&BC.vial?'<br>'+BC.vial:'')+'</div>';
   html+='<div class="info-box amber">Discard 28 days after first use — even if medication remains. Your prescription label is always the final word on your dose and volume.</div>';
   html+='<div class="info-box teal">Put used needles and syringes straight into a sharps container. <a href="https://safeneedledisposal.org/" target="_blank" rel="noopener">Find sharps disposal near you</a> by ZIP code.</div>';
   html+='</div></div>';

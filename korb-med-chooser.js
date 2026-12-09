@@ -107,7 +107,7 @@
     var stateRoute = S.state ? G.states.routeTo(S.state) : null;
     if ((!stateRoute || stateRoute.pharmacy !== 'farmakeio') && !(b6x && b6x.drugs))
       h += '<div class="kmp-box teal"><strong>Still using medication from FarmaKeio?</strong> Keep using your FarmaKeio instructions until that supply is finished. ' +
-           '<a href="../KORB_GLP1_Dose_Guide.html">Open the dose guide</a> for FarmaKeio doses.</div>';
+           '<a href="../KORB_GLP1_Dose_Guide.html' + (S.state ? '?state=' + S.state + '&amp;other=1' : '') + '">Open the dose guide</a> for FarmaKeio doses.</div>';
     h += '<p class="kmp-fine">General information for KORB patients. Your prescription label and your KORB provider are always the final word on your dose.</p>';
     host.innerHTML = h;
 
