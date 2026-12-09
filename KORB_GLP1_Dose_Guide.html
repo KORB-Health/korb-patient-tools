@@ -220,7 +220,6 @@ function syringeSVG(units,colorHex){ return KORB_SYRINGE.svg(units,colorHex); }
    differ by pharmacy. "Different pharmacy on your label?" lists every other
    pharmacy's products, labelled as current supply only. ?state=TX opens with
    the state picked; ?state=TX&other=1 opens the other-pharmacy list. */
-const MED_LABELS={semaglutide:'Semaglutide',semaglutide_glycine:'Semaglutide + Glycine',semaglutide_b6:'Semaglutide + Vitamin B-6',tirzepatide:'Tirzepatide',tirzepatide_b6:'Tirzepatide + Vitamin B-6'};
 const PRODUCT_KEY={semaglutide:{premier:'premier_sema',farmakeio:'farmakeio_sema',belmar:'belmar_sema'},tirzepatide:{premier:'premier_tirz',farmakeio:'farmakeio_tirz',belmar:'belmar_tirz'}};
 const stateSel=document.getElementById('state'),medSel=document.getElementById('med'),doseSel=document.getElementById('dose'),phLine=document.getElementById('phline');
 const output=document.getElementById('output'),btn4=document.getElementById('btn4wk'),btn8=document.getElementById('btn8wk'),btn12=document.getElementById('btn12wk');
@@ -231,22 +230,30 @@ const P=KORB_PHARMACIES;
   const o=document.createElement('option'); o.value=code; o.textContent=P.stateName(code); stateSel.appendChild(o);
 });
 /* Every medication on offer in a state, as [group, pharmacy] pairs. */
+/* The name always says what is added (Don, 2026-12-09): "Semaglutide" alone
+   read as plain semaglutide. Built from the product's own additive, so Belmar
+   tirzepatide reads L-Carnitine and glycine reads B-12 + Glycine. */
+function medName(g,ph){
+  const drug=/^tirz/.test(g)?'Tirzepatide':'Semaglutide',add=(DATA[g][ph]||{}).additive||'';
+  const parts=add.split('+').map(x=>{const m=x.match(/\(([^)]+)\)/);return (m?m[1]:x).trim();}).filter(Boolean);
+  return parts.length?drug+' + '+parts.join(' + '):drug;
+}
 function stateChoices(code){
   const r=KORB_GLP1.states.routeTo(code); if(!r) return [];
   const out=[];
-  Object.keys(DATA).forEach(g=>{ if(DATA[g][r.pharmacy]) out.push([g,r.pharmacy,(r.pharmacy==='farmakeio'&&MED_LABELS[g+'_b6'])||MED_LABELS[g]]); });
+  Object.keys(DATA).forEach(g=>{ if(DATA[g][r.pharmacy]) out.push([g,r.pharmacy,medName(g,r.pharmacy)]); });
   const x=KORB_GLP1.states.b6ExceptionFor(code);
   if(x&&x.drugs) Object.keys(x.drugs).forEach(drug=>{
     const ph=x.pharmacy;
     if(DATA[drug]&&DATA[drug][ph]&&PRODUCT_KEY[drug][ph]===x.drugs[drug].to)
-      out.push([drug,ph,MED_LABELS[drug+'_b6']+' (only if your label says '+DATA[drug][ph].name+')']);
+      out.push([drug,ph,medName(drug,ph)+' (only if your label says '+DATA[drug][ph].name+')']);
   });
   return out;
 }
 function otherChoices(code){
   const mine=stateChoices(code).map(c=>c[0]+'|'+c[1]),out=[];
   Object.keys(DATA).forEach(g=>Object.keys(DATA[g]).forEach(ph=>{
-    if(mine.indexOf(g+'|'+ph)===-1) out.push([g,ph,MED_LABELS[g]+', '+DATA[g][ph].name]);
+    if(mine.indexOf(g+'|'+ph)===-1) out.push([g,ph,medName(g,ph)+', '+DATA[g][ph].name]);
   }));
   return out;
 }
@@ -300,9 +307,8 @@ function renderResult(){
   const c=cur(),doseIdx=doseSel.value;
   if(!c||doseIdx===''){renderEmpty();return;}
   const med=c.med,pdata=DATA[med][c.pharm],d=pdata.doses[doseIdx];
-  /* A FarmaKeio product is semaglutide or tirzepatide with B-6. */
   const r=KORB_GLP1.states.routeTo(stateSel.value),phLabel=(r&&r.pharmacy===c.pharm)?pdata.name:pdata.label;
-  const medLabel=(c.pharm==='farmakeio'&&MED_LABELS[med+'_b6'])||MED_LABELS[med]||med;
+  const medLabel=medName(med,c.pharm);
   let html='<div class="result-card"><div class="result-hdr"><strong>'+medLabel+' — '+d.mg+' mg weekly</strong><p>'+phLabel+'</p></div><div class="result-body">';
   html+='<div class="stat-grid"><div class="stat"><div class="lbl">Weekly Dose</div><div class="val">'+d.mg+' mg</div></div>';
   html+='<div class="stat"><div class="lbl">Draw To</div><div class="val">'+d.units+' units</div></div>';
