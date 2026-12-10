@@ -158,11 +158,20 @@ var KORB_DOTS_SNIPPETS = {
       "doc:dotssnippets": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-21",
-        "fingerprint": "fp-d399f325-14039",
-        "covers": "13918 characters, 1 headings",
+        "date": "2026-12-10",
+        "fingerprint": "fp-7af1093a-14098",
+        "covers": "13977 characters, 1 headings",
         "attests": "Reviewed this provider document as rendered - every snippet's chart and patient wording, its drop-down choices and defaults, its shortcut and when it applies - and approve it for use by the provider team.",
-        "note": "First signature, 2026-11-21, on Don's instruction in chat (\"Sign the GLP-1 Dots Chart Snippets\"). Built 2026-10-29; korb-dots-snippets.js v1.1 of 2026-11-02. The attestation is worded for snippets rather than the counseling-guide default the register prints for kind 'document'."
+        "note": "Re-signed 2026-12-10 on Don's instruction in chat (\"Sign and push\") after the 10 and 20 mg 30-day Dots change (v2.48): the Step up note offers a 90-day or 30-day supply with matching follow-up, in place of a fixed 90 days.",
+        "superseded": {
+          "signedBy": "Donald Stevenson, PA-C",
+          "role": "Director of Clinical Operations and Lead Provider",
+          "date": "2026-11-21",
+          "fingerprint": "fp-d399f325-14039",
+          "covers": "13918 characters, 1 headings",
+          "attests": "Reviewed this provider document as rendered - every snippet's chart and patient wording, its drop-down choices and defaults, its shortcut and when it applies - and approve it for use by the provider team.",
+          "note": "First signature, 2026-11-21, on Don's instruction in chat (\"Sign the GLP-1 Dots Chart Snippets\"). Built 2026-10-29; korb-dots-snippets.js v1.1 of 2026-11-02. The attestation is worded for snippets rather than the counseling-guide default the register prints for kind 'document'."
+        }
       }
     }
   }
