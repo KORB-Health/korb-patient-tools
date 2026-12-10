@@ -263,7 +263,7 @@ body.korb-site .top-btn:hover{background:var(--ks-navy);color:#fff;}
 
 <script src="korb-quest.js?v=7e00a689"></script>
 <script src="korb-pharmacies.js?v=3b55fb7a"></script>
-<script src="korb-dosing-data.js?v=018ca3ff"></script>
+<script src="korb-dosing-data.js?v=adaf1742"></script>
 <script>
 // ── PHARMACY DATA ─────────────────────────────────────────────────────
 // Pharmacy is selected directly by the patient - no state lookup. Premier only since
@@ -273,7 +273,7 @@ body.korb-site .top-btn:hover{background:var(--ks-navy);color:#fff;}
 var INSTR = KORB_DOSING.instructions
 
 // Medication metadata
-var AGENTS = (function(){var o={},S=KORB_DOSING.agents;Object.keys(S).forEach(function(k){var a=S[k];o[k]={label:a.label,dose:a.dose,color:a.color,onWeeks:(a.onWeeksFoundation||a.onWeeksOptionalAddon||a.onWeeksAddon),schedule:a.schedule,timing:a.timing,how:a.how,pillLabel:a.pillLabel,pillBg:a.pillBg};});return o;})()
+var AGENTS = (function(){var o={},S=KORB_DOSING.agents;Object.keys(S).forEach(function(k){var a=S[k];o[k]={label:a.label,dose:a.dose,color:a.color,onWeeks:(a.onWeeksFoundation||a.onWeeksOptionalAddon||a.onWeeksAddon),schedule:a.schedule,timing:a.timing,how:a.how,pillLabel:a.pillLabel,pillBg:a.pillBg,appearanceNote:a.appearanceNote};});return o;})()
 
 // Foundation medication picker, read from the data file rather than typed.
 ;(function(){
@@ -373,7 +373,7 @@ function parseUnits(instrStr){
 // standard 1 mL insulin syringe, 50 for a 0.5 mL insulin syringe). The scale,
 // tick marks, and fill all render proportional to this capacity so a 50-unit
 // syringe never looks like a 100-unit one with half the barrel unused.
-function syringeSVG(units,colorHex,maxUnits){
+function syringeSVG(units,colorHex,maxUnits,liquidOpacity){
   maxUnits=maxUnits||100;
   units=Math.max(0,Math.min(maxUnits,units));
   var bx=58,bw=196,by=15,bh=24;
@@ -385,7 +385,7 @@ function syringeSVG(units,colorHex,maxUnits){
   s+='<path d="M34 25 L'+bx+' '+by+' L'+bx+' '+(by+bh)+' L34 29 Z" fill="#fff" stroke="#8A8F98" stroke-width="1"/>';
   s+='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="3" fill="#fff" stroke="#8A8F98" stroke-width="1.5"/>';
   s+='<rect x="'+(bx+bw-3)+'" y="'+(by-6)+'" width="6" height="'+(bh+12)+'" fill="#EEF0F7" stroke="#8A8F98" stroke-width="1"/>';
-  s+='<rect x="'+bx+'" y="'+by+'" width="'+Math.max(0,(w+1)-bx)+'" height="'+bh+'" fill="'+colorHex+'" opacity="0.22"/>';
+  s+='<rect x="'+bx+'" y="'+by+'" width="'+Math.max(0,(w+1)-bx)+'" height="'+bh+'" fill="'+colorHex+'" opacity="'+(liquidOpacity||0.22)+'"/>';
   for(var u=0;u<=maxUnits;u+=tickStep){
     var x=bx+(u/maxUnits)*bw;
     var tall=(u%majorStep===0);
@@ -593,13 +593,14 @@ function build(){
     html+='<div class="med-row"><div class="med-label">Timing</div><div>'+ag.timing+'</div></div>';
     html+='<div class="med-row"><div class="med-label">Active weeks</div><div><strong>Weeks '+activeWks+'</strong> of your 16-week cycle</div></div>';
     html+='<div class="med-instr"><strong>Directions:</strong> '+instr+'</div>';
+    if(ag.appearanceNote) html+='<div style="margin-top:8px;padding:8px 12px;border-left:4px solid '+ag.color+';background:#EEF4FF;border-radius:6px;font-size:12px;color:var(--navy);">'+ag.appearanceNote+'</div>';
     var units=parseUnits(instr);
     if(units!==null){
       var cap=syringeCapacity(pk,units);
       var capLabel=cap===50?'50-unit (0.5 mL)':'100-unit (1 mL)';
       html+='<div style="margin-top:10px;padding:10px 8px 8px;background:#FAFBFC;border:1px solid var(--bd);border-radius:8px;">';
       html+='<div style="font-size:11px;color:var(--mu);text-align:center;">Draw up to <strong style="color:'+ag.color+';">'+units+' units</strong> on a standard '+capLabel+' insulin syringe</div>';
-      html+=syringeSVG(units,ag.color,cap);
+      html+=syringeSVG(units,ag.color,cap,ag.appearanceNote?0.6:0.22);  /* a coloured liquid (GHK-Cu) shows its colour; clear ones stay a tint */
       html+='</div>';
     }
     html+='</div></div>';

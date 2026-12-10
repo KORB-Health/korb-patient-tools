@@ -949,22 +949,28 @@ var KORB_DOSING = {
       pillLabel: 'daily', pillBg: '#1D7A35'
     },
     ghkcu: {
-      label: 'GHK-Cu', dose: '2 mg', color: '#4A148C',
+      label: 'GHK-Cu', dose: '2 mg', color: '#0047AB',
+      /* GHK-Cu is blue in the vial (Don, 10 Dec): the copper makes it a bright,
+         cobalt-like blue, so the cards and syringe use cobalt and say it is expected. */
+      appearanceNote: 'GHK-Cu is blue. The copper in it makes the liquid a bright, cobalt-like blue. That is expected.',
       onWeeksOptionalAddon: [5, 8],   // Gateway/Peak optional add-on only. This is the ONLY true optional add-on in the program structure. Foundation's GHK-Cu is ghkcu1mg below, a different regimen.
       cadence: 'threeWeekly',
 
       schedule: '3 times per week (evenings)', timing: 'Evening · Choose consistent days (e.g. Mon / Wed / Fri)',
       how: 'Subcutaneous (SQ) injection — fatty tissue under the skin',
-      pillLabel: '3×/week', pillBg: '#6A1B9A'
+      pillLabel: '3×/week', pillBg: '#0047AB'
     },
     ghkcu1mg: {
-      label: 'GHK-Cu', dose: '1 mg', color: '#4A148C',
+      label: 'GHK-Cu', dose: '1 mg', color: '#0047AB',
+      /* GHK-Cu is blue in the vial (Don, 10 Dec): the copper makes it a bright,
+         cobalt-like blue, so the cards and syringe use cobalt and say it is expected. */
+      appearanceNote: 'GHK-Cu is blue. The copper in it makes the liquid a bright, cobalt-like blue. That is expected.',
       onWeeksFoundation: [1, 12],     // Foundation standalone course, 2026-10-13. Not the add-on.
       cadence: 'daily',
 
       schedule: 'Every day (7 days a week)', timing: 'Evening · Same time each day',
       how: 'Subcutaneous (SQ) injection — fatty tissue under the skin',
-      pillLabel: 'daily', pillBg: '#6A1B9A'
+      pillLabel: 'daily', pillBg: '#0047AB'
     },
     tesamorelin1mg: {
       label: 'Tesamorelin 1 mg', dose: '1 mg', color: '#21275B',

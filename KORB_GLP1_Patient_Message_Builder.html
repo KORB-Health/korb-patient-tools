@@ -168,9 +168,9 @@ a{color:var(--navy)}
 
   <!-- CHANGING PHARMACY: FARMAKEIO, PREMIER OR BELMAR TO THE STATE'S PHARMACY -->
   <div class="panel hide" id="convPanel">
-    <div class="steplbl">3. Pharmacy the patient is at now</div>
-    <div class="seg" id="fromph" role="radiogroup" aria-label="Current pharmacy">
-      <button type="button" data-from="farmakeio" role="radio" aria-checked="true" class="on">FarmaKeio<span>&nbsp;</span></button>
+    <div class="steplbl">3. Pharmacy the patient is moving from</div>
+    <div class="seg" id="fromph" role="radiogroup" aria-label="Pharmacy the patient is moving from">
+      <button type="button" data-from="farmakeio" role="radio" aria-checked="false">FarmaKeio<span>&nbsp;</span></button>
       <button type="button" data-from="premier" role="radio" aria-checked="false">Premier<span>&nbsp;</span></button>
       <button type="button" data-from="belmar" role="radio" aria-checked="false">Belmar<span>&nbsp;</span></button>
     </div>
@@ -294,13 +294,22 @@ a{color:var(--navy)}
   var shortPh = function(k){ return S.shortName(k); };
   var mode = /[?&]mode=convert\b/.test(location.search) ? 'convert' : 'new';
   var chosenSup = 'supply4', chosenStep = 0, chosenVit = 'b12';
-  var fromPh = ((location.search.match(/[?&]from=(premier|belmar|farmakeio)\b/) || [])[1]) || 'farmakeio';
+  /* No default (Don, 10 Dec): a pre-picked FarmaKeio read as where the patient was
+     going. The provider picks where the patient is coming from; the state's own
+     pharmacy is the destination and cannot be picked. */
+  var fromPh = ((location.search.match(/[?&]from=(premier|belmar|farmakeio)\b/) || [])[1]) || '';
 
   /* The medications a patient can be on at the pharmacy they are leaving.
      FarmaKeio keeps its list as before (drug and form); Premier names the
      additive, because B-12, B-6 and glycine are separate products there. */
   function fillFromMeds(){
     var sel = $('med'), keep = sel.value;
+    if (!fromPh){
+      sel.disabled = true; sel.innerHTML = '<option value="">Pick the pharmacy first</option>';
+      $('medLbl').textContent = '4. Current medication'; $('doseLbl').textContent = '5. Current dose';
+      return;
+    }
+    sel.disabled = false;
     var list = S.productsAt(fromPh).filter(function(p){ return !(fromPh === 'farmakeio' && p.key === 'farmakeio_oral_sema_ar'); });
     sel.innerHTML = '<option value="">Select...</option>' + list.map(function(p){
       var lbl = fromPh === 'farmakeio' ? drugName(p) + (isOral(p) ? ' (oral)' : ' (injection)')
@@ -308,8 +317,8 @@ a{color:var(--navy)}
       return '<option value="' + p.key + '">' + esc(lbl) + '</option>';
     }).join('');
     if (list.some(function(p){ return p.key === keep; })) sel.value = keep;
-    $('medLbl').textContent = '4. ' + shortPh(fromPh) + ' medication';
-    $('doseLbl').textContent = '5. ' + shortPh(fromPh) + ' dose';
+    $('medLbl').textContent = '4. Current ' + shortPh(fromPh) + ' medication';
+    $('doseLbl').textContent = '5. Current ' + shortPh(fromPh) + ' dose';
   }
   fillFromMeds();
 
@@ -649,7 +658,7 @@ a{color:var(--navy)}
     var fam = from ? S.familyOf(from) : null;
     var b6ok = !!(route && fam && fam.b6 && fam.b6[route.pharmacy]);
     paintVit('c', b6ok, b6ok ? G.products[fam.b6[route.pharmacy]] : null);
-    if (!from || !ds){ fillSupply($('sup'), null); paintSeg(null); out.innerHTML = '<div class="panel empty">Pick the current ' + esc(shortPh(fromPh)) + ' medication and dose.</div>'; return; }
+    if (!from || !ds){ fillSupply($('sup'), null); paintSeg(null); out.innerHTML = '<div class="panel empty">' + (fromPh ? 'Pick the current ' + esc(shortPh(fromPh)) + ' medication and dose.' : 'Pick the pharmacy the patient is moving from.') + '</div>'; return; }
     /* B-6 exception: a FarmaKeio patient in a Belmar state who cannot have the
        Belmar additive stays on FarmaKeio. Said before the conversion, so the
        provider decides which applies before reading the new prescription. */
@@ -747,15 +756,17 @@ a{color:var(--navy)}
     });
     $('newPanel').classList.toggle('hide', mode !== 'new');
     $('convPanel').classList.toggle('hide', mode !== 'convert');
-    /* The pharmacy the patient is at now. The state's own pharmacy says so,
-       since there is nothing to convert from it. */
+    /* The pharmacy the patient is moving FROM. The state's own pharmacy is
+       where they are going, so it is marked and cannot be picked (Don, 10 Dec). */
+    if (route && fromPh === route.pharmacy){ fromPh = ''; $('med').value = ''; fillFromMeds(); fillDoses(); }
     [].forEach.call(document.querySelectorAll('#fromph button'), function(b){
-      var k = b.getAttribute('data-from'), on = k === fromPh;
+      var k = b.getAttribute('data-from'), dest = !!(route && route.pharmacy === k), on = k === fromPh;
+      b.disabled = dest;
       b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
-      b.querySelector('span').textContent = route && route.pharmacy === k ? "This state's pharmacy" : ' ';
+      b.querySelector('span').textContent = dest ? 'Moving to this one' : ' ';
     });
-    $('fromHint').textContent = route ? 'Moving to ' + phName(route.pharmacy) + ', the GLP-1 pharmacy for ' + P.stateName(st) + '. The new pharmacy is always the one for the state.'
-                                      : "The new pharmacy is always the one for the patient's state.";
+    $('fromHint').textContent = route ? 'Moving to ' + phName(route.pharmacy) + ', the GLP-1 pharmacy for ' + P.stateName(st) + '. Pick the pharmacy the current prescription is from.'
+                                      : "Pick the state first. The new pharmacy is always the one for the patient's state.";
     $('sendto').innerHTML = route ? '<div class="sendto"><span>Send to</span><strong>' + esc(phName(route.pharmacy)) + '</strong><span>' + esc(cap(String(route.basis || ''))) + '. Only this pharmacy is offered below.</span></div>' : '';
     fillNewMeds(route);
     if (!st){ $('out').innerHTML = '<div class="panel empty">Pick a state.</div>'; return; }
@@ -767,7 +778,7 @@ a{color:var(--navy)}
     mode = b.getAttribute('data-mode'); chosenStep = 0; render();
   });
   $('fromph').addEventListener('click', function(e){
-    var b = e.target.closest('button'); if (!b) return;
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
     fromPh = b.getAttribute('data-from'); chosenStep = 0;
     $('med').value = ''; fillFromMeds(); fillDoses(); render();
   });

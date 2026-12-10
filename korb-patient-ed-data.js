@@ -3622,7 +3622,11 @@ var KORB_PATIENT_ED = {
          'provider reviews them closely at baseline and at each follow-up visit, and ' +
          'therapy may be discontinued if copper or ceruloplasmin levels trend upward.'],
         ['If you miss a dose',
-         'If you miss a dose on a scheduled day, skip it. Do not double up the next day.']
+         'If you miss a dose on a scheduled day, skip it. Do not double up the next day.'],
+        /* Don, 10 Dec: patients see a blue liquid and ask whether it is right. */
+        ['It is blue, and that is expected',
+         'GHK-Cu contains copper, which makes the liquid a bright, cobalt-like blue. ' +
+         'If it ever looks cloudy or has particles in it, do not use it and contact our Care Team.']
       ],
 
       timeline: [
