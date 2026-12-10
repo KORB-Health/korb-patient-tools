@@ -280,8 +280,7 @@
           <option value="initial">Initial Consultation (Baseline Labs Only)</option>
           <option value="foundation">Foundation Program</option>
           <option value="gateway">Gateway Program</option>
-          <option value="peakA">Peak Performance — Pathway A</option>
-          <option value="peakB">Peak Performance — Pathway B</option>
+          <option value="peakB">Peak Performance</option>
         </select>
       </div>
       <div class="cg" id="fdnAgentGroup" style="display:none;"><label for="selFdnAgent">Foundation Agent</label>
@@ -303,14 +302,6 @@
           <option value="500">500 mcg</option>
         </select>
         <span id="igf1NoteSerm" style="font-size:12px;color:var(--mu);display:block;margin-top:3px;"></span>
-      </div>
-      <div class="cg" id="peakCjcDoseGroup" style="display:none;"><label for="selCjcDose">CJC-1295/Ipamorelin Dose (this cycle)</label>
-        <select id="selCjcDose" onchange="onProgramChange()">
-          <option value="100">100 mcg/100 mcg (starting dose)</option>
-          <option value="150">150 mcg/150 mcg</option>
-          <option value="200">200 mcg/200 mcg</option>
-        </select>
-        <span id="igf1NoteCjc" style="font-size:12px;color:var(--mu);display:block;margin-top:3px;"></span>
       </div>
       <div class="cg" id="peakTesaGroup" style="display:none;"><label for="selTesaDose">Tesamorelin Dose (this cycle)</label>
         <select id="selTesaDose" onchange="onProgramChange()">
@@ -403,7 +394,7 @@
 </div>
 
 <script src="korb-pharmacies.js?v=3b55fb7a"></script>
-<script src="korb-dosing-data.js?v=d94e558e"></script>
+<script src="korb-dosing-data.js?v=76854cad"></script>
 <script>
 // ─── LOGO ────────────────────────────────────────────────────────────────────
 var LOGO_B64 = 'PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJMYXllcl8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCIKCSB2aWV3Qm94PSIwIDAgMTIyIDMyIiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCAxMjIgMzI7IiB4bWw6c3BhY2U9InByZXNlcnZlIj48c3R5bGUgdHlwZT0idGV4dC9jc3MiPgoJLnN0MHtmaWxsOiMwMEIxQzM7fQoJLnN0MXtmaWxsOiMyMTI3NUI7fQo8L3N0eWxlPjxnPjxnPjxnPjxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yNS43LDIzLjdsNi44LDcuM2w1LjEtNS40YzEuMi0xLjMsMS4yLTMuMywwLTQuNmwtNS4xLTUuNGw1LjEtNS40YzEuMi0xLjMsMS4yLTMuMywwLTQuNkwzMi41LDBsLTYuOCw3LjMKCQkJCUMyMS40LDExLjgsMjEuNCwxOS4yLDI1LjcsMjMuN3oiLz48cGF0aCBjbGFzcz0ic3QwIiBkPSJNMi41LDE4LjhjMC41LDAuNiwxLjQsMC42LDEuOSwwbDIuMS0yLjJjMC41LTAuNiwwLjUtMS41LDAtMi4xbC0yLjEtMi4yYy0wLjUtMC42LTEuNC0wLjYtMS45LDBsLTIuMSwyLjIKCQkJCWMtMC41LDAuNi0wLjUsMS41LDAsMi4xTDIuNSwxOC44eiIvPjwvZz48Zz48cGF0aCBjbGFzcz0ic3QxIiBkPSJNOS45LDE1LjVsLTUuMSw1LjRjLTEuMiwxLjMtMS4yLDMuMywwLDQuNkw5LjksMzFsNi44LTcuM2M0LjMtNC41LDQuMy0xMS45LDAtMTYuNUw5LjksMEw0LjgsNS40CgkJCQljLTEuMiwxLjMtMS4yLDMuMywwLDQuNkw5LjksMTUuNUw5LjksMTUuNXoiLz48cGF0aCBjbGFzcz0ic3QxIiBkPSJNMzcuNiwxMi4ybC0yLjEsMi4yYy0wLjUsMC42LTAuNSwxLjUsMCwyLjFsMi4xLDIuMmMwLjUsMC42LDEuNCwwLjYsMS45LDBsMi4xLTIuMmMwLjUtMC42LDAuNS0xLjUsMC0yLjEKCQkJCWwtMi4xLTIuMkMzOSwxMS43LDM4LjEsMTEuNywzNy42LDEyLjJ6Ii8+PHBhdGggY2xhc3M9InN0MSIgZD0iTTIwLDhjMC41LDAuNiwxLjQsMC42LDEuOSwwbDIuMS0yLjJjMC41LTAuNiwwLjUtMS41LDAtMi4xTDIyLDEuNUMyMS40LDEsMjAuNiwxLDIwLDEuNWwtMi4xLDIuMgoJCQkJYy0wLjUsMC42LTAuNSwxLjUsMCwyLjFMMjAsOHoiLz48L2c+PC9nPjxnPjxwb2x5Z29uIGNsYXNzPSJzdDEiIHBvaW50cz0iNjkuMSw3LjQgNjYuNSw3LjQgNTcuNywxNi40IDU3LjcsNy40IDU1LjQsNy40IDU1LjQsMjMuNSA1Ny43LDIzLjUgNTcuNywxOS4zIDYwLjcsMTYuMyA2Ni44LDIzLjUgCgkJCTY5LjUsMjMuNSA2Mi4yLDE0LjcgCQkiLz48cGF0aCBjbGFzcz0ic3QxIiBkPSJNMTAwLjYsMTcuOWMxLTAuNCwxLjgtMS4xLDIuMy0xLjljMC41LTAuOCwwLjgtMS44LDAuOC0zYzAtMS4yLTAuMy0yLjItMC44LTNjLTAuNS0wLjgtMS4zLTEuNS0yLjMtMS45CgkJCWMtMS0wLjQtMi4yLTAuNy0zLjYtMC43aC02LjN2MTYuMUg5M3YtNC45aDRjMC40LDAsMC43LDAsMSwwbDMuNSw0LjloMi41bC0zLjgtNS40QzEwMC4zLDE4LDEwMC40LDE4LDEwMC42LDE3Ljl6IE05Ni45LDE2LjZIOTMKCQkJVjkuNGgzLjljMS41LDAsMi42LDAuMywzLjMsMC45YzAuOCwwLjYsMS4yLDEuNSwxLjIsMi43YzAsMS4xLTAuNCwyLTEuMiwyLjdDOTkuNSwxNi4zLDk4LjQsMTYuNiw5Ni45LDE2LjZ6Ii8+PHBhdGggY2xhc3M9InN0MSIgZD0iTTg0LjcsOS42Qzg0LDguOCw4My4xLDguMiw4Miw3LjhjLTEtMC40LTIuMi0wLjYtMy40LTAuNmMtMS4yLDAtMi40LDAuMi0zLjQsMC42Yy0xLDAuNC0xLjksMS0yLjcsMS43CgkJCWMtMC44LDAuNy0xLjQsMS42LTEuOCwyLjZjLTAuNCwxLTAuNiwyLjEtMC42LDMuM2MwLDEuMiwwLjIsMi4zLDAuNiwzLjNjMC40LDEsMSwxLjksMS44LDIuNmMwLjgsMC43LDEuNywxLjMsMi43LDEuNwoJCQljMS4xLDAuNCwyLjIsMC42LDMuNCwwLjZjMS4yLDAsMi40LTAuMiwzLjQtMC42YzEtMC40LDEuOS0xLDIuNy0xLjdjMC44LTAuOCwxLjQtMS42LDEuOC0yLjZjMC40LTEsMC42LTIuMSwwLjYtMy4zCgkJCXMtMC4yLTIuMy0wLjYtMy4zQzg2LjEsMTEuMiw4NS41LDEwLjMsODQuNyw5LjZ6IE04NC40LDE3LjljLTAuMywwLjgtMC43LDEuNC0xLjMsMmMtMC42LDAuNi0xLjIsMS0yLDEuMwoJCQljLTAuOCwwLjMtMS42LDAuNS0yLjUsMC41Yy0wLjksMC0xLjctMC4yLTIuNS0wLjVjLTAuOC0wLjMtMS40LTAuNy0yLTEuM2MtMC42LTAuNi0xLTEuMi0xLjMtMmMtMC4zLTAuOC0wLjUtMS42LTAuNS0yLjUKCQkJczAuMi0xLjcsMC41LTIuNWMwLjMtMC44LDAuOC0xLjQsMS4zLTJjMC42LTAuNiwxLjItMSwyLTEuM2MwLjgtMC4zLDEuNi0wLjUsMi41LTAuNWMwLjksMCwxLjcsMC4yLDIuNSwwLjUKCQkJYzAuOCwwLjMsMS40LDAuNywyLDEuM2MwLjYsMC42LDEsMS4yLDEuMywyYzAuMywwLjgsMC41LDEuNiwwLjUsMi41Uzg0LjcsMTcuMiw4NC40LDE3Ljl6Ii8+PHBhdGggY2xhc3M9InN0MSIgZD0iTTEyMC42LDE2LjljLTAuNC0wLjYtMS0xLjEtMS43LTEuNGMtMC4yLTAuMS0wLjUtMC4yLTAuNy0wLjNjMCwwLDAsMCwwLDBjMC43LTAuMywxLjItMC44LDEuNi0xLjQKCQkJYzAuNC0wLjYsMC42LTEuMywwLjYtMi4yYzAtMS4zLTAuNS0yLjMtMS41LTNjLTEtMC44LTIuNC0xLjEtNC4zLTEuMWgtNy4ydjE2LjFoNy43YzIsMCwzLjYtMC40LDQuNi0xLjFjMS0wLjgsMS42LTEuOCwxLjYtMy4yCgkJCUMxMjEuMiwxOC4yLDEyMSwxNy41LDEyMC42LDE2Ljl6IE0xMTQuNCw5LjNjMS4yLDAsMi4xLDAuMiwyLjcsMC42YzAuNiwwLjQsMSwxLjEsMSwxLjlzLTAuMywxLjUtMSwxLjljLTAuNiwwLjQtMS41LDAuNi0yLjcsMC42CgkJCWgtNC43VjkuM0gxMTQuNHogTTExNy45LDIxYy0wLjcsMC40LTEuNiwwLjYtMi45LDAuNmgtNS4zdi01LjRoNS4zYzEuMywwLDIuMiwwLjIsMi45LDAuNmMwLjcsMC40LDEsMS4xLDEsMgoJCQlDMTE4LjksMTkuOSwxMTguNiwyMC42LDExNy45LDIxeiIvPjwvZz48L2c+PC9zdmc+';
@@ -427,7 +418,6 @@ var PHARM = KORB_DOSING.pharmacies
 // ─── FULL TEBRA PRESCRIBING DATA (exact fields for Compounded Drug Favorite entry) ──
 var SERM_COUNSEL = KORB_DOSING.counselingText.serm
 var SERM_MONITOR = KORB_DOSING.monitoringText.serm
-var CJC_COUNSEL = KORB_DOSING.counselingText.cjc
 var TESA_COUNSEL = KORB_DOSING.counselingText.tesa
 var TESA_MONITOR = KORB_DOSING.monitoringText.tesa
 
@@ -697,7 +687,7 @@ function populateFdnDose(){
   opts.forEach(function(d,i){
     var o=document.createElement('option');
     o.value=d;
-    o.textContent=(agent==='cjcipam' ? d+' mcg / '+d+' mcg' : d+' mcg') + (i===0?' (starting dose)':'');
+    o.textContent=d+' mcg' + (i===0?' (starting dose)':'');
     sel.appendChild(o);
   });
   sel.value=(opts.indexOf(prev)!==-1)?prev:opts[0];
@@ -711,9 +701,8 @@ function onProgramChange(){
   document.getElementById('fdnAgentGroup').style.display=(prog==='foundation')?'':'none';
   populateFdnDose();
   document.getElementById('gwSermDoseGroup').style.display=(prog==='gateway')?'':'none';
-  document.getElementById('peakCjcDoseGroup').style.display=(prog==='peakA')?'':'none';
   document.getElementById('peakTesaGroup').style.display=(prog==='peakB')?'':'none';
-  document.getElementById('ghkRow').style.display=(prog==='peakA'||prog==='peakB'||prog==='gateway')?'flex':'none';
+  document.getElementById('ghkRow').style.display=(prog==='peakB'||prog==='gateway')?'flex':'none';
   build();
 }
 
@@ -724,7 +713,7 @@ function renderIgf1Notes(){
   var g = document.getElementById('selGender') ? document.getElementById('selGender').value : '';
   var ceiling = g==='male' ? '&gt;190 ng/mL' : g==='female' ? '&gt;170 ng/mL' : '&gt;190 ng/mL (M) / &gt;170 ng/mL (F)';
   var text = 'Target IGF-1: 120\u2013160 ng/mL. Escalate if below target at 16-wk recheck. Reduce dose if IGF-1 '+ceiling+'.';
-  ['igf1NoteSerm','igf1NoteCjc','igf1NoteTesa'].forEach(function(id){
+  ['igf1NoteSerm','igf1NoteTesa'].forEach(function(id){
     var el = document.getElementById(id);
     if(el) el.innerHTML = text;
   });
@@ -770,7 +759,7 @@ function build(){
     var agentLabel=(agentSel==='compare')?'Compare All Agents':(FOUNDATION_AGENTS[agentSel]?FOUNDATION_AGENTS[agentSel].label:'');
     document.getElementById('pageSub').textContent='Foundation Program · '+agentLabel+' · 16-Week Rolling Cycle · Internal Use Only';
     buildFoundation();
-  } else if(prog==='peakA' || prog==='peakB'){
+  } else if(prog==='peakB'){
     document.getElementById('pageSub').textContent=PEAK_PATHWAYS[prog].label+' · 16-Week Rolling Cycle · Internal Use Only';
     buildPeak(prog);
   } else {
@@ -1017,7 +1006,7 @@ function buildFoundation(){
   if(ph){
     rg.style.display='';
     var doseLabel = fdnDose
-      ? (agentSel==='cjcipam' ? fdnDose+' mcg CJC-1295 / '+fdnDose+' mcg Ipamorelin' : fdnDose+' mcg')
+      ? fdnDose+' mcg'
       : ((agentMeta.doseLabelByPharm && agentMeta.doseLabelByPharm[pk])?agentMeta.doseLabelByPharm[pk]:agentMeta.doseLabel);
     var instr = ACTUAL_DIRECTIONS[rxKey][pk];
     rg.innerHTML='<div class="rx-card"><div class="rx-hdr">'+agentMeta.label+'</div><div class="rx-ph" style="background:'+ph.color+'">'+ph.name+'</div><div class="rx-body"><strong>Dose:</strong> '+doseLabel+'<br><strong>Active weeks:</strong> '+onStart+'\u2013'+onEnd+' of 16-week cycle<br><strong>Schedule:</strong> '+agentMeta.schedule+'<br><strong>Patient instructions:</strong> '+instr+'</div></div>';
@@ -1095,7 +1084,7 @@ function buildFoundation(){
   if(ph){
     var instr2 = ACTUAL_DIRECTIONS[rxKey][pk];
     var doseLabel2 = fdnDose
-      ? (agentSel==='cjcipam' ? fdnDose+' mcg CJC-1295 / '+fdnDose+' mcg Ipamorelin' : fdnDose+' mcg')
+      ? fdnDose+' mcg'
       : ((agentMeta.doseLabelByPharm && agentMeta.doseLabelByPharm[pk])?agentMeta.doseLabelByPharm[pk]:agentMeta.doseLabel);
     lines.push(agentMeta.label);
     lines.push('  Dose: '+doseLabel2+(agentMeta.titrate?'  |  Ladder: '+(agentMeta.titrationLadder||[]).join(' → ')+' mcg, titrated at 16-week visits based on IGF-1':''));
@@ -1155,9 +1144,6 @@ function buildFoundationCompare(){
 
 // Dose label + active-weeks window per drug key, for consistent Rx snapshot cards across programs
 function peakDoseLabel(key, pk){
-  if(key==='cjcipam') return FOUNDATION_AGENTS.cjcipam.doseLabelByPharm[pk];
-  if(key==='cjcipam150') return '150 mcg/150 mcg';
-  if(key==='cjcipam200') return '200 mcg/200 mcg';
   if(key==='tesamorelin1mg') return '1 mg';
   if(key==='tesamorelin15mg') return '1.5 mg';
   if(key==='tesamorelin2mg') return '2 mg';
@@ -1182,7 +1168,7 @@ function buildPeak(pathwayKey){
   var ghkOn=document.getElementById('ghkChk').checked;
   var bpcKey = 'bpc157';
 
-  // Resolve primary agent key (CJC-1295/Ipamorelin and Tesamorelin are both dose-selectable)
+  // Resolve primary agent key (Tesamorelin is dose-selectable; Pathway A retired 2026-12-09)
   var primaryKey = pathway.primaryKey;
   var primaryLabel = pathway.primaryLabel;
   var primaryDoseVal = '';
@@ -1191,11 +1177,6 @@ function buildPeak(pathwayKey){
     primaryKey = 'tesamorelin'+dose;
     primaryDoseVal = (dose==='15mg') ? '1.5mg' : dose;
     primaryLabel = 'Tesamorelin '+primaryDoseVal;
-  } else if(pathwayKey==='peakA'){
-    var cjcDose=document.getElementById('selCjcDose').value;
-    primaryKey = (cjcDose==='100') ? 'cjcipam' : 'cjcipam'+cjcDose;
-    primaryDoseVal = cjcDose;
-    primaryLabel = 'CJC-1295/Ipamorelin '+cjcDose+'mcg/'+cjcDose+'mcg';
   }
 
 
@@ -1589,7 +1570,6 @@ document.getElementById('patAge').addEventListener('input',build);
 document.getElementById('fdnAgentGroup').style.display=(document.getElementById('selProgram').value==='foundation')?'':'none';
 populateFdnDose();
 document.getElementById('gwSermDoseGroup').style.display=(document.getElementById('selProgram').value==='gateway')?'':'none';
-document.getElementById('peakCjcDoseGroup').style.display=(document.getElementById('selProgram').value==='peakA')?'':'none';
 
 // ─── VISIT TYPE ──────────────────────────────────────────────────────────────
 // Now derived from the Program/Pathway dropdown itself ('initial' option) rather

@@ -58,15 +58,6 @@ var SERM_MONITOR = [
   'Injection site reactions',
   'Adherence to 6-on/1-off schedule',
 ];
-var CJC_COUNSEL  = [
-  'Dual-peptide GH secretagogue combo — not GH replacement',
-  'Lifestyle (nutrition, resistance training, sleep) remains critical — not a substitute',
-  'Response varies between patients; benefit not guaranteed',
-  'Do not combine with other GH-axis therapies without provider approval',
-  '6 days ON / 1 day OFF pattern must be followed — your rest day is shown in your KORB treatment schedule',
-  'Take at bedtime on an empty stomach — timing is clinically relevant',
-  'Discard vial 28 days after initial puncture — do not use beyond this date regardless of remaining volume',
-];
 var TESA_COUNSEL = [
   'GH secretagogue targeting visceral fat reduction and body composition — not GH replacement',
   'Lifestyle (nutrition, resistance training, sleep) remains critical — not a substitute',
@@ -193,35 +184,6 @@ var KORB_DOSING = {
             "date": "2026-09-15",
             "dataVersion": "2.13",
             "fingerprint": "fp-fded1e3c-23457",
-            "blocks": 10,
-            "attests": "Reviewed the prescribing blocks on this document as rendered - drug formulation, Tebra favorite name, quantity, unit, refill, days supply, patient instructions, reason for compounding, pharmacy instructions and the charge codes - and approve them for use in prescribing."
-          }
-        }
-      },
-      "fhl:peakA": {
-        "signedBy": "Donald Stevenson, PA-C",
-        "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-25",
-        "dataVersion": "2.20",
-        "fingerprint": "fp-a23e0940-11961",
-        "blocks": 5,
-        "attests": "Reviewed the prescribing blocks on this document as rendered - drug formulation, Tebra favorite name, quantity, unit, refill, days supply, patient instructions, reason for compounding, pharmacy instructions and the charge codes - and approve them for use in prescribing.",
-        "note": "Re-signed 2026-11-25 after Greenwich was retired in every program (Greenwich Rx voluntary nationwide recall of compounded sterile products, 2026-11-20). Every GREENWICH entry was removed and FH&L peptides go to Premier only. The Premier entries, doses, quantities, sigs and charge codes are unchanged; the block count halved because only the Greenwich half was removed. Don asked for the re-sign in chat on 2026-11-25.",
-        "superseded": {
-          "signedBy": "Donald Stevenson, PA-C",
-          "role": "Director of Clinical Operations and Lead Provider",
-          "date": "2026-09-20",
-          "dataVersion": "2.14",
-          "fingerprint": "fp-e4d99efc-23521",
-          "blocks": 10,
-          "attests": "Reviewed the prescribing blocks on this document as rendered - drug formulation, Tebra favorite name, quantity, unit, refill, days supply, patient instructions, reason for compounding, pharmacy instructions and the charge codes - and approve them for use in prescribing.",
-          "note": "Re-signed after the 2026-09-20 syringe change. The syringe COUNT moved from Pharmacy Instructions to the front of Patient Instructions on the Premier peptide entries, at the pharmacy's request - they were missing it where it sat and shipping one pack of 10 against prescriptions calling for far more. Counts are unchanged and the block count is unchanged. The two Greenwich tesamorelin entries were deliberately left alone: theirs is a syringe SIZE instruction, not a count. Don reviewed all four on the live site and confirmed 2026-09-20: \"they're up to date, and they look good\".",
-          "superseded": {
-            "signedBy": "Donald Stevenson, PA-C",
-            "role": "Director of Clinical Operations and Lead Provider",
-            "date": "2026-09-15",
-            "dataVersion": "2.13",
-            "fingerprint": "fp-d2d5fd02-23521",
             "blocks": 10,
             "attests": "Reviewed the prescribing blocks on this document as rendered - drug formulation, Tebra favorite name, quantity, unit, refill, days supply, patient instructions, reason for compounding, pharmacy instructions and the charge codes - and approve them for use in prescribing."
           }
@@ -366,13 +328,14 @@ var KORB_DOSING = {
   },
 
   meta: {
-    version: '2.20',
+    version: '2.21',
     lastVerified: '2026-08-12',
     verifiedAgainst: [
       'KORB_Patient_Treatment_Schedule.html',
       'KORB_Provider_Clinical_Reference.html'
     ],
     changelog: [
+      '2026-12-09 (v2.21): CJC-1295 / IPAMORELIN REMOVED FROM FUNCTIONAL HEALTH & LONGEVITY, AND PEAK IS ONE PROGRAM. Don, 2026-12-09, effective for new prescriptions from 2027-01-01 as announced at the 10 Dec Deep Dive. Foundation now offers Sermorelin, BPC-157 or GHK-Cu; Peak Performance Pathway A (CJC-1295 / Ipamorelin plus BPC-157) is retired and Pathway B (Tesamorelin plus BPC-157) is now simply Peak Performance. The key stays peakB so its signature, links and charge code (PeakPeptideP02) carry over. Removed: the three CJC prescribing records, instructions, Foundation and Peak schedule entries, agent metadata, counselling text, the Foundation P03 code mapping, programs.peakA, pricing.peakA, peakPathways.peakA and the fhl:peakA sign-off record (its history is in git). No Sermorelin, BPC-157, GHK-Cu or Tesamorelin field changed. Charge codes FndnPeptideP03 and PeakPeptideP01 remain in Nick\'s sheet until he retires them.',
       '2026-11-25 (v2.20): GREENWICH REMOVED FROM FUNCTIONAL HEALTH & LONGEVITY. NO DOSE, AGENT, QUANTITY OR PREMIER FIELD CHANGED. Greenwich Rx issued a voluntary nationwide recall of its compounded sterile products on 2026-11-20 (potential lack of sterility assurance), and effective 2026-11-25 KORB sends nothing to Greenwich in any program (Don Stevenson, PA-C; korb-pharmacies.js v1.18). FH&L peptides go to Premier only. Removed: the Greenwich pharmacy entry, all 13 Greenwich patient and provider sigs (instructions, instructionsRx), the 13 GREENWICH Tebra Compounded Drug Favorites in prescribing, the Greenwich 50-unit syringe standard, the Greenwich CJC/Ipamorelin dose label, states.pausedPharmacy and states.singleSourceGreenwich. Every open FH&L state was already routed to Premier, so no open state changes pharmacy and none opens or closes. AR, CA and WA stay in unavailable and unavailableNoPharmacy with no restore date: no KORB peptide pharmacy is licensed there, and the temporarily unavailable framing is withdrawn. selfCheck() now loops over the pharmacies this file declares and fails any open state that is not in premierRouting. The FH&L prescribing sign-offs and the two FH&L patient tool sign-offs go stale with this change and need Don to re-read and re-sign.',
       '2026-11-19 (v2.19): FUNCTIONAL HEALTH & LONGEVITY CLOSES IN MICHIGAN. Premier is no longer licensed in Michigan, which now requires NABP accreditation (Premier weekly, 2026-11-18; korb-pharmacies.js v1.16). Premier was the only peptide pharmacy KORB had in MI, so MI joins unavailable and unavailableNoPharmacy. It is NOT in pausedPharmacy: there is no restore date. Don decided 2026-11-19. Open FH&L states go from 34 to 33. Don Stevenson, PA-C.',
       '2026-10-22 (v2.18): FUNCTIONAL HEALTH & LONGEVITY REOPENS IN INDIANA. IN was closed on 2026-09-11 for the pharmacy reason only, never for providers. Premier ships peptides to Indiana and IN was already in premierRouting, so the unavailableNoPharmacy flag was stale, and it made build-fhl-docs.js refuse to build. IN leaves unavailable, unavailableNoPharmacy and pausedPharmacy and routes to Premier. Providers: Fatou Thiam (CNP, staffs IN) and Kim Hildebrant (backup), both with collaboration agreements. Open FH&L states go from 33 to 34. Don Stevenson, PA-C.',
@@ -520,15 +483,6 @@ var KORB_DOSING = {
     bpc157: {
       premier:   'Inject 13 units subcutaneously once daily.'
     },
-    cjcipam: {
-      premier:   'Inject 5 units subcutaneously at bedtime, 6 days on, 1 day off, on an empty stomach.'
-    },
-    cjcipam150: {
-      premier:   'Inject 7.5 units subcutaneously at bedtime, 6 days on, 1 day off, on an empty stomach.'
-    },
-    cjcipam200: {
-      premier:   'Inject 10 units subcutaneously at bedtime, 6 days on, 1 day off, on an empty stomach.'
-    },
     ghkcu: {
       premier:   'Inject 20 units subcutaneously three times weekly in the evening.'
     },
@@ -573,15 +527,6 @@ var KORB_DOSING = {
   bpc157: {
     premier:'Inject 13 units subcutaneously once daily.'
   },
-  cjcipam: {
-    premier:'Inject 5 units subcutaneously at bedtime, 6 days on, 1 day off, on an empty stomach.'
-  },
-  cjcipam150: {
-    premier:'Inject 7.5 units subcutaneously at bedtime, 6 days on, 1 day off, on an empty stomach.'
-  },
-  cjcipam200: {
-    premier:'Inject 10 units subcutaneously at bedtime, 6 days on, 1 day off, on an empty stomach.'
-  },
   ghkcu: {
     premier:'Inject 20 units subcutaneously three times weekly in the evening.'
   },
@@ -600,7 +545,7 @@ var KORB_DOSING = {
 },
 
   // ── COUNSELING / MONITORING ────────────────────────────────
-  counselingText: { serm: SERM_COUNSEL, cjc: CJC_COUNSEL, tesa: TESA_COUNSEL },
+  counselingText: { serm: SERM_COUNSEL, tesa: TESA_COUNSEL },
   monitoringText: { serm: SERM_MONITOR, tesa: TESA_MONITOR },
 
   // ── TEBRA COMPOUNDED DRUG FAVORITE FIELDS ───────────────────────
@@ -736,75 +681,6 @@ var KORB_DOSING = {
       'Course completion vs. discontinuation',
       'Lifestyle: sleep, nutrition, structured rehab adherence',
     ]
-  },
-  cjcipam: {
-    name: 'CJC-1295 / Ipamorelin 100mcg/100mcg',
-    premier: {
-      label: 'PREMIER - CJC/Ipam 100 mcg/100 mcg SQ Inj',
-      fields: [
-        { field: 'Drug Formulation', val: 'CJC-1295 / Ipamorelin 2 mg/2 mg per 1mL inj', copy: true },
-        { field: 'Name', val: 'PREMIER - CJC/Ipam 100 mcg/100 mcg SQ Inj', copy: true },
-        { field: 'Allow Substitution', val: 'Yes - select Allow Substitution', copy: false },
-        { field: 'Quantity', val: '9', copy: true },
-        { field: 'Unit', val: 'ml', copy: true },
-        { field: 'Refill', val: '0', copy: true },
-        { field: 'Days Supply', val: '84', copy: true },
-        { field: 'Patient Instructions', val: 'DISPENSE 80 INSULIN SYRINGES. INJECT 5 UNITS SUBCUTANEOUSLY AT BEDTIME, 6 DAYS ON 1 DAY OFF, ON AN EMPTY STOMACH', copy: true },
-        { field: 'Reason for Compounding', val: 'Customized peptide dosing', copy: true },
-        { field: 'Pharmacy Instructions', val: 'Bill to KORB Health Group and ship to the patient. Customized peptide dosing.', copy: true },
-      ]
-    },
-    schedule: 'Nightly SQ · 6 days ON / 1 day OFF · Active Weeks 1–12, off Weeks 13–16 of cycle',
-    timing: 'Bedtime, on an empty stomach (≥2 hrs post-meal)',
-    storage: 'Refrigerate (36\u201346 \u00b0F). Do not freeze. Protect from light. Discard 28 days after initial puncture.',
-    counseling: CJC_COUNSEL,
-    monitor: SERM_MONITOR
-  },
-  cjcipam150: {
-    name: 'CJC-1295 / Ipamorelin 150mcg/150mcg',
-    premier: {
-      label: 'PREMIER - CJC/Ipam 150 mcg/150 mcg SQ Inj',
-      fields: [
-        { field: 'Drug Formulation', val: 'CJC-1295 / Ipamorelin 2 mg/2 mg per 1mL inj', copy: true },
-        { field: 'Name', val: 'PREMIER - CJC/Ipam 150 mcg/150 mcg SQ Inj', copy: true },
-        { field: 'Allow Substitution', val: 'Yes - select Allow Substitution', copy: false },
-        { field: 'Quantity', val: '9', copy: true },
-        { field: 'Unit', val: 'ml', copy: true },
-        { field: 'Refill', val: '0', copy: true },
-        { field: 'Days Supply', val: '84', copy: true },
-        { field: 'Patient Instructions', val: 'DISPENSE 80 INSULIN SYRINGES. INJECT 7.5 UNITS SUBCUTANEOUSLY AT BEDTIME, 6 DAYS ON 1 DAY OFF, ON AN EMPTY STOMACH', copy: true },
-        { field: 'Reason for Compounding', val: 'Customized peptide dosing', copy: true },
-        { field: 'Pharmacy Instructions', val: 'Bill to KORB Health Group and ship to the patient. Customized peptide dosing.', copy: true },
-      ]
-    },
-    schedule: 'Nightly SQ · 6 days ON / 1 day OFF · Active Weeks 1–12, off Weeks 13–16 of cycle',
-    timing: 'Bedtime, on an empty stomach (≥2 hrs post-meal)',
-    storage: 'Refrigerate (36\u201346 \u00b0F). Do not freeze. Protect from light. Discard 28 days after initial puncture.',
-    counseling: CJC_COUNSEL,
-    monitor: SERM_MONITOR
-  },
-  cjcipam200: {
-    name: 'CJC-1295 / Ipamorelin 200mcg/200mcg',
-    premier: {
-      label: 'PREMIER - CJC/Ipam 200 mcg/200 mcg SQ Inj',
-      fields: [
-        { field: 'Drug Formulation', val: 'CJC-1295 / Ipamorelin 2 mg/2 mg per 1mL inj', copy: true },
-        { field: 'Name', val: 'PREMIER - CJC/Ipam 200 mcg/200 mcg SQ Inj', copy: true },
-        { field: 'Allow Substitution', val: 'Yes - select Allow Substitution', copy: false },
-        { field: 'Quantity', val: '9', copy: true },
-        { field: 'Unit', val: 'ml', copy: true },
-        { field: 'Refill', val: '0', copy: true },
-        { field: 'Days Supply', val: '84', copy: true },
-        { field: 'Patient Instructions', val: 'DISPENSE 80 INSULIN SYRINGES. INJECT 10 UNITS SUBCUTANEOUSLY AT BEDTIME, 6 DAYS ON 1 DAY OFF, ON AN EMPTY STOMACH', copy: true },
-        { field: 'Reason for Compounding', val: 'Customized peptide dosing', copy: true },
-        { field: 'Pharmacy Instructions', val: 'Bill to KORB Health Group and ship to the patient. Customized peptide dosing.', copy: true },
-      ]
-    },
-    schedule: 'Nightly SQ · 6 days ON / 1 day OFF · Active Weeks 1–12, off Weeks 13–16 of cycle',
-    timing: 'Bedtime, on an empty stomach (≥2 hrs post-meal)',
-    storage: 'Refrigerate (36\u201346 \u00b0F). Do not freeze. Protect from light. Discard 28 days after initial puncture.',
-    counseling: CJC_COUNSEL,
-    monitor: SERM_MONITOR
   },
   ghkcu: {
     name: 'GHK-Cu',
@@ -984,15 +860,6 @@ var KORB_DOSING = {
   bpc157: { key:'bpc157', label:'BPC-157', onWeeks:[1,8], doseLabel:'500 mcg', titrate:false,
     schedule:'Daily SQ · Active Weeks 1–8, off Weeks 9–16 of cycle',
     timing:'Any consistent time daily. No food restriction.' },
-  cjcipam: { key:'cjcipam', label:'CJC-1295 / Ipamorelin', onWeeks:[1,12],
-    doseLabel:'100 mcg / 100 mcg (starting dose)',
-    doseLabelByPharm:{ premier:'100 mcg CJC-1295 / 100 mcg Ipamorelin' },
-    titrate:true,
-    titrationLadder:['100','150','200'],
-    titrationNote:'Titrate 100 → 150 → 200 mcg at 16-week visits. All three doses ' +
-      'dispense the same quantity, so titration changes no vial and no cost.',
-    schedule:'Nightly SQ · 6 days ON / 1 day OFF · Active Weeks 1–12, off Weeks 13–16 of cycle',
-    timing:'Before bed, on an empty stomach' },
   ghkcu1mg: { key:'ghkcu1mg', label:'GHK-Cu', onWeeks:[1,12], doseLabel:'1 mg', titrate:false,
     schedule:'Daily SQ (evening) · Active Weeks 1–12, off Weeks 13–16 of cycle',
     timing:'Evening, at a consistent time each day' }
@@ -1003,9 +870,6 @@ var KORB_DOSING = {
      2026-09-05. Schedule does not vary by dose within an agent; the entries exist
      so the lookup cannot miss. selfCheck now asserts the coverage. */
   peakSchedule: {
-  cjcipam: { schedule:'Nightly SQ · 6 days ON / 1 day OFF · Active Weeks 1–12, off Weeks 13–16 of cycle', timing:'Before bed, on an empty stomach' },
-  cjcipam150: { schedule:'Nightly SQ · 6 days ON / 1 day OFF · Active Weeks 1–12, off Weeks 13–16 of cycle', timing:'Before bed, on an empty stomach' },
-  cjcipam200: { schedule:'Nightly SQ · 6 days ON / 1 day OFF · Active Weeks 1–12, off Weeks 13–16 of cycle', timing:'Before bed, on an empty stomach' },
   tesamorelin1mg: { schedule:'Nightly SQ · 6 days ON / 1 day OFF · Active Weeks 1–12, off Weeks 13–16 of cycle', timing:'Evening' },
   tesamorelin15mg: { schedule:'Nightly SQ · 6 days ON / 1 day OFF · Active Weeks 1–12, off Weeks 13–16 of cycle', timing:'Evening' },
   tesamorelin2mg: { schedule:'Nightly SQ · 6 days ON / 1 day OFF · Active Weeks 1–12, off Weeks 13–16 of cycle', timing:'Evening' },
@@ -1013,14 +877,8 @@ var KORB_DOSING = {
   ghkcu: { schedule:'3x weekly SQ (evening) · Optional add-on · Weeks 5–8 of each 16-week cycle', timing:'3 times weekly, evening' }
 },
   peakPathways: {
-  peakA: {
-    label: 'Peak Performance — Pathway A',
-    primaryKey: 'cjcipam',
-    primaryLabel: 'CJC-1295 / Ipamorelin',
-    doseSelectable: false
-  },
   peakB: {
-    label: 'Peak Performance — Pathway B',
+    label: 'Peak Performance',
     primaryKey: null, // resolved at runtime to tesamorelin1mg / tesamorelin2mg based on dose selector
     primaryLabel: 'Tesamorelin',
     doseSelectable: true
@@ -1090,33 +948,6 @@ var KORB_DOSING = {
       how: 'Subcutaneous (SQ) injection — fatty tissue under the skin',
       pillLabel: 'daily', pillBg: '#1D7A35'
     },
-    cjcipam: {
-      label: 'CJC-1295 / Ipamorelin', dose: '100 mcg CJC-1295 / 100 mcg Ipamorelin', color: '#21275B',
-      onWeeksFoundation: [1, 12],
-      cadence: 'sixOnOneOff',
-
-      schedule: '6 days on, 1 day off', timing: 'Bedtime · Empty stomach (2+ hrs after eating)',
-      how: 'Subcutaneous (SQ) injection — fatty tissue under the skin',
-      pillLabel: '6 on / 1 off', pillBg: '#21275B'
-    },
-    cjcipam150: {
-      label: 'CJC-1295 / Ipamorelin', dose: '150 mcg CJC-1295 / 150 mcg Ipamorelin', color: '#21275B',
-      onWeeksFoundation: [1, 12],
-      cadence: 'sixOnOneOff',
-
-      schedule: '6 days on, 1 day off', timing: 'Bedtime · Empty stomach (2+ hrs after eating)',
-      how: 'Subcutaneous (SQ) injection — fatty tissue under the skin',
-      pillLabel: '6 on / 1 off', pillBg: '#21275B'
-    },
-    cjcipam200: {
-      label: 'CJC-1295 / Ipamorelin', dose: '200 mcg CJC-1295 / 200 mcg Ipamorelin', color: '#21275B',
-      onWeeksFoundation: [1, 12],
-      cadence: 'sixOnOneOff',
-
-      schedule: '6 days on, 1 day off', timing: 'Bedtime · Empty stomach (2+ hrs after eating)',
-      how: 'Subcutaneous (SQ) injection — fatty tissue under the skin',
-      pillLabel: '6 on / 1 off', pillBg: '#21275B'
-    },
     ghkcu: {
       label: 'GHK-Cu', dose: '2 mg', color: '#4A148C',
       onWeeksOptionalAddon: [5, 8],   // Gateway/Peak optional add-on only. This is the ONLY true optional add-on in the program structure. Foundation's GHK-Cu is ghkcu1mg below, a different regimen.
@@ -1171,7 +1002,7 @@ var KORB_DOSING = {
   programs: {
     foundation: {
       label: 'Foundation Program',
-      agentChoices: ['sermorelin', 'cjcipam', 'bpc157', 'ghkcu1mg'],   // provider selects ONE
+      agentChoices: ['sermorelin', 'bpc157', 'ghkcu1mg'],   // provider selects ONE
       stagger: false,
       /* Foundation has no add-on. GHK-Cu joined it on 2026-10-13 as a fourth
          single-agent choice, ghkcu1mg - 1 mg daily, Weeks 1-12 - which patients
@@ -1180,7 +1011,10 @@ var KORB_DOSING = {
          16-week renewal like the other three. */
       optionalAddon: null,
 
-      /* Titration added to Foundation 2026-09-05, decided by Don.
+      /* CJC-1295 / Ipamorelin LEFT FOUNDATION 2026-12-09 (Don), with Peak Pathway A.
+         The CJC paragraphs below are history; there is no CJC record left.
+
+         Titration added to Foundation 2026-09-05, decided by Don.
          CJC-1295/Ipamorelin matches Peak Pathway A exactly - 100 / 150 / 200.
          Sermorelin matches Gateway MINUS the 500 mcg step.
 
@@ -1202,7 +1036,6 @@ var KORB_DOSING = {
          GHK-Cu in Foundation is 1 mg only, no ladder (Don, 2026-10-13). */
       primaryDoseOptions: {
         sermorelin: ['200', '300', '400'],
-        cjcipam:    ['100', '150', '200'],
         bpc157:     null,
         ghkcu1mg:   null
       },
@@ -1231,17 +1064,8 @@ var KORB_DOSING = {
       optionalAddon: 'ghkcu',                    // the only optional add-on
       stagger: true   // primary day 1, BPC-157 week 3, GHK-Cu (if on) week 5
     },
-    peakA: {
-      label: 'Peak Performance — Pathway A',
-      usesPeakSchedule: true,   // reads peakSchedule for its agent timing
-      primaryFamily: 'cjcipam',
-      primaryDoseOptions: ['100', '150', '200'],
-      baseProtocol: ['cjcipam', 'bpc157'],
-      optionalAddon: 'ghkcu',
-      stagger: true
-    },
     peakB: {
-      label: 'Peak Performance — Pathway B',
+      label: 'Peak Performance',
       usesPeakSchedule: true,   // reads peakSchedule for its agent timing
       primaryFamily: 'tesamorelin',
       primaryDoseOptions: ['1mg', '15mg', '2mg'],
@@ -1302,7 +1126,6 @@ var KORB_DOSING = {
       codeByAgent: {
         bpc157:     { partner: 'FndnPeptideP01' },
         sermorelin: { partner: 'FndnPeptideP02' },
-        cjcipam:    { partner: 'FndnPeptideP03' },
         ghkcu1mg:   { partner: 'FndnPeptideP04' }
       }
     },
@@ -1311,13 +1134,8 @@ var KORB_DOSING = {
       partner: { payment: 299.00, total: 1196.00 },
       code: { partner: 'GatePeptideP01' }
     },
-    peakA: {
-      label: 'Peak Performance — Pathway A',
-      partner: { payment: 399.00, total: 1596.00 },
-      code: { partner: 'PeakPeptideP01' }
-    },
     peakB: {
-      label: 'Peak Performance — Pathway B',
+      label: 'Peak Performance',
       partner: { payment: 399.00, total: 1596.00 },
       code: { partner: 'PeakPeptideP02' }
     },
@@ -1489,7 +1307,6 @@ var KORB_DOSING = {
 
   resolvePrimaryKey: function (family, doseVal) {
     if (family === 'sermorelin') return (doseVal === '200') ? 'sermorelin' : 'sermorelin' + doseVal;
-    if (family === 'cjcipam')    return (doseVal === '100') ? 'cjcipam'    : 'cjcipam' + doseVal;
     if (family === 'tesamorelin') return 'tesamorelin' + doseVal;
     return family;
   },

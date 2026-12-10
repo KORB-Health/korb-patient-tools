@@ -36,7 +36,7 @@ const add = (code, price, where) => { if (code) want.push([code, price, where]);
 
 add(P.baseline.code, P.baseline.partner, 'baseline labs');
 add(P.ghkcu.code, P.ghkcu.partner, 'GHK-Cu add-on');
-['foundation', 'gateway', 'peakA', 'peakB'].forEach(function (k) {
+['foundation', 'gateway', 'peakB'].forEach(function (k) {
   const p = P[k];
   if (p.code) {
     Object.keys(p.code).forEach(function (ref) {

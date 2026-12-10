@@ -213,8 +213,7 @@ body.korb-site .top-btn:hover{background:var(--ks-navy);color:#fff;}
       <select id="selProgram" onchange="onProgramChange()">
         <option value="foundation">Foundation (one medication)</option>
         <option value="gateway">Gateway (two medications)</option>
-        <option value="peakA">Peak, Pathway A (CJC-1295 / Ipamorelin)</option>
-        <option value="peakB">Peak, Pathway B (Tesamorelin)</option>
+        <option value="peakB">Peak (two medications)</option>
       </select>
     </div>
     <div class="cg" id="fdnGroup" style="display:none;">
@@ -232,10 +231,6 @@ body.korb-site .top-btn:hover{background:var(--ks-navy);color:#fff;}
     <div class="cg" id="gwSermDoseGroup" style="display:none;">
       <label for="selGwSermDose">My Sermorelin Dose (mcg = micrograms)</label>
       <select id="selGwSermDose" onchange="build()"></select>
-    </div>
-    <div class="cg" id="peakCjcDoseGroup" style="display:none;">
-      <label for="selCjcDose">My CJC-1295 / Ipamorelin Dose (mcg = micrograms)</label>
-      <select id="selCjcDose" onchange="build()"></select>
     </div>
     <div class="cg" id="tesaGroup" style="display:none;">
       <label for="selDose">My Tesamorelin Dose</label>
@@ -268,7 +263,7 @@ body.korb-site .top-btn:hover{background:var(--ks-navy);color:#fff;}
 
 <script src="korb-quest.js?v=7e00a689"></script>
 <script src="korb-pharmacies.js?v=3b55fb7a"></script>
-<script src="korb-dosing-data.js?v=d94e558e"></script>
+<script src="korb-dosing-data.js?v=76854cad"></script>
 <script>
 // ── PHARMACY DATA ─────────────────────────────────────────────────────
 // Pharmacy is selected directly by the patient - no state lookup. Premier only since
@@ -304,12 +299,6 @@ var EDU={
     notFor:'',
     expect:'BPC-157 is a short-course therapy. It runs for part of your 16-week cycle rather than all of it; your schedule above shows your exact active weeks. Changes, if any, usually come gradually over the full cycle. Your provider will reassess at your 16-week visit.'
   },
-  cjcipam:{
-    what:'CJC-1295 / Ipamorelin is a combination of two lab-made peptides that prompt your body to release its own growth hormone, in natural bursts and for longer.',
-    maySupport:['Body composition (your balance of muscle and fat), as part of an exercise and nutrition plan','Sleep quality','Recovery after exercise','General wellness'],
-    notFor:'',
-    expect:'Any response usually comes gradually over the full 12-week active course, and some patients notice little. Your provider will review IGF-1 at your 16-week renewal visit.'
-  },
   ghkcu:{
     what:'GHK-Cu is a copper-containing peptide found naturally in the body. It is being studied for skin and tissue health.',
     maySupport:['Skin quality','Recovery'],
@@ -343,14 +332,12 @@ var EDU={
     expect:'Same as the 1 mg and 2 mg formulations — response varies. Your provider will assess at each 16-week renewal visit and may adjust dose as appropriate.'
   }
 };
-// Sermorelin and CJC-1295/Ipamorelin education content is the same regardless of
+// Sermorelin education content is the same regardless of
 // dose step — only the injection amount changes, not what the medication is or does.
 // Alias the higher-dose keys to the same content as the base entry.
 EDU.sermorelin300=EDU.sermorelin;
 EDU.sermorelin400=EDU.sermorelin;
 EDU.sermorelin500=EDU.sermorelin;
-EDU.cjcipam150=EDU.cjcipam;
-EDU.cjcipam200=EDU.cjcipam;
 
 // Date helpers
 function addDays(d,n){var r=new Date(d);r.setDate(r.getDate()+n);return r;}
@@ -425,8 +412,8 @@ function syringeCapacity(pk,units){
 }
 
 // ── Foundation: agent → dose ladder ─────────────────────────────────────────
-// Foundation titrates, decided by Don 2026-09-05: sermorelin 200/300/400 and
-// CJC-1295/Ipamorelin 100/150/200. Sermorelin 500 mcg is deliberately NOT in
+// Foundation titrates, decided by Don 2026-09-05: sermorelin 200/300/400 (CJC-1295/
+// Ipamorelin left FH&L 2026-12-09). Sermorelin 500 mcg is deliberately NOT in
 // Foundation - it is a margin ceiling rather than a clinical one, and a patient
 // who needs 500 moves to Gateway. BPC-157 is 500 mcg in every program and has
 // no ladder, so its picker stays hidden.
@@ -453,14 +440,14 @@ function fillFoundationDoses(){
 
 function onFoundationAgentChange(){ fillFoundationDoses(); build(); }
 
-// Gateway, Peak A and Peak B, from the same file. These were typed as <option>
+// Gateway and Peak, from the same file (Peak Pathway A retired 2026-12-09). These were typed as <option>
 // tags until 2026-09-25, duplicating programs.<x>.primaryDoseOptions: the
 // KORB_GLP1_Dose_Guide.html failure again, a hand-kept list beside the data
 // that would have gone on offering a dose after the data dropped it. The label
 // is the agent's own dose string, so the option says what the medication says.
 function fillProgramDoses(){
   // Inside the function: the page calls this at load, above where a top-level var would be assigned.
-  var PROGRAM_DOSE_SELECT={gateway:'selGwSermDose',peakA:'selCjcDose',peakB:'selDose'};
+  var PROGRAM_DOSE_SELECT={gateway:'selGwSermDose',peakB:'selDose'};
   Object.keys(PROGRAM_DOSE_SELECT).forEach(function(prog){
     var P=KORB_DOSING.programs[prog];
     var sel=document.getElementById(PROGRAM_DOSE_SELECT[prog]);
@@ -484,9 +471,8 @@ function onProgramChange(){
   if(prog==='foundation'){ fillFoundationDoses(); }
   else { document.getElementById('fdnDoseGroup').style.display='none'; }
   document.getElementById('gwSermDoseGroup').style.display=(prog==='gateway')?'':'none';
-  document.getElementById('peakCjcDoseGroup').style.display=(prog==='peakA')?'':'none';
   document.getElementById('tesaGroup').style.display=(prog==='peakB')?'':'none';
-  var showAddon=prog==='gateway'||prog==='peakA'||prog==='peakB';
+  var showAddon=prog==='gateway'||prog==='peakB';
   document.getElementById('addonRow').style.display=showAddon?'flex':'none';
   build();
 }
@@ -525,17 +511,13 @@ function build(){
     var sermDose=document.getElementById('selGwSermDose').value;
     agentKeys=[KORB_DOSING.resolvePrimaryKey('sermorelin',sermDose),'bpc157'];
     if(ghkOn) agentKeys.push('ghkcu');
-  } else if(prog==='peakA'){
-    var cjcDose=document.getElementById('selCjcDose').value;
-    agentKeys=[KORB_DOSING.resolvePrimaryKey('cjcipam',cjcDose),'bpc157'];
-    if(ghkOn) agentKeys.push('ghkcu');
   } else if(prog==='peakB'){
     var dose=document.getElementById('selDose').value;
     agentKeys=[KORB_DOSING.resolvePrimaryKey('tesamorelin',dose),'bpc157'];
     if(ghkOn) agentKeys.push('ghkcu');
   }
 
-  var progLabels={foundation:'Foundation Program',gateway:'Gateway Program',peakA:'Peak, Pathway A (CJC-1295 / Ipamorelin)',peakB:'Peak, Pathway B (Tesamorelin)'};
+  var progLabels={foundation:'Foundation Program',gateway:'Gateway Program',peakB:'Peak Program'};
   var html='';
 
   // Program header
@@ -782,7 +764,6 @@ function getActiveWks(key,prog){
 function getPillLabel(key,prog){
   if(key.startsWith('sermorelin')) return 'Sermorelin &nbsp;·&nbsp; 6 on / 1 off';
   if(key==='bpc157') return 'BPC-157 &nbsp;·&nbsp; Daily';
-  if(key.startsWith('cjcipam')) return 'CJC / Ipam &nbsp;·&nbsp; 6 on / 1 off';
   if(key==='ghkcu') return 'GHK-Cu &nbsp;·&nbsp; 3× / week';
   if(key==='ghkcu1mg') return 'GHK-Cu &nbsp;·&nbsp; Daily';
   if(key.startsWith('tesamorelin')) return 'Tesamorelin &nbsp;·&nbsp; 6 on / 1 off';

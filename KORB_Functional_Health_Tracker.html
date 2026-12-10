@@ -222,8 +222,7 @@ body.korb-site .btn-ghost:hover,body.korb-site .btn-download:hover{background:va
       <option value="">Select your program…</option>
       <option value="foundation">Foundation (one medication)</option>
       <option value="gateway">Gateway (two medications)</option>
-      <option value="peakA">Peak, Pathway A (CJC-1295 / Ipamorelin)</option>
-      <option value="peakB">Peak, Pathway B (Tesamorelin)</option>
+      <option value="peakB">Peak (two medications)</option>
     </select>
 
     <div id="agentPickWrap" style="display:none;">
@@ -310,7 +309,7 @@ body.korb-site .btn-ghost:hover,body.korb-site .btn-download:hover{background:va
 </div>
 
 <script src="korb-pharmacies.js?v=3b55fb7a"></script>
-<script src="korb-dosing-data.js?v=d94e558e"></script>
+<script src="korb-dosing-data.js?v=76854cad"></script>
 <script>
 /* ============================================================================
    KORB FUNCTIONAL HEALTH TRACKER
@@ -432,7 +431,7 @@ function onProgramChange(){
     // the dose picker is filled from the agent, not from the program.
     onFoundationAgentChange();
   } else {
-    var famLabel = prog === 'gateway' ? 'Sermorelin' : (prog === 'peakA' ? 'CJC-1295 / Ipamorelin' : 'Tesamorelin');
+    var famLabel = prog === 'gateway' ? 'Sermorelin' : 'Tesamorelin';
     document.getElementById('dosePickLbl').textContent = famLabel + ' dose';
     doseWrap.style.display = 'block';
     P.primaryDoseOptions.forEach(function(d){
@@ -447,7 +446,7 @@ function onProgramChange(){
 
 // ── Foundation: agent → dose ladder ─────────────────────────────────────────
 // Foundation carries a titration ladder per agent, added 2026-09-05 by Don's
-// decision: sermorelin 200/300/400 and CJC 100/150/200. Sermorelin 500 is
+// decision: sermorelin 200/300/400 (CJC left FH&L 2026-12-09). Sermorelin 500 is
 // deliberately absent - it is a margin ceiling, not a clinical one, and a
 // patient who needs it moves to Gateway. BPC-157 is 500 mcg in every program
 // and has no ladder, so its picker stays hidden.
@@ -626,7 +625,7 @@ function weekActiveAgents(weekNum){
 
 // ── Render: everything ───────────────────────────────────────────────────
 function renderAll(){
-  var progLabels = { foundation:'Foundation', gateway:'Gateway', peakA:'Peak, Pathway A (CJC-1295 / Ipamorelin)', peakB:'Peak, Pathway B (Tesamorelin)' };
+  var progLabels = { foundation:'Foundation', gateway:'Gateway', peakB:'Peak' };
   document.getElementById('progTitle').textContent = progLabels[state.prog];
 
   var today = new Date(); today.setHours(0,0,0,0);

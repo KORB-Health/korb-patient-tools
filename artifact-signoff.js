@@ -164,6 +164,8 @@ const TOOL_META = {
 function excluded(f) {
   if (/^Provider_Reference\/GLP1\//.test(f)) return 'generated document - rx-signoff.js';
   if (/_Clinical_Reference\.html$/.test(f)) return 'generated document - rx-signoff.js';
+  if (f === 'Provider_Reference/KORB_FHL_Peak_Pathway_A_Provider_Reference.html')
+    return 'retired 2026-12-09 - redirect to the Peak (Pathway_B) provider reference';
   if (/^Provider_Reference\/KORB_FHL_.*_Provider_Reference\.html$/.test(f))
     return 'generated document - rx-signoff.js';
   if (f === 'KORB_Patient_Hub.html') return 'patient-facing, not a provider tool';
@@ -227,6 +229,12 @@ fs.readdirSync(path.join(ROOT, 'Patient_Education'))
   .filter(function (f) { return /\.html$/.test(f); })
   .sort()
   .forEach(function (f) {
+    /* Retired handouts are redirects with no content of their own: listed as
+       excluded, never fingerprinted. CJC-1295 / Ipamorelin, 2026-12-09. */
+    if (f === 'KORB_Patient_Ed_CJC_Ipamorelin.html') {
+      EXCLUDED.push({ file: 'Patient_Education/' + f, why: 'retired 2026-12-09 - redirect to KORB_Longevity_Hub.html' });
+      return;
+    }
     const isHandout = /^KORB_Patient_Ed_/.test(f);
     const id = f.replace(/^KORB_Patient_Ed_/, '').replace(/^KORB_/, '').replace(/\.html$/, '');
     /* The per-product medication pages open at a dose from their link, so they
@@ -811,7 +819,7 @@ PROBES.fhlSchedule = function () {
   var START = '2099-01-05';
   var $ = function (id) { return document.getElementById(id); };
   var vals = function (id) { return [].map.call($(id).options, function (o) { return o.value; }).filter(Boolean); };
-  var DOSE = { gateway: 'selGwSermDose', peakA: 'selCjcDose', peakB: 'selDose' };
+  var DOSE = { gateway: 'selGwSermDose', peakB: 'selDose' };
   var out = {}, options = {};
   vals('selProgram').forEach(function (prog) {
     $('selProgram').value = prog; onProgramChange();

@@ -118,7 +118,7 @@ body.korb-site .fine{border-top-color:var(--ks-line);}
      korb-charges.js is deliberately NOT loaded: this page never shows a price. -->
 <script src="../korb-pharmacies.js?v=3b55fb7a"></script>
 <script src="../korb-glp1-data.js?v=3e14b513"></script>
-<script src="../korb-dosing-data.js?v=d94e558e"></script>
+<script src="../korb-dosing-data.js?v=76854cad"></script>
 <script src="../korb-womens-data.js?v=83cd874b"></script>
 <script src="../korb-addons-data.js?v=db6fb5fe"></script>
 <script>
@@ -159,18 +159,17 @@ body.korb-site .fine{border-top-color:var(--ks-line);}
   /* FUNCTIONAL HEALTH & LONGEVITY: program names and what each includes come
      from korb-dosing-data.js, so a change to a program reaches this page. */
   (function () {
-    var HANDOUT = { sermorelin: 'Sermorelin', bpc157: 'BPC157', cjcipam: 'CJC_Ipamorelin', ghkcu: 'GHK_Cu', ghkcu1mg: 'GHK_Cu', tesamorelin: 'Tesamorelin' };
-    var OVERVIEW = { foundation: 'Foundation', gateway: 'Gateway', peakA: 'Peak', peakB: 'Peak' };
+    var HANDOUT = { sermorelin: 'Sermorelin', bpc157: 'BPC157', ghkcu: 'GHK_Cu', ghkcu1mg: 'GHK_Cu', tesamorelin: 'Tesamorelin' };
+    var OVERVIEW = { foundation: 'Foundation', gateway: 'Gateway', peakB: 'Peak' };
     function nm(k) { var a = D.agents[k]; return ((a && (a.name || a.label)) || k).replace(/\s+\d+(\.\d+)?\s*mg$/i, ''); }
     var P = D.programs;
     var rows = [
       ['foundation', 'One peptide of your choice: ' + P.foundation.agentChoices.map(nm).join(', ') + '.'],
       ['gateway', P.gateway.baseProtocol.map(nm).join(' and ') + ', with ' + nm(P.gateway.optionalAddon) + ' as an option.'],
-      ['peakA', P.peakA.baseProtocol.map(nm).join(' and ') + ', with ' + nm(P.peakA.optionalAddon) + ' as an option.'],
       ['peakB', P.peakB.baseProtocol.map(function (k) { return /^tesamorelin/.test(k) ? 'Tesamorelin' : nm(k); }).join(' and ') + ', with ' + nm(P.peakB.optionalAddon) + ' as an option.']
     ];
     var agents = {};
-    [].concat(P.foundation.agentChoices, P.gateway.baseProtocol, P.peakA.baseProtocol, P.peakB.baseProtocol, [P.gateway.optionalAddon]).forEach(function (k) {
+    [].concat(P.foundation.agentChoices, P.gateway.baseProtocol, P.peakB.baseProtocol, [P.gateway.optionalAddon]).forEach(function (k) {
       var key = /^tesamorelin/.test(k) ? 'tesamorelin' : k; var h = HANDOUT[key]; if (h) agents[h] = /^tesamorelin/.test(k) ? 'Tesamorelin' : nm(k);
     });
     programs.push({

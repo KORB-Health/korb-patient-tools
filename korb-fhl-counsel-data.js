@@ -61,8 +61,8 @@
    ============================================================================ */
 var KORB_FHL_COUNSEL = {
   meta: {
-    version: '1.2',
-    updated: '2026-11-30',
+    version: '1.3',
+    updated: '2026-12-09',   /* 1.3: CJC-1295 / Ipamorelin and Peak Pathway A removed (Don, 2026-12-09) */
     source: 'KORB Provider Peptide QA Counseling Guide.docx (2026-07-04), corrected'
   },
 
@@ -136,11 +136,6 @@ var KORB_FHL_COUNSEL = {
         positioning: 'Investigational recovery-support peptide',
         talkingPoint: 'The evidence base is primarily preclinical and animal data. No ' +
           'large human trials. Counsel conservatively.'
-      },
-      cjcipam: {
-        positioning: 'Dual GH-axis stimulator',
-        talkingPoint: 'Supports pulsatile GH/IGF-1 signaling. Human pharmacokinetic and ' +
-          'endocrine data exist, but body composition outcomes are extrapolated.'
       },
       ghkcu: {
         positioning: 'Copper-binding peptide',
@@ -263,11 +258,6 @@ var KORB_FHL_COUNSEL = {
             'and metabolic safety.',
             'Monitoring matters because GH-class effects can include fluid retention, ' +
             'arthralgia, carpal-tunnel-type symptoms and insulin resistance.'] },
-      { q: 'How should I explain CJC-1295/Ipamorelin?',
-        a: ['CJC-1295/Ipamorelin is a dual GH-axis stimulation approach. It may support ' +
-            'GH/IGF-1 signaling, sleep, recovery and body composition goals, but the body ' +
-            'composition benefits are extrapolated from GH-axis literature rather than ' +
-            'proven in large outcome trials for this use.'] },
       { q: 'How should I explain GHK-Cu?',
         a: ['GHK-Cu is a copper-binding peptide used for tissue, collagen and skin-support ' +
             'goals. Because it involves copper biology, KORB requires copper-related ' +
@@ -457,7 +447,7 @@ var KORB_FHL_COUNSEL = {
 
     /* Every family any program offers, in first-seen order. */
     var families = [];
-    ['foundation', 'gateway', 'peakA', 'peakB'].forEach(function (k) {
+    ['foundation', 'gateway', 'peakB'].forEach(function (k) {
       var p = P[k];
       [].concat(p.agentChoices || [], p.baseProtocol || [], p.optionalAddon || [])
         .map(rowKey)
@@ -490,8 +480,7 @@ var KORB_FHL_COUNSEL = {
           rows: [
             ['Foundation', price('foundation'), fndRow],
             ['Gateway', price('gateway'), 'Staggered. ' + stagger('gateway')],
-            ['Peak Performance, Pathway A', price('peakA'), 'Staggered. ' + stagger('peakA')],
-            ['Peak Performance, Pathway B', price('peakB'), 'Staggered. ' + stagger('peakB') +
+            ['Peak Performance', price('peakB'), 'Staggered. ' + stagger('peakB') +
               ' The Tesamorelin dose is the provider\'s decision.']
           ] },
         { id: 'formulary', heading: 'Current active formulary', render: 'table',

@@ -492,33 +492,6 @@ var KORB_PATIENT_ED = {
           }
         }
       },
-      "handout:cjc_ipamorelin": {
-        "signedBy": "Donald Stevenson, PA-C",
-        "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-25",
-        "fingerprint": "fp-3cfb0ef9-11143",
-        "covers": "10626 characters, 18 headings",
-        "attests": "Reviewed this patient guide as rendered and approve it for release to patients.",
-        "note": "Re-signed 2026-11-25 on Don's instruction in chat (\"Sign all 38\") after a sentence-level review of every change since his last signature, each before-render verified against the signed fingerprint: the 2026-11-21 contact block (\"Questions? Contact KORB\", four rows, emergency line), \"our Care Team\" in place of \"KORB Operations\", the Men's Health overview no longer naming Functional Health & Longevity, \"Patient Portal\" capitalised on the Sexual Health handout, and on the injectable GLP-1 medication pages the vial check box of 2026-11-25 (ee82a16).",
-        "superseded": {
-          "signedBy": "Donald Stevenson, PA-C",
-          "role": "Director of Clinical Operations and Lead Provider",
-          "date": "2026-09-23",
-          "fingerprint": "fp-7b2fd004-11132",
-          "covers": "10621 characters, 18 headings",
-          "attests": "Reviewed this patient guide as rendered and approve it for release to patients.",
-          "note": "Re-read on the live Pages site 2026-09-23 and approved in one pass, after the Kris Mulkey review changes of 2026-09-22 and the run of corrections Don called while reading on 2026-09-23. Injection site reaction drops \"Common\", and baseline labs are now stated before the test list.",
-          "superseded": {
-            "signedBy": "Donald Stevenson, PA-C",
-            "role": "Director of Clinical Operations and Lead Provider",
-            "date": "2026-09-20",
-            "fingerprint": "fp-db49cab3-10293",
-            "covers": "9768 characters, 18 headings",
-            "attests": "Reviewed this patient handout as rendered, document by document, during the Build Review pass of 2026-09-19 and 2026-09-20. Corrections identified during that read were made and re-checked before the document was marked complete, and approve it for release to patients.",
-            "note": "RECORDED 2026-09-21 FROM A REVIEW DONE 2026-09-19 AND 2026-09-20, and dated to when the reading happened rather than when the record was written. Don worked through every patient page in the KORB Build Review artifact, raised corrections as he went, verified each one after it was made, and then marked the document complete. His marks saved into that artifact's own state and this register never saw them, which is why it read 'never signed' for two days. THE CONTENT WAS PROVEN UNCHANGED BEFORE THIS WAS WRITTEN, not assumed: every patient page was rendered at commit 65b8a52, the last commit before 2026-09-21, and compared against the current build. 21 of 23 are byte-identical in rendered text. The two that moved are the Testosterone handout and the Injection, Storage and Safety Guide, and neither is covered by this batch. So the fingerprint below is over the same words Don read."
-          }
-        }
-      },
       "handout:ghk_cu": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
@@ -1236,11 +1209,6 @@ var KORB_PATIENT_ED = {
           text: 'A growth hormone-releasing peptide. Patients use it for sleep, recovery and body composition goals. Injected most nights, 6 on and 1 off.'
         },
         {
-          key: 'cjcipam',
-          context: 'foundation',
-          text: 'A growth hormone-releasing peptide combination, used for goals similar to Sermorelin\'s. Injected most nights, 6 on and 1 off.'
-        },
-        {
           key: 'bpc157',
           context: 'foundation',
           text: 'A peptide being studied for recovery of muscles, tendons, ligaments and joints. Injected daily.'
@@ -1408,36 +1376,28 @@ var KORB_PATIENT_ED = {
       program: 'Functional Health & Longevity',
       title: 'Peak Program Overview',
       cycleWeeks: 16,
-      disclaimer: 'This guide is for educational reference only. It is not medical advice. Your KORB provider determines which pathway and dose are right for you. If you have questions, contact KORB by phone or email.',
+      disclaimer: 'This guide is for educational reference only. It is not medical advice. Your KORB provider determines your dose and add-ons. If you have questions, contact KORB by phone or email.',
       what: [
-        /* Kris Mulkey, 2026-09-24: her wording and her layout, the pathways on
-           lines of their own. The body composition and baseline labs definitions
-           are kept, and "your provider chooses" is said once, not twice. */
-        'Peak is KORB\'s option within the Functional Health & Longevity Program focused on performance and body composition (your balance of muscle and fat). It offers two pathways, each pairing a growth hormone-releasing medication with BPC-157 added later in the cycle:',
-        '**Pathway A:** CJC-1295 / Ipamorelin',
-        '**Pathway B:** Tesamorelin',
-        'Each has an optional GHK-Cu add-on. Your provider selects your pathway: you do not choose between the two on your own, and they are not combined. Baseline lab work (your first blood tests, before any treatment) is required.',
+        /* One pathway from 2026-12-09 (Don): CJC-1295 / Ipamorelin left FH&L and
+           Pathway A went with it, so the pathway lines and the tiers are gone and
+           Peak reads like Gateway. Baseline labs definition kept from Kris
+           Mulkey's 2026-09-24 wording. */
+        'Peak is KORB\'s option within the Functional Health & Longevity Program focused on performance and body composition (your balance of muscle and fat). It pairs Tesamorelin, a growth hormone-releasing medication, with BPC-157 added later in the cycle. An optional GHK-Cu add-on is available. Baseline lab work (your first blood tests, before any treatment) is required.',
         'These peptides are still being studied. Most are not FDA-approved for this specific use, and much of the current evidence comes from earlier-stage research rather than large, completed human studies. Your provider will explain what this means for your specific medication before you begin.'
       ],
-      tiersHeading: 'Choosing your pathway',
-      tiersLead: 'Both pathways run on the same 16-week cycle. The difference is the main medication.',
-      tiers: [
-        {
-          name: 'Pathway A, CJC-1295 / Ipamorelin',
-          text: 'A growth hormone-releasing peptide combination as your main medication, with BPC-157 added later and an optional GHK-Cu add-on.'
-        },
-        {
-          name: 'Pathway B, Tesamorelin',
-          text: 'Tesamorelin as your main medication, with BPC-157 added later and an optional GHK-Cu add-on. Tesamorelin comes in more than one strength, and your provider sets yours.'
-        }
-      ],
-      agentsHeading: 'The medications that run alongside your pathway',
-      agentsLead: 'Whichever pathway you are on, these run on the same schedule inside your cycle.',
+      agentsHeading: 'How your Peak combination works',
+      agentsLead: 'Two medications started at different points in the cycle by design, plus one optional add-on. Your Treatment Schedule shows your exact dates.',
       agents: [
+        {
+          key: 'tesamorelin1mg',
+          label: 'Tesamorelin',
+          context: 'foundation',
+          text: 'Your main medication, begun on your start date. Injected in the evening, 6 days on and 1 off. Tesamorelin comes in more than one strength, and your provider sets yours.'
+        },
         {
           key: 'bpc157',
           context: 'gatewayPeakBase',
-          text: 'Added after your main medication is already under way, not on your start date. Injected daily.'
+          text: 'Added after Tesamorelin is already under way, not on your start date. Injected daily.'
         },
         {
           key: 'ghkcu',
@@ -1496,7 +1456,6 @@ var KORB_PATIENT_ED = {
         'Follow your state or local rules for getting rid of sharps (used needles and syringes). [Find sharps disposal near you](https://safeneedledisposal.org/) by ZIP code.'
       ],
       keyReminders: [
-        'Your provider selects your pathway. Pathways A and B are alternatives, not a combination.',
         'GHK-Cu is optional and only included if prescribed.',
         'Baseline visit is labs only. No prescription is sent at your first visit.',
         'For current program pricing, contact our Care Team or ask your provider.'
@@ -1525,7 +1484,7 @@ var KORB_PATIENT_ED = {
       tiers: [
         {
           name: 'Foundation',
-          text: 'The single-medication option. One peptide is active at a time, chosen by your provider from Sermorelin, CJC-1295 / Ipamorelin, BPC-157 or GHK-Cu. Medications are never combined, though you may switch at a follow-up.'
+          text: 'The single-medication option. One peptide is active at a time, chosen by your provider from Sermorelin, BPC-157 or GHK-Cu. Medications are never combined, though you may switch at a follow-up.'
         },
         {
           /* GHK-Cu on Gateway is not new. korb-dosing-data.js has had Gateway at
@@ -1537,7 +1496,7 @@ var KORB_PATIENT_ED = {
         },
         {
           name: 'Peak',
-          text: 'The performance and body-composition option. Two pathways, each pairing a growth hormone-releasing medication with BPC-157 added later in the cycle: Pathway A is CJC-1295 / Ipamorelin, Pathway B is Tesamorelin. Each has an optional GHK-Cu add-on, and your provider chooses the pathway.'
+          text: 'The performance and body-composition option. Tesamorelin, a growth hormone-releasing medication, with BPC-157 added later in the cycle and an optional GHK-Cu add-on.'
         }
       ],
       /* These were missing from this overview entirely, and from Weight Loss and
@@ -2360,7 +2319,6 @@ var KORB_PATIENT_ED = {
               note: 'open the guide for the medication you were prescribed',
               choices: [
                 { href: 'KORB_Patient_Ed_Sermorelin.html', label: 'Sermorelin' },
-                { href: 'KORB_Patient_Ed_CJC_Ipamorelin.html', label: 'CJC-1295 / Ipamorelin' },
                 { href: 'KORB_Patient_Ed_BPC157.html', label: 'BPC-157' },
                 { href: 'KORB_Patient_Ed_Tesamorelin.html', label: 'Tesamorelin' },
                 { href: 'KORB_Patient_Ed_GHK_Cu.html', label: 'GHK-Cu' }
@@ -3508,125 +3466,6 @@ var KORB_PATIENT_ED = {
       ]
     },
 
-    cjc_ipamorelin: {
-      key: 'cjc_ipamorelin',
-      file: 'KORB_Patient_Ed_CJC_Ipamorelin',   /* the PUBLISHED name. Deriving it from the title
-                                  invented KORB_Patient_Ed_CJC_1295_Ipamorelin and would
-                                  have left the old file beside the new one. */
-      title: 'CJC-1295 / Ipamorelin Guide',
-      agentKey: 'cjcipam',
-      program: 'Functional Health & Longevity',
-      cycleWeeks: 16,
-      washoutWeeks: 4,
-
-      what: [
-        'CJC-1295 / Ipamorelin is a combination of two lab-made peptides that prompt your ' +
-        'body to release growth hormone. CJC-1295 makes the signal last longer, and ' +
-        'Ipamorelin triggers the release from the pituitary gland, a small gland at the ' +
-        'base of the brain that controls many of your hormones. Together they release ' +
-        'growth hormone in natural bursts, for longer.',
-        'Like Sermorelin, this combination works through your body\u2019s own system. ' +
-        'It does not replace growth hormone.',
-        'Your IGF-1 level, a blood marker that shows how much growth hormone your body is ' +
-        'making, is one of the main things your provider checks throughout your program.'
-      ],
-
-      mayHelp: {
-        lead: 'Patients use CJC-1295 / Ipamorelin for goals such as:',
-        items: [
-          'Body composition (your balance of muscle and fat), as part of an exercise and nutrition plan',
-          'Sleep quality',
-          'Recovery after exercise',
-          'General wellness'
-        ],
-        after: 'CJC-1295 / Ipamorelin is not FDA-approved for these uses, and the research for them is still limited. Results vary from person to person, and no result is guaranteed. Your provider will talk with you about what is realistic for you, and reviews how it is going at each follow-up.'
-      },
-
-      timingNotes: [
-        ['Timing matters',
-         'Inject at bedtime on an empty stomach. Growth hormone is released naturally during sleep, ' +
-         'and food, particularly carbohydrates, can blunt that release. Wait at least ' +
-         'two hours after your last meal.'],
-        ['Your dose is compounded for you',
-         'Always follow the units and schedule on your prescription label. Do not ' +
-         'estimate a dose or adjust it based on a prior fill.'],
-        ['The rest day is intentional',
-         'Do not inject on your rest day, and do not make up a missed dose on it. If ' +
-         'you miss a dose on a scheduled day, skip it rather than doubling up the next day.']
-      ],
-
-      timeline: [
-        ['Weeks 1\u20134', 'Starting out',
-         'Some patients report changes in sleep or morning energy, and many notice nothing yet.'],
-        ['Weeks 4\u20138', 'Early response', 'Many notice nothing yet. This is normal.'],
-        ['Weeks 8\u201312', 'Later in your cycle',
-         'Sleep, recovery and body composition changes may begin to emerge. Do not adjust your schedule.'],
-        ['Weeks 13\u201316', 'Break \u2014 labs and lifestyle',
-         'No injections; this is intentional. Your labs, drawn between weeks 12 and 14, ' +
-         'are reviewed during this window, and it is a good stretch to focus on ' +
-         'nutrition, exercise and sleep before your next cycle. Do not restart early ' +
-         'unless your provider tells you to.']
-      ],
-      timelineNote:
-        'Do not compare your response to others. Response is highly individual and ' +
-        'influenced by age, baseline growth hormone levels, body composition, sleep quality and ' +
-        'lifestyle habits.',
-
-      common: [
-        ['Injection site redness or irritation',
-         'May occur, and is usually mild. Rotate injection sites. Tell your KORB provider if it persists.'],
-        ['Flushing or warmth after injection', 'Typically brief, and usually settles within minutes.'],
-        ['Headache', 'May occur early in therapy. Usually mild and short-lived.'],
-        ['Fatigue', 'Uncommon. Tell your KORB provider if it persists.']
-      ],
-      monitorAndTell: [
-        ['Water retention or puffiness', 'Can occur with growth hormone stimulation. Tell your KORB provider if noticeable.'],
-        ['Joint discomfort or tingling', 'May indicate a dose adjustment is needed. Tell your KORB provider.'],
-        ['Glucose changes', 'growth hormone stimulation can affect blood sugar. Tell your KORB provider if you notice changes.']
-      ],
-
-      labs: {
-        lead: 'Lab monitoring is a required part of your program, not optional. ' +
-              'Baseline labs are required before you start: no prescription is sent ' +
-              'until your baseline results are back and your provider has reviewed ' +
-              'them. After that the draw is repeated in every 16-week cycle, between ' +
-              'weeks 12 and 14, so results are ready for your follow-up visit.',
-        items: [
-          'IGF-1, the main blood test that shows how you are responding. The goal is the normal healthy range, and higher is not better.',
-          'HbA1c and fasting glucose (blood sugar tests), because raising growth hormone can raise blood sugar.',
-          'Thyroid tests (TSH, free T4, free T3). Your thyroid needs to be working normally for this medication to work as intended.',
-          'CBC (blood counts), CMP (kidney, liver and blood salts) and lipid panel (cholesterol), at baseline and every 16-week follow-up.',
-          'PSA (a prostate blood test), added for men aged 45 and older at every draw.'
-        ],
-        after: 'Your lab draw should be completed between weeks 12 and 14 of your active ' +
-               'cycle, so results are back in time for your 16-week follow-up visit. Some ' +
-               'results, such as IGF-1, can take about a week. Unless your lab order says ' +
-               'otherwise, plan to fast overnight and have blood drawn first thing in the morning.'
-      },
-
-      safety: [
-        'Use CJC-1295 / Ipamorelin only as prescribed. Do not change your dose, schedule, or how you take it, unless your provider tells you to.',
-        'Do not use any other growth hormone product at the same time, including HGH injections or peptides from another source, unless KORB specifically tells you to.',
-        'CJC-1295 / Ipamorelin is not appropriate if you have cancer now or are being treated for it, if you have thyroid disease that is not under control, or if you are pregnant.',
-        'Do not restart after your off weeks early. The break is intentional.',
-        'Tell your KORB provider if you develop a new medical condition, start a new medication, or become pregnant.'
-      ],
-
-      emergencyLead:
-        'Stop injecting and seek emergency care immediately if you have trouble ' +
-        'breathing, swelling of the face, lips, tongue or throat, a severe rash or ' +
-        'hives, chest pain, or any symptom that feels severe or unsafe.',
-
-      keyReminders: [
-        'CJC-1295 / Ipamorelin stimulates your own growth hormone. It is not growth hormone replacement.',
-        'Always follow your prescription label for your exact dose and units.',
-        'Write the open date on your vial and discard 28 days after first use.',
-        'Labs between weeks 12 and 14 are required before your 16-week follow-up visit.',
-        'Your break from injections is intentional. Do not restart early.',
-        'Contact our Care Team for non-urgent questions, your provider through the ' +
-        'Patient Portal for medical questions, and emergency care for severe symptoms.'
-      ]
-    },
 
     bpc157: {
       key: 'bpc157',

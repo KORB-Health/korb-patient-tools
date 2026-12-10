@@ -14,7 +14,7 @@
    USAGE
      node build-fhl-docs.js              build all four
      node build-fhl-docs.js gateway      build one, by doc id
-                                         (foundation | gateway | peakA | peakB)
+                                         (foundation | gateway | peakB)
 
    DO NOT EDIT A GENERATED DOCUMENT. Edit korb-dosing-data.js and rebuild, or
    edit fhl-doc-render.js. A hand-edit is overwritten by the next build.

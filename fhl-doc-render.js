@@ -66,8 +66,10 @@ var LOGO_URI = GLP1DOCS.LOGO_URI;
 const DOCS = [
   { id: 'foundation', program: 'foundation', file: 'KORB_FHL_Foundation_Provider_Reference',      title: 'Foundation' },
   { id: 'gateway',    program: 'gateway',    file: 'KORB_FHL_Gateway_Provider_Reference',         title: 'Gateway' },
-  { id: 'peakA',      program: 'peakA',      file: 'KORB_FHL_Peak_Pathway_A_Provider_Reference',  title: 'Peak Performance — Pathway A' },
-  { id: 'peakB',      program: 'peakB',      file: 'KORB_FHL_Peak_Pathway_B_Provider_Reference',  title: 'Peak Performance — Pathway B' }
+  { id: 'peakB',      program: 'peakB',      file: 'KORB_FHL_Peak_Pathway_B_Provider_Reference',  title: 'Peak Performance' }
+  /* Peak Pathway A (CJC-1295 / Ipamorelin) retired 2026-12-09 (Don). Its page
+     is a redirect to this one; the file keeps the Pathway_B name because that
+     URL is the one providers hold. */
 ];
 
 /* Pharmacies that actually fill FH&L peptides, in document order. Read from
@@ -577,7 +579,7 @@ function sectionRx(doc) {
 /* Counseling and monitoring for the agents this document actually covers.
    Keyed off the agent family so a document never carries another program's
    counseling points. */
-const COUNSEL_KEY = { sermorelin: 'serm', cjcipam: 'cjc', tesamorelin: 'tesa' };
+const COUNSEL_KEY = { sermorelin: 'serm', tesamorelin: 'tesa' };
 
 /* A heading for a set of strengths that share one piece of clinical advice.
    Identical labels collapse to themselves. Labels that differ only by dose -

@@ -36,6 +36,34 @@ checked for in the others, because nobody could say what had been pushed where.
 
 ---
 
+## CJC-1295 / IPAMORELIN IS OUT OF FH&L. PEAK IS ONE PROGRAM. (Don, 2026-12-09)
+
+Announced at the 10 Dec 2026 Deep Dive, out for new prescriptions from 1 Jan 2027.
+Foundation offers Sermorelin, BPC-157 or GHK-Cu. Peak Performance Pathway A
+(CJC-1295 / Ipamorelin plus BPC-157) is retired, and Pathway B (Tesamorelin plus
+BPC-157) is simply **Peak Performance**. Gateway is unchanged. Sermorelin stays.
+
+- **The key is still `peakB`.** Renaming it would orphan its rx signature, its
+  charge code mapping (PeakPeptideP02) and the probe in `artifact-signoff.js`.
+  The label is what changed. The provider reference keeps the file name
+  `KORB_FHL_Peak_Pathway_B_Provider_Reference.html` because providers hold it.
+- **Two redirects, no deletions:** `Patient_Education/KORB_Patient_Ed_CJC_Ipamorelin.html`
+  goes to `KORB_Longevity_Hub.html` (never the Patient Hub, which carries no
+  peptides), and `Provider_Reference/KORB_FHL_Peak_Pathway_A_Provider_Reference.html`
+  goes to the Peak reference. Their data entries are gone, so no builder writes
+  over them. Do not add either back to `korb-patient-ed-data.js` or `DOCS`.
+- **Every CJC record is gone from `korb-dosing-data.js`** (v2.21): prescribing,
+  instructions, schedules, agent metadata, counselling text, the P03 Foundation
+  code mapping. Git has them. A patient already on CJC is a provider call, not a
+  data change: Don believes there are none.
+- **Not ours:** FndnPeptideP03 and PeakPeptideP01 are still in Nick's sheet
+  (`korb-charges.js` follows it; never hand-edit). The website price is Nick's.
+  The protocol text in `korb-governance` is Robin's.
+- **Needs Don's re-read and re-sign**, stale on purpose with this change: rx
+  `fhl:foundation`; artifacts `tool:fhltracker`, `tool:fhlschedule`,
+  `doc:fhlcounsel`, and the Foundation, Longevity and Peak overviews, Our
+  Programs and Start Here pages.
+
 ## GREENWICH IS RETIRED IN EVERY PROGRAM. PEPTIDES GO TO PREMIER ONLY. (Don, 2026-11-25)
 
 Greenwich Rx issued a voluntary nationwide recall of its compounded sterile
@@ -637,7 +665,7 @@ to check a single document against, which is the whole reason this table exists.
 | `Patient_Education/KORB_Injection_Storage_Safety_Guide.html` | **Yes**, 2026-09-19 |
 | `Patient_Education/KORB_Patient_Ed_Anti_Aging.html` | **Yes**, 2026-09-19 |
 | `Patient_Education/KORB_Patient_Ed_BPC157.html` | **Yes**, 2026-09-19 |
-| `Patient_Education/KORB_Patient_Ed_CJC_Ipamorelin.html` | **Yes**, 2026-09-19 |
+| `Patient_Education/KORB_Patient_Ed_CJC_Ipamorelin.html` | **Retired** 2026-12-09, redirects to the Longevity Hub (CJC-1295 / Ipamorelin left FH&L) |
 | `Patient_Education/KORB_Patient_Ed_GHK_Cu.html` | **Yes**, 2026-09-19 |
 | `Patient_Education/KORB_Patient_Ed_Hair_Loss.html` | **Yes**, 2026-09-19 |
 | `Patient_Education/KORB_Patient_Ed_HormoneTherapy.html` | **Yes**, 2026-09-19 |
@@ -1188,8 +1216,8 @@ What that means today, and the repo already matches it:
 
 | | |
 |---|---|
-| Per agent, patient-facing | `Patient_Education/KORB_Patient_Ed_{Sermorelin, BPC157, CJC_Ipamorelin, GHK_Cu, Tesamorelin}.pdf` |
-| Per program, provider-facing | `Provider_Reference/KORB_FHL_{Foundation, Gateway, Peak_Pathway_A, Peak_Pathway_B}_Provider_Reference.html` |
+| Per agent, patient-facing | `Patient_Education/KORB_Patient_Ed_{Sermorelin, BPC157, GHK_Cu, Tesamorelin}.html` (CJC_Ipamorelin retired 2026-12-09) |
+| Per program, provider-facing | `Provider_Reference/KORB_FHL_{Foundation, Gateway, Peak_Pathway_B}_Provider_Reference.html` (Peak_Pathway_B is Peak Performance; Pathway_A retired to a redirect 2026-12-09) |
 | Per agent, provider-facing | **none, and none may be added** |
 
 So a provider reference covers every agent its program offers, and an agent

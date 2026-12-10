@@ -109,7 +109,7 @@ td.price .ask{font-weight:600;color:var(--mu);}
 <script src="korb-pharmacies.js?v=3b55fb7a"></script>
 <script src="korb-charges.js?v=e7b351c1"></script>
 <script src="korb-glp1-data.js?v=3e14b513"></script>
-<script src="korb-dosing-data.js?v=d94e558e"></script>
+<script src="korb-dosing-data.js?v=76854cad"></script>
 <script src="korb-mens-data.js?v=87dca215"></script>
 <script src="korb-womens-data.js?v=83cd874b"></script>
 <script src="korb-addons-data.js?v=db6fb5fe"></script>
@@ -250,7 +250,6 @@ td.price .ask{font-weight:600;color:var(--mu);}
     ];
     [['foundation', 'One of: ' + D.programs.foundation.agentChoices.map(agentName).join(', ')],
      ['gateway', D.programs.gateway.baseProtocol.map(agentName).join(' plus ')],
-     ['peakA', D.programs.peakA.baseProtocol.map(agentName).join(' plus ')],
      ['peakB', 'Tesamorelin plus ' + agentName('bpc157')]].forEach(function (r) {
       var p = pr[r[0]];
       rows.push('<tr><td><strong>' + esc(p.label.replace('—', '').replace(/\s+/g, ' ')) + '</strong></td><td>' + esc(r[1]) + '</td><td class="price"><span class="ask">See korbhealth.com</span></td></tr>');
