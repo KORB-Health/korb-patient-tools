@@ -2643,10 +2643,17 @@ var KORB_GLP1 = {
         'Personal or family history of medullary thyroid carcinoma (MTC)',
         'Multiple endocrine neoplasia syndrome type 2 (MEN2)',
         'Known hypersensitivity to semaglutide or any component of the formulation',
-        'Pregnancy, breastfeeding, or planning pregnancy'
+        'Pregnancy, breastfeeding, or planning pregnancy',
+        'Active or suspected pancreatitis \u2014 stop and refer for same-day evaluation. If ' +
+        'pancreatitis is confirmed on any GLP-1, do not restart it or switch to another'
       ],
       cautions: [
-        'History of pancreatitis \u2014 evaluate carefully before initiating',
+        'History of pancreatitis \u2014 avoid if the episode happened on a GLP-1, was ' +
+        'recurrent, unexplained or chronic, or its cause persists (ongoing alcohol use, ' +
+        'triglycerides above 500 mg/dL). One episode with a resolved cause (gallstones ' +
+        'after cholecystectomy, sustained abstinence, triglycerides controlled) may be ' +
+        'considered with documented shared decision-making. Do not check lipase in a ' +
+        'patient without symptoms',
         'Gastroparesis or other significant gastrointestinal motility disorder',
         'Active gallbladder disease or prior gallbladder-related surgical complications',
         'Severe renal impairment (eGFR below 30 mL/min/1.73 m\u00b2)',
@@ -2757,10 +2764,17 @@ var KORB_GLP1 = {
         'Personal or family history of medullary thyroid carcinoma (MTC)',
         'Multiple endocrine neoplasia syndrome type 2 (MEN2)',
         'Known hypersensitivity to tirzepatide or any component of the formulation',
-        'Pregnancy, breastfeeding, or planning pregnancy'
+        'Pregnancy, breastfeeding, or planning pregnancy',
+        'Active or suspected pancreatitis \u2014 stop and refer for same-day evaluation. If ' +
+        'pancreatitis is confirmed on any GLP-1, do not restart it or switch to another'
       ],
       cautions: [
-        'History of pancreatitis \u2014 evaluate carefully before initiating',
+        'History of pancreatitis \u2014 avoid if the episode happened on a GLP-1, was ' +
+        'recurrent, unexplained or chronic, or its cause persists (ongoing alcohol use, ' +
+        'triglycerides above 500 mg/dL). One episode with a resolved cause (gallstones ' +
+        'after cholecystectomy, sustained abstinence, triglycerides controlled) may be ' +
+        'considered with documented shared decision-making. Do not check lipase in a ' +
+        'patient without symptoms',
         'Gastroparesis or other significant gastrointestinal motility disorder',
         'Active gallbladder disease or prior gallbladder-related surgical complications',
         'Severe renal impairment (eGFR below 30 mL/min/1.73 m\u00b2)',
@@ -2877,10 +2891,17 @@ var KORB_GLP1 = {
         'Personal or family history of medullary thyroid carcinoma (MTC)',
         'Multiple endocrine neoplasia syndrome type 2 (MEN2)',
         'Known hypersensitivity to orforglipron or any component of the formulation',
-        'Pregnancy, breastfeeding, or planning pregnancy'
+        'Pregnancy, breastfeeding, or planning pregnancy',
+        'Active or suspected pancreatitis \u2014 stop and refer for same-day evaluation. If ' +
+        'pancreatitis is confirmed on any GLP-1, do not restart it or switch to another'
       ],
       cautions: [
-        'History of pancreatitis',
+        'History of pancreatitis \u2014 avoid if the episode happened on a GLP-1, was ' +
+        'recurrent, unexplained or chronic, or its cause persists (ongoing alcohol use, ' +
+        'triglycerides above 500 mg/dL). One episode with a resolved cause (gallstones ' +
+        'after cholecystectomy, sustained abstinence, triglycerides controlled) may be ' +
+        'considered with documented shared decision-making. Do not check lipase in a ' +
+        'patient without symptoms',
         'Gastroparesis or other significant gastrointestinal motility disorder',
         'Active gallbladder disease',
         'Severe renal impairment',
