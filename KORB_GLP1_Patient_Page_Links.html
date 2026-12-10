@@ -212,12 +212,18 @@ a{color:var(--navy)}
     pharm = b.getAttribute('data-ph'); fillMeds(); fillDoses(); fillSupply(); fillWas(); render();
   });
 
+  /* Dose label for every dropdown (Don, 10 Dec): oral doses always say their supply, 30-day or 90-day, so nobody has to know that a bare strength means 90 days. The option VALUE stays d.dose, so nothing that matches on it changes. */
+  function doseLabel(d){
+    if (d.units !== undefined) return d.dose + ' (' + d.units + ' units)';
+    var days = (d.rx || {}).days;
+    return d.dose.replace(/\s*\(\d+ days\)/, '') + ' daily' + (days ? ', ' + days + '-day supply' : '');
+  }
   function fillDoses(){
     var p = G.products[$('med').value], sel = $('dose');
     if (!p){ sel.disabled = true; sel.innerHTML = '<option value="">Select medication first</option>'; return; }
     var keep = sel.value; sel.disabled = false;
     sel.innerHTML = '<option value="">Select...</option>' + p.doses.map(function(d){
-      return '<option value="' + esc(d.dose) + '">' + esc(d.dose) + (d.units !== undefined ? ' (' + d.units + ' units)' : ' daily') + '</option>';
+      return '<option value="' + esc(d.dose) + '">' + esc(doseLabel(d)) + '</option>';
     }).join('');
     if (p.doses.some(function(d){ return d.dose === keep; })) sel.value = keep;
   }
@@ -238,7 +244,7 @@ a{color:var(--navy)}
     $('fkrow').hidden = !$('fk').checked;
     var sel = $('was'), keep = sel.value;
     sel.innerHTML = '<option value="">Select...</option>' + (fp ? fp.doses.map(function(d){
-      return '<option value="' + esc(d.dose) + '">' + esc(d.dose) + (d.units !== undefined ? ' (' + d.units + ' units)' : ' daily') + '</option>';
+      return '<option value="' + esc(d.dose) + '">' + esc(doseLabel(d)) + '</option>';
     }).join('') : '');
     if (fp && fp.doses.some(function(d){ return d.dose === keep; })) sel.value = keep;
   }
