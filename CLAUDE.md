@@ -38,7 +38,8 @@ checked for in the others, because nobody could say what had been pushed where.
 
 ## CJC-1295 / IPAMORELIN IS OUT OF FH&L. PEAK IS ONE PROGRAM. (Don, 2026-12-09)
 
-Announced at the 10 Dec 2026 Deep Dive, out for new prescriptions from 1 Jan 2027.
+Stops now (Don, 9 Dec evening, changed from 1 Jan 2027): no new CJC prescriptions.
+Announced at the 10 Dec 2026 Deep Dive.
 Foundation offers Sermorelin, BPC-157 or GHK-Cu. Peak Performance Pathway A
 (CJC-1295 / Ipamorelin plus BPC-157) is retired, and Pathway B (Tesamorelin plus
 BPC-157) is simply **Peak Performance**. Gateway is unchanged. Sermorelin stays.
