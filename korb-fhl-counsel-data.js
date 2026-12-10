@@ -73,27 +73,36 @@ var KORB_FHL_COUNSEL = {
       "doc:fhlcounsel": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-30",
-        "fingerprint": "fp-e7c700d8-16847",
-        "covers": "15692 characters, 31 headings",
+        "date": "2026-12-10",
+        "fingerprint": "fp-f520d465-16188",
+        "covers": "15080 characters, 30 headings",
         "attests": "Reviewed this provider document as rendered - the program structure, the agent positioning, every question and answer, the regulatory language, the safety, contraindication, documentation and escalation lists, and the approved and forbidden wording - and approve it for use by the provider team.",
-        "note": "Re-signed 2026-11-30 on Don's instruction in chat (\"Push and re-sign\"), after he reviewed the before and after of v1.2 in chat. The only change from the 2026-11-21 signature: TB-500, Epitalon and Thymosin Alpha-1 move from \"Not currently offered\" to a new section, \"Decided, not yet available\", with its own approved patient answer (\"That therapy is planned for the program but is not available yet...\"); Epithalon is respelled Epitalon. AOD-9604 and troches stay not offered. Every other question, answer and language list is unchanged. Clinical and compliance review, as before.",
+        "note": "Re-signed 2026-12-10 on Don's instruction in chat (\"Sign and push\"), after reviewing in chat. Two changes since 2026-11-30: CJC-1295 / Ipamorelin left FH&L on 2026-12-09 (Peak is one program, Peak Performance), and the July 2026 FDA meeting question is replaced by \"What should I say about the new HHS peptide policy?\", written from LegitScript's 2026 peptide guide, with four new do-not-say lines. Clinical and compliance review.",
         "superseded": {
           "signedBy": "Donald Stevenson, PA-C",
           "role": "Director of Clinical Operations and Lead Provider",
-          "date": "2026-11-21",
-          "fingerprint": "fp-caede2b3-16443",
-          "covers": "15317 characters, 30 headings",
+          "date": "2026-11-30",
+          "fingerprint": "fp-e7c700d8-16847",
+          "covers": "15692 characters, 31 headings",
           "attests": "Reviewed this provider document as rendered - the program structure, the agent positioning, every question and answer, the regulatory language, the safety, contraindication, documentation and escalation lists, and the approved and forbidden wording - and approve it for use by the provider team.",
-          "note": "Re-signed 2026-11-21 on Don's instruction in chat (\"Re-sign the FH&L Peptide Q&A and Counseling Guide\"). The rendered page was compared with the one signed 2026-10-13 (commit b5a42c7) and the ONLY difference is the live version line: korb-dosing-data.js v2.15 to v2.19 and korb-pharmacies.js v1.7 to v1.17. Every question, answer and language list is word for word what Don signed. Clinical and compliance review, as before. RE-FINGERPRINTED the same day, no new reading: at Don's request artifact-signoff.js stopped reading the live version line (.live), so the fingerprint was taken again over the same wording without that line (was fp-3b362f9e-16566 over 15440 characters; the 123 removed are the version line).",
+          "note": "Re-signed 2026-11-30 on Don's instruction in chat (\"Push and re-sign\"), after he reviewed the before and after of v1.2 in chat. The only change from the 2026-11-21 signature: TB-500, Epitalon and Thymosin Alpha-1 move from \"Not currently offered\" to a new section, \"Decided, not yet available\", with its own approved patient answer (\"That therapy is planned for the program but is not available yet...\"); Epithalon is respelled Epitalon. AOD-9604 and troches stay not offered. Every other question, answer and language list is unchanged. Clinical and compliance review, as before.",
           "superseded": {
             "signedBy": "Donald Stevenson, PA-C",
             "role": "Director of Clinical Operations and Lead Provider",
-            "date": "2026-10-13",
-            "fingerprint": "fp-dd790679-16565",
-            "covers": "15439 characters, 30 headings",
+            "date": "2026-11-21",
+            "fingerprint": "fp-caede2b3-16443",
+            "covers": "15317 characters, 30 headings",
             "attests": "Reviewed this provider document as rendered - the program structure, the agent positioning, every question and answer, the regulatory language, the safety, contraindication, documentation and escalation lists, and the approved and forbidden wording - and approve it for use by the provider team.",
-            "note": "First signature, 2026-10-13, after GHK-Cu joined Foundation (four Foundation agents, one GHK-Cu formulary row, the two-regimen answer, partner-only tier prices). Don read it on screen and said \"approved\". This is both the clinical and the compliance review: Don confirmed 2026-10-13 that he is compliance for this document, so no separate review of questions 4 to 7 or the language lists is pending."
+            "note": "Re-signed 2026-11-21 on Don's instruction in chat (\"Re-sign the FH&L Peptide Q&A and Counseling Guide\"). The rendered page was compared with the one signed 2026-10-13 (commit b5a42c7) and the ONLY difference is the live version line: korb-dosing-data.js v2.15 to v2.19 and korb-pharmacies.js v1.7 to v1.17. Every question, answer and language list is word for word what Don signed. Clinical and compliance review, as before. RE-FINGERPRINTED the same day, no new reading: at Don's request artifact-signoff.js stopped reading the live version line (.live), so the fingerprint was taken again over the same wording without that line (was fp-3b362f9e-16566 over 15440 characters; the 123 removed are the version line).",
+            "superseded": {
+              "signedBy": "Donald Stevenson, PA-C",
+              "role": "Director of Clinical Operations and Lead Provider",
+              "date": "2026-10-13",
+              "fingerprint": "fp-dd790679-16565",
+              "covers": "15439 characters, 30 headings",
+              "attests": "Reviewed this provider document as rendered - the program structure, the agent positioning, every question and answer, the regulatory language, the safety, contraindication, documentation and escalation lists, and the approved and forbidden wording - and approve it for use by the provider team.",
+              "note": "First signature, 2026-10-13, after GHK-Cu joined Foundation (four Foundation agents, one GHK-Cu formulary row, the two-regimen answer, partner-only tier prices). Don read it on screen and said \"approved\". This is both the clinical and the compliance review: Don confirmed 2026-10-13 that he is compliance for this document, so no separate review of questions 4 to 7 or the language lists is pending."
+            }
           }
         }
       }
@@ -230,20 +239,29 @@ var KORB_FHL_COUNSEL = {
          GHK-Cu left Category 2 on 15 April 2026, but CJC-1295 and Ipamorelin were
          designated Category 2 in October 2023 and public sources disagree on
          whether they still are. Category status is per agent and moving, so the
-         page states only what holds either way. Don's call. */
-      { q: 'What should I say about the July 2026 FDA meeting?',
-        a: ['FDA\'s Pharmacy Compounding Advisory Committee met in July 2026 and voted to ' +
-            'recommend several peptides, BPC-157 among them, for the 503A bulks list. The ' +
-            'vote is a recommendation, not a decision. FDA has not yet issued its final ' +
-            'decision, which is expected in the coming months.',
-            'It does not change KORB\'s current program. KORB continues to offer only the ' +
-            'agents on its current formulary, through KORB-approved pharmacy pathways, ' +
-            'while FDA finalizes. Regulatory status differs by agent and is still ' +
-            'changing, so do not tell a patient where a specific peptide stands with FDA.',
-            'Do not describe the vote as FDA approval, and do not predict the final ' +
-            'decision. The committee also recommended some peptides KORB does not offer; ' +
-            'that does not add them to the formulary. Any formulary change goes through ' +
-            'KORB leadership, Medical Director oversight and the pharmacy partners first.'] },
+         page states only what holds either way. Don's call.
+         2026-12-10: rewritten for the HHS enforcement discretion policy of November
+         2026, as LegitScript's peptide guide describes it. Six peptides, single
+         ingredient, named salt forms and routes, 503A only. Of KORB's agents only
+         BPC-157 (acetate) is among them; Sermorelin, GHK-Cu and Tesamorelin are not,
+         and their basis is with counsel (governance counsel questions C8, C9). */
+      { q: 'What should I say about the new HHS peptide policy?',
+        a: ['In November 2026, HHS announced that FDA will use enforcement discretion for ' +
+            'six peptides when a qualifying 503A pharmacy compounds them under set ' +
+            'conditions: BPC-157, TB-500, Epitalon, Semax, KPV and MOTS-C. It follows the ' +
+            'July 2026 advisory committee vote. Each is covered only in a named form, by ' +
+            'named routes, and as a single-ingredient product.',
+            'Enforcement discretion is not FDA approval. It does not add these peptides to ' +
+            'the 503A bulks list and it does not remove other legal requirements. Of the ' +
+            'agents KORB offers, only BPC-157 is among the six. The policy does not change ' +
+            'what KORB offers or how it is prescribed.',
+            'Do not tell a patient where a specific peptide stands with FDA, and do not ' +
+            'describe any peptide as approved, cleared or now legal. Peptides KORB does not ' +
+            'offer are not added to the formulary because of this policy. Any formulary ' +
+            'change goes through KORB leadership, Medical Director oversight and the ' +
+            'pharmacy partners first.'],
+        dontSay: ['"BPC-157 is FDA approved now."', '"HHS approved our peptides."',
+                  '"Peptides are legal now."', '"This is a peptide stack."'] },
       { q: 'How should I explain BPC-157?',
         a: ['BPC-157 is investigational. The rationale for use rests largely on animal and ' +
             'preclinical data on tissue and musculoskeletal recovery. There are no large, ' +
