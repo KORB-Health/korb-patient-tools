@@ -123,7 +123,7 @@ ul{padding-left:20px;margin:6px 0;} li{margin:4px 0;}
 <!-- korb-pharmacies.js FIRST, then korb-charges.js (the prices), then korb-glp1-data.js. -->
 <script src="korb-pharmacies.js?v=3b55fb7a"></script>
 <script src="korb-charges.js?v=e7b351c1"></script>
-<script src="korb-glp1-data.js?v=3e14b513"></script>
+<script src="korb-glp1-data.js?v=a7da5a83"></script>
 <script>
 (function () {
   var out = document.getElementById('out');
@@ -165,7 +165,7 @@ ul{padding-left:20px;margin:6px 0;} li{margin:4px 0;}
     var rx = d.rx || {}, pr = price(d.chargeCode);
     if (!pr || !rx.quantity || !rx.days) bad = true;
     var dots = /2 DOTS/i.test(rx.ptInstructions || '') ? ' (2 Dots)' : '';
-    var starter = /\(\d+ days\)/.test(d.dose);
+    var starter = /\(\d+ days\)/.test(d.dose) && d.mg === 5;  /* only the 5 mg 30-day is a starter; 10 and 20 mg 30-day are a supply choice (10 Dec) */
     var strength = d.dose.replace(/\s*\(\d+ days\)/, '') + ' daily' + dots + (starter ? ', starter' : '');
     return '<tr><td>' + esc(name) + '</td><td>' + esc(strength) + (isLow ? '<span class="pill">LOW DOSE</span>' : '') + '</td>' +
       '<td>#' + rx.quantity + ' · ' + rx.days + ' days</td>' +

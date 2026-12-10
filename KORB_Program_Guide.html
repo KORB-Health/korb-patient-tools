@@ -108,7 +108,7 @@ td.price .ask{font-weight:600;color:var(--mu);}
      then korb-charges.js (the prices), then the program files. -->
 <script src="korb-pharmacies.js?v=3b55fb7a"></script>
 <script src="korb-charges.js?v=e7b351c1"></script>
-<script src="korb-glp1-data.js?v=3e14b513"></script>
+<script src="korb-glp1-data.js?v=a7da5a83"></script>
 <script src="korb-dosing-data.js?v=018ca3ff"></script>
 <script src="korb-mens-data.js?v=87dca215"></script>
 <script src="korb-womens-data.js?v=83cd874b"></script>
@@ -193,7 +193,7 @@ td.price .ask{font-weight:600;color:var(--mu);}
       e.pharm.forEach(function (ph) { st = st.concat(routed[ph] || []); });
       e.states = st;
       var m = /\((\d+) days\)/.exec(e.dose);
-      e.label = (e.drug === 'tirzepatide' ? 'Oral tirzepatide ' : 'Oral semaglutide ') + e.dose.replace(/\s*\(.*\)/, '') + (m ? ' (starter)' : '');
+      e.label = (e.drug === 'tirzepatide' ? 'Oral tirzepatide ' : 'Oral semaglutide ') + e.dose.replace(/\s*\(.*\)/, '') + (m && e.mg === 5 ? ' (starter)' : '');  /* only 5 mg 30-day is a starter (10 Dec) */
     });
     oralList.sort(function (a, b) { return (b.states.length - a.states.length) || a.drug.localeCompare(b.drug) || (a.mg - b.mg) || (a.days - b.days); });
     var everywhere = oralList.filter(function (e) { return e.states.length >= ALL.length; });

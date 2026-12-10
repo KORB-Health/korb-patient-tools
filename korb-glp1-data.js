@@ -864,7 +864,7 @@ var KORB_GLP1 = {
 
 
   meta: {
-    version: '2.47',
+    version: '2.48',
     created: '2026-08-06',
     lastUpdated: '2026-12-07',
     owner: 'Director of Clinical Operations',
@@ -884,6 +884,11 @@ var KORB_GLP1 = {
       'Zepbound_and_Oral_Wegovy'
     ],
     changelog: [
+      '2026-12-10 (v2.48): DOTS 10 MG AND 20 MG AS A 30-DAY SUPPLY (Don, 10 Dec). premier_oral_sema gains '+
+      '10 mg (30 days) and 20 mg (30 days), Oral Dot #30, one Dot daily, same directions as the 5 mg 30-day. '+
+      'Both bill FITSemOrlFUL_30 ($199 in Nick\u2019s sheet, KORB Get Fit Oral Semaglutide 10mg/20mg MID/HIGH 30 Day); '+
+      'pricing.oral gains semaglutide10mg30 and semaglutide20mg30. 90-day codes and every other dose unchanged. '+
+      'The Dots Quick Reference and Program Guide now call only the 5 mg 30-day a starter.',
       '2026-12-07 (v2.47): NOVOCARE BOISE. Wegovy pen and Wegovy pill pharmacyAddress moved from the Orlando NovoCare listing (now NovoCare Legacy, retired) to Novocare, 12639 W Explorer Dr, Ste 125, Boise, ID 83713, (866) 898-9368, NCPDP 1311961, per novocare.com/hcp/delivery.html read 2026-12-07 (Don). Matches korb-pharmacies.js v1.20. No dose, product, price or code change.',
       '2026-12-02 (v2.46): ANY PHARMACY TO ANY PHARMACY (Don, 2 Dec, after Ops asked for a switching-from-Premier button: Premier lost Virginia and Mississippi). New pharmacySwitch converts a GLP-1 prescription from FarmaKeio, Premier or Belmar to the one pharmacy for the state, by the FarmaKeio rules of 2026-10-22 applied to every pair: same step for semaglutide, nearest lower for tirzepatide, same dose for oral. Off the end of a ladder it lands on the highest (capped) or lowest (raised) dose the new pharmacy makes and flags it. FarmaKeio products are handed to farmakeioConversion unchanged. medPage switchExpect and vitaminChanged take {oldPharmacy} and {oldAdditive} instead of the word FarmaKeio; FarmaKeio links render exactly as before. Read by KORB_GLP1_Patient_Message_Builder.html and korb-med-page.js (&from=). Rules not yet confirmed by Don. No dose, product, price or code change.',
       '2026-11-25 (v2.45): GREENWICH RETIRED IN EVERY PROGRAM. NO GLP-1 ROUTING, DOSE, PRICE OR CODE CHANGE. Greenwich Rx issued a voluntary nationwide recall of its compounded sterile products on 2026-11-20 and KORB sends nothing to Greenwich in any program from 2026-11-25 (Don Stevenson, PA-C; korb-pharmacies.js v1.18). Greenwich GLP-1 was already retired on 2026-09-11, so nothing here routes differently. The Greenwich record statusNote, shipsToNote and last note no longer say it remains a peptide pharmacy, and the California routing note no longer names it.',
@@ -5320,6 +5325,23 @@ var KORB_GLP1 = {
           }
         },
         {
+          dose: '10 mg (30 days)', mg: 10,
+          presentation: 'Oral Dot #30',
+          chargeCode: 'FITSemOrlFUL_30',
+          drugFormulation: 'Semaglutide Oral Dot 10mg',
+          rx: {
+            name: 'PREMIER - Oral Semaglutide 10 mg - 30 Day Supply',
+            allowSubstitution: true,
+            quantity: 30,
+            unit: 'each',
+            refill: 0,
+            days: 30,
+            ptInstructions: 'DISSOLVE 1 DOT UNDER TONGUE DAILY ON EMPTY STOMACH. NO FOOD OR DRINK 15 MIN AFTER.',
+            reasonForCompounding: 'N/V mitigation & flexibility',
+            pharmacyNotes: 'Bill to KORB Health Group and ship to the patient. Custom Rx - no FDA-approved or commercially available equivalent.'
+          }
+        },
+        {
           dose: '20 mg', mg: 20,
           presentation: 'Oral Dot #90',
           chargeCode: 'FITSemOrlHIGH_90',
@@ -5331,6 +5353,23 @@ var KORB_GLP1 = {
             unit: 'each',
             refill: 0,
             days: 90,
+            ptInstructions: 'DISSOLVE 1 DOT UNDER TONGUE DAILY ON EMPTY STOMACH. NO FOOD OR DRINK 15 MIN AFTER.',
+            reasonForCompounding: 'N/V mitigation & flexibility',
+            pharmacyNotes: 'Bill to KORB Health Group and ship to the patient. Custom Rx - no FDA-approved or commercially available equivalent.'
+          }
+        },
+        {
+          dose: '20 mg (30 days)', mg: 20,
+          presentation: 'Oral Dot #30',
+          chargeCode: 'FITSemOrlFUL_30',
+          drugFormulation: 'Semaglutide Oral Dot 20mg',
+          rx: {
+            name: 'PREMIER - Oral Semaglutide 20 mg - 30 Day Supply',
+            allowSubstitution: true,
+            quantity: 30,
+            unit: 'each',
+            refill: 0,
+            days: 30,
             ptInstructions: 'DISSOLVE 1 DOT UNDER TONGUE DAILY ON EMPTY STOMACH. NO FOOD OR DRINK 15 MIN AFTER.',
             reasonForCompounding: 'N/V mitigation & flexibility',
             pharmacyNotes: 'Bill to KORB Health Group and ship to the patient. Custom Rx - no FDA-approved or commercially available equivalent.'
@@ -6289,7 +6328,10 @@ var KORB_GLP1 = {
       semaglutide5mg30:  { price: null, code: 'FITSemOrlLOW_30'  },
       semaglutide5mg90:  { price: null, code: 'FITSemOrlLOW_90'  },
       semaglutide10mg90: { price: null, code: 'FITSemOrlMID_90'  },
-      semaglutide20mg90: { price: null, code: 'FITSemOrlHIGH_90' }
+      semaglutide20mg90: { price: null, code: 'FITSemOrlHIGH_90' },
+      /* 10 mg and 20 mg as a 30-day supply (Don, 10 Dec). One code covers both. */
+      semaglutide10mg30: { price: null, code: 'FITSemOrlFUL_30'  },
+      semaglutide20mg30: { price: null, code: 'FITSemOrlFUL_30'  }
     },
 
     brandName: {

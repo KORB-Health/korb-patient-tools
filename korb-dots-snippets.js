@@ -65,7 +65,7 @@ var KORB_DOTS_SNIPPETS = {
     {
       key: 'up', shortcut: '/poup', label: 'Step up', group: 'Chart note',
       when: 'At least 4 weeks on the current Dot, response short, side effects mild.',
-      text: 'Dose change: semaglutide sublingual {formmenu: 5 mg to 10 mg; 10 mg to 20 mg; name=step} daily. On current dose {formtext: name=weeks; default=xx} weeks; response {formtext: name=resp; default=e.g. weight down 2 lb in 6 weeks}; side effects {formmenu: none; mild, tolerated; name=se}. 90-day supply; follow-up 90 days.'
+      text: 'Dose change: semaglutide sublingual {formmenu: 5 mg to 10 mg; 10 mg to 20 mg; name=step} daily. On current dose {formtext: name=weeks; default=xx} weeks; response {formtext: name=resp; default=e.g. weight down 2 lb in 6 weeks}; side effects {formmenu: none; mild, tolerated; name=se}. {formmenu: 90-day supply, follow-up 90 days; 30-day supply, follow-up 30 days; name=supply}.'
     },
     {
       key: 'consent', shortcut: '/poconsent', label: 'Compounded consent', group: 'Chart note',
