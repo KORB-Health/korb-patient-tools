@@ -273,54 +273,72 @@ var KORB_DOSING = {
       "tool:fhltracker": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-25",
-        "fingerprint": "fp-2157515a-58683",
-        "covers": "28 states, 0 prescribing blocks",
+        "date": "2026-12-10",
+        "fingerprint": "fp-09ac633b-39531",
+        "covers": "19 states, 0 prescribing blocks",
         "attests": "Reviewed this patient tool as rendered - every program, medication, dose and pharmacy it offers, and the schedule, units to draw and injection days it shows for each - and approve it for use by patients.",
-        "note": "Re-signed 2026-11-25 after Greenwich was retired in every program (recall of 2026-11-20). The tool now offers Premier only, so the state x pharmacy combinations halve (56 to 28). No program, medication, dose, schedule, units or injection days changed for Premier. Don asked for the re-sign in chat on 2026-11-25.",
+        "note": "Re-signed 2026-12-10 on Don's instruction in chat (\"sign all 8 and push\"), after he reviewed a rendered before-and-after of every change since the last signature: CJC-1295 / Ipamorelin removed and Peak made one program (2026-12-09), the GHK-Cu \"it is blue\" note (2026-12-10), the Break Weeks link on the tracker (2026-11-27), the (888) phone format on Our Programs, and the Peak heading \"How your Peak medications work\" (not \"combination\", for LegitScript).",
         "superseded": {
           "signedBy": "Donald Stevenson, PA-C",
           "role": "Director of Clinical Operations and Lead Provider",
-          "date": "2026-10-13",
-          "fingerprint": "fp-63bd1432-116991",
-          "covers": "56 states, 0 prescribing blocks",
+          "date": "2026-11-25",
+          "fingerprint": "fp-2157515a-58683",
+          "covers": "28 states, 0 prescribing blocks",
           "attests": "Reviewed this patient tool as rendered - every program, medication, dose and pharmacy it offers, and the schedule, units to draw and injection days it shows for each - and approve it for use by patients.",
-          "note": "Re-signed 2026-10-13 after GHK-Cu joined Foundation: GHK-Cu 1 mg is a fourth Foundation medication, daily, 10 units, Weeks 1-12, at Premier and Greenwich (54 states to 56). The Gateway/Peak GHK-Cu add-on is unchanged. Don used the tool and said \"approved\".",
+          "note": "Re-signed 2026-11-25 after Greenwich was retired in every program (recall of 2026-11-20). The tool now offers Premier only, so the state x pharmacy combinations halve (56 to 28). No program, medication, dose, schedule, units or injection days changed for Premier. Don asked for the re-sign in chat on 2026-11-25.",
           "superseded": {
             "signedBy": "Donald Stevenson, PA-C",
             "role": "Director of Clinical Operations and Lead Provider",
-            "date": "2026-09-26",
-            "fingerprint": "fp-3a39c13c-113256",
-            "covers": "54 states, 0 prescribing blocks",
+            "date": "2026-10-13",
+            "fingerprint": "fp-63bd1432-116991",
+            "covers": "56 states, 0 prescribing blocks",
             "attests": "Reviewed this patient tool as rendered - every program, medication, dose and pharmacy it offers, and the schedule, units to draw and injection days it shows for each - and approve it for use by patients.",
-            "note": "First signature. Signed 2026-09-25 on Don's instruction in chat, after the probe was added that day (commit 89bdf45)."
+            "note": "Re-signed 2026-10-13 after GHK-Cu joined Foundation: GHK-Cu 1 mg is a fourth Foundation medication, daily, 10 units, Weeks 1-12, at Premier and Greenwich (54 states to 56). The Gateway/Peak GHK-Cu add-on is unchanged. Don used the tool and said \"approved\".",
+            "superseded": {
+              "signedBy": "Donald Stevenson, PA-C",
+              "role": "Director of Clinical Operations and Lead Provider",
+              "date": "2026-09-26",
+              "fingerprint": "fp-3a39c13c-113256",
+              "covers": "54 states, 0 prescribing blocks",
+              "attests": "Reviewed this patient tool as rendered - every program, medication, dose and pharmacy it offers, and the schedule, units to draw and injection days it shows for each - and approve it for use by patients.",
+              "note": "First signature. Signed 2026-09-25 on Don's instruction in chat, after the probe was added that day (commit 89bdf45)."
+            }
           }
         }
       },
       "tool:fhlschedule": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-25",
-        "fingerprint": "fp-1aa1e1fd-230364",
-        "covers": "28 states, 0 prescribing blocks",
+        "date": "2026-12-10",
+        "fingerprint": "fp-c0774ecf-157512",
+        "covers": "19 states, 0 prescribing blocks",
         "attests": "Reviewed this patient tool as rendered - every program, medication, dose and pharmacy it offers, and the schedule, units to draw and injection days it shows for each - and approve it for use by patients.",
-        "note": "Re-signed 2026-11-25 after Greenwich was retired in every program (recall of 2026-11-20). The tool now offers Premier only, so the state x pharmacy combinations halve (56 to 28). No program, medication, dose, schedule, units or injection days changed for Premier. Don asked for the re-sign in chat on 2026-11-25.",
+        "note": "Re-signed 2026-12-10 on Don's instruction in chat (\"sign all 8 and push\"), after he reviewed a rendered before-and-after of every change since the last signature: CJC-1295 / Ipamorelin removed and Peak made one program (2026-12-09), the GHK-Cu \"it is blue\" note (2026-12-10), the Break Weeks link on the tracker (2026-11-27), the (888) phone format on Our Programs, and the Peak heading \"How your Peak medications work\" (not \"combination\", for LegitScript).",
         "superseded": {
           "signedBy": "Donald Stevenson, PA-C",
           "role": "Director of Clinical Operations and Lead Provider",
-          "date": "2026-10-13",
-          "fingerprint": "fp-1fff97ce-460598",
-          "covers": "56 states, 0 prescribing blocks",
+          "date": "2026-11-25",
+          "fingerprint": "fp-1aa1e1fd-230364",
+          "covers": "28 states, 0 prescribing blocks",
           "attests": "Reviewed this patient tool as rendered - every program, medication, dose and pharmacy it offers, and the schedule, units to draw and injection days it shows for each - and approve it for use by patients.",
-          "note": "Re-signed 2026-10-13 after GHK-Cu joined Foundation: the Foundation medication picker now reads programs.foundation.agentChoices (four, GHK-Cu last) instead of typed options, and GHK-Cu shows daily, 10 units, Weeks 1-12 at both pharmacies. The Gateway/Peak add-on is unchanged. Don used the tool and said \"approved\".",
+          "note": "Re-signed 2026-11-25 after Greenwich was retired in every program (recall of 2026-11-20). The tool now offers Premier only, so the state x pharmacy combinations halve (56 to 28). No program, medication, dose, schedule, units or injection days changed for Premier. Don asked for the re-sign in chat on 2026-11-25.",
           "superseded": {
             "signedBy": "Donald Stevenson, PA-C",
             "role": "Director of Clinical Operations and Lead Provider",
-            "date": "2026-09-26",
-            "fingerprint": "fp-8b33ef00-447371",
-            "covers": "54 states, 0 prescribing blocks",
+            "date": "2026-10-13",
+            "fingerprint": "fp-1fff97ce-460598",
+            "covers": "56 states, 0 prescribing blocks",
             "attests": "Reviewed this patient tool as rendered - every program, medication, dose and pharmacy it offers, and the schedule, units to draw and injection days it shows for each - and approve it for use by patients.",
-            "note": "First signature. Signed 2026-09-25 on Don's instruction in chat, after the Gateway, Peak A and Peak B dose lists moved from typed <option> tags to programs.<x>.primaryDoseOptions (commit 89bdf45)."
+            "note": "Re-signed 2026-10-13 after GHK-Cu joined Foundation: the Foundation medication picker now reads programs.foundation.agentChoices (four, GHK-Cu last) instead of typed options, and GHK-Cu shows daily, 10 units, Weeks 1-12 at both pharmacies. The Gateway/Peak add-on is unchanged. Don used the tool and said \"approved\".",
+            "superseded": {
+              "signedBy": "Donald Stevenson, PA-C",
+              "role": "Director of Clinical Operations and Lead Provider",
+              "date": "2026-09-26",
+              "fingerprint": "fp-8b33ef00-447371",
+              "covers": "54 states, 0 prescribing blocks",
+              "attests": "Reviewed this patient tool as rendered - every program, medication, dose and pharmacy it offers, and the schedule, units to draw and injection days it shows for each - and approve it for use by patients.",
+              "note": "First signature. Signed 2026-09-25 on Don's instruction in chat, after the Gateway, Peak A and Peak B dose lists moved from typed <option> tags to programs.<x>.primaryDoseOptions (commit 89bdf45)."
+            }
           }
         }
       }
