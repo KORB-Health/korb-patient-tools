@@ -26,11 +26,11 @@
   var KORB_CHARGES = {
     meta: {
       version: '1.0',
-      generated: '2026-11-13',
+      generated: '2026-12-10',
       source: 'KORB x TEBRA Charge Codes, Nick Ellison',
       sourceTab: 'Charge Codes_Master, columns A-F',
       owner: 'Nick Ellison, VP Finance - the codes and prices are his',
-      count: 103,
+      count: 104,
       excludes: 'TPA, Employee, Employer Paid, the whole Corporate Partner tab, ' +
                 'four rows naming AISD, HISD, NISD or InShape/Fitness19, and ' +
                 'KORBURGENTE, a staff rate filed outside the Employee group. ' +
@@ -81,6 +81,8 @@
         description: 'KORB Get Fit Oral Semaglutide 180' },
       'FITSemOrl90': { price: 299, grouping: 'Oral Semaglutide',
         description: 'KORB Get Fit Oral Semagultide 1mg Microdose 90 Day' },
+      'FITSemOrlFUL_30': { price: 199, grouping: 'Oral Semaglutide',
+        description: 'KORB Get Fit Oral Semaglutide 10mg/20mg MID/HIGH 30 Day' },
       'FITSemOrlHIGH_90': { price: 499, grouping: 'Oral Semaglutide',
         description: 'KORB Get Fit Oral Semaglutide 20mg HIGH 90 Day' },
       'FITSemOrlLOW_30': { price: 149, grouping: 'Oral Semaglutide',
