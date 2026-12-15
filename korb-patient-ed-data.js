@@ -3134,7 +3134,7 @@ var KORB_PATIENT_ED = {
             head: ['Step', 'What to do'],
             rows: [
               ['1', 'Wash your hands.'],
-              ['2', 'Apply to clean, dry skin on the lower abdomen or the upper ' +
+              ['2', 'Apply to clean, dry skin with no lotion or oil, on the lower abdomen or the upper ' +
                     'buttock. Never the breasts, and never on skin that is broken ' +
                     'or irritated.'],
               ['3', 'Press it flat with your palm for about 10 seconds so the ' +
@@ -3148,9 +3148,18 @@ var KORB_PATIENT_ED = {
                     'Wednesday.']
             ]
           },
-          callout: 'If a patch falls off, put a new one on straight away and stay ' +
-            'on your usual change schedule. Do not wait for your next change ' +
-            'day, and do not double up.'
+          /* Don, 2026-11-27, from the estradiol patch labels: reattach the same
+             patch first, tape the edges only, a new patch only if it won't stay
+             on, keep the change day, and call the Care Team after a replacement
+             so the 84-day supply does not run short. Matches the Women's Health
+             Day 30 journey email. Made 2026-12-14 from the queued-changes row. */
+          callout: 'If the edges start to lift, press them back down, or put ' +
+            'first-aid tape around the edges without covering the whole patch. ' +
+            'If a patch falls off, try to stick the same patch back on first. ' +
+            'Only if it won\'t stay on, put a new one on a different spot, and ' +
+            'still change it on your usual day. A replacement uses a patch from ' +
+            'your 12-week supply, so if you\'ve had to replace one, call our Care ' +
+            'Team so we can make sure you won\'t run short before your next visit.'
         }
       ],
 
