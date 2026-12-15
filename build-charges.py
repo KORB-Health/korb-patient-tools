@@ -231,7 +231,10 @@ def prior_codes():
     if not os.path.exists(OUT):
         return None
     txt = io.open(OUT, encoding='utf-8').read()
-    return set(re.findall(r"^ {6}'([A-Za-z][A-Za-z0-9]*)':", txt, re.M))
+    # Underscore allowed: Nick's oral Dots codes (FITSemOrlLOW_30 and four more,
+    # 2026-12-14) have one. Without it they were never "prior", so every run
+    # called them new, and retiring one would have skipped the vanished-code stop.
+    return set(re.findall(r"^ {6}'([A-Za-z][A-Za-z0-9_]*)':", txt, re.M))
 
 
 def esc(s):
