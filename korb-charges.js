@@ -26,7 +26,7 @@
   var KORB_CHARGES = {
     meta: {
       version: '1.0',
-      generated: '2026-12-10',
+      generated: '2026-12-14',
       source: 'KORB x TEBRA Charge Codes, Nick Ellison',
       sourceTab: 'Charge Codes_Master, columns A-F',
       owner: 'Nick Ellison, VP Finance - the codes and prices are his',
@@ -39,12 +39,6 @@
 
     codes: {
       /* --- Semaglutide --- */
-      'FITGLP1001': { price: 79, grouping: 'Semaglutide',
-        description: 'KORB Get Fit Now GLP1 RX submission Novo/Lily' },
-      'FITSema001': { price: 269, grouping: 'Semaglutide',
-        description: 'KORB Get Fit Now Semaglutide Standard' },
-      'FITSema001MAX': { price: 319, grouping: 'Semaglutide',
-        description: 'KORB Get Fit Now Semaglutide Max Dose (4.5mg & 6mg) Standard' },
       'FITSema110': { price: 169, grouping: 'Semaglutide',
         description: 'KORB Get Fit Now Semaglutide F&F1' },
       'FITSema115': { price: 199, grouping: 'Semaglutide',
@@ -77,6 +71,8 @@
         description: 'KORB Wegovy Pen All doses' },
 
       /* --- Oral Semaglutide --- */
+      'FITGLP1001': { price: 79, grouping: 'Oral Semaglutide',
+        description: 'KORB Get Fit Now GLP1 RX submission Novo/Lily' },
       'FITSemOrl180': { price: 399, grouping: 'Oral Semaglutide',
         description: 'KORB Get Fit Oral Semaglutide 180' },
       'FITSemOrl90': { price: 299, grouping: 'Oral Semaglutide',
@@ -91,6 +87,10 @@
         description: 'KORB Get Fit Oral Semaglutide 5mg LOW 90 Day' },
       'FITSemOrlMID_90': { price: 399, grouping: 'Oral Semaglutide',
         description: 'KORB Get Fit Oral Semaglutide 10mg MID 90 Day' },
+      'FITSema001': { price: 269, grouping: 'Oral Semaglutide',
+        description: 'KORB Get Fit Now Semaglutide Standard' },
+      'FITSema001MAX': { price: 319, grouping: 'Oral Semaglutide',
+        description: 'KORB Get Fit Now Semaglutide Max Dose (4.5mg & 6mg) Standard' },
 
       /* --- Tirzepatide --- */
       'FITTirOrl180': { price: 599, grouping: 'Tirzepatide',
