@@ -881,34 +881,43 @@ var KORB_PATIENT_ED = {
       "handout:hormonetherapy": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-25",
-        "fingerprint": "fp-9722f113-13591",
-        "covers": "13042 characters, 19 headings",
-        "attests": "Reviewed this patient guide as rendered and approve it for release to patients.",
-        "note": "Re-signed 2026-11-25 on Don's instruction in chat (\"Sign all 38\") after a sentence-level review of every change since his last signature, each before-render verified against the signed fingerprint: the 2026-11-21 contact block (\"Questions? Contact KORB\", four rows, emergency line), \"our Care Team\" in place of \"KORB Operations\", the Men's Health overview no longer naming Functional Health & Longevity, \"Patient Portal\" capitalised on the Sexual Health handout, and on the injectable GLP-1 medication pages the vial check box of 2026-11-25 (ee82a16).",
+        "date": "2026-12-15",
+        "fingerprint": "fp-e1fa6c78-13918",
+        "covers": "13369 characters, 19 headings",
+        "attests": "Reviewed this patient handout as rendered - the clinical content, the dosing and administration guidance, the storage and travel instructions, the side effect and safety sections and the instructions on when to make contact - and approve it for release to patients.",
+        "note": "Re-signed on Don's instruction in chat (\"sign the Hormone Therapy Guide\"), after the patch change went live on Pages (commit 655c8ec) and Don was given the live link to re-read. What moved since the 2026-11-25 signature: step 2 adds \"with no lotion or oil\"; the falls-off callout now says reattach the same patch first, tape the edges only, a new patch only if it won't stay on, keep the usual change day, and call the Care Team after a replacement. Don's 2026-11-27 ruling from the estradiol patch labels, matching the Women's Health Day 30 journey email.",
         "superseded": {
           "signedBy": "Donald Stevenson, PA-C",
           "role": "Director of Clinical Operations and Lead Provider",
-          "date": "2026-09-23",
-          "fingerprint": "fp-a9fc4104-13578",
-          "covers": "13035 characters, 19 headings",
+          "date": "2026-11-25",
+          "fingerprint": "fp-9722f113-13591",
+          "covers": "13042 characters, 19 headings",
           "attests": "Reviewed this patient guide as rendered and approve it for release to patients.",
-          "note": "Re-read on the live Pages site 2026-09-23 and approved in one pass, after the Kris Mulkey review changes of 2026-09-22 and the run of corrections Don called while reading on 2026-09-23. Breast tenderness and bloating drop \"Common\" for \"May occur\".",
+          "note": "Re-signed 2026-11-25 on Don's instruction in chat (\"Sign all 38\") after a sentence-level review of every change since his last signature, each before-render verified against the signed fingerprint: the 2026-11-21 contact block (\"Questions? Contact KORB\", four rows, emergency line), \"our Care Team\" in place of \"KORB Operations\", the Men's Health overview no longer naming Functional Health & Longevity, \"Patient Portal\" capitalised on the Sexual Health handout, and on the injectable GLP-1 medication pages the vial check box of 2026-11-25 (ee82a16).",
           "superseded": {
             "signedBy": "Donald Stevenson, PA-C",
             "role": "Director of Clinical Operations and Lead Provider",
-            "date": "2026-09-21",
-            "fingerprint": "fp-6b671e2f-12372",
-            "covers": "11832 characters, 18 headings",
-            "attests": "Reviewed this patient handout as rendered - the clinical content, the dosing and administration guidance, the storage and travel instructions, the side effect and safety sections and the instructions on when to make contact - and approve it for release to patients.",
-            "note": "Re-read on the live Pages site 2026-09-21 and approved. What moved since the 2026-09-17 signature: the estradiol patch is now stated as TWO patches that are not interchangeable, one changed once a week and one twice a week, with the label telling the patient which. Don: \"hormone therapy is good.\"",
+            "date": "2026-09-23",
+            "fingerprint": "fp-a9fc4104-13578",
+            "covers": "13035 characters, 19 headings",
+            "attests": "Reviewed this patient guide as rendered and approve it for release to patients.",
+            "note": "Re-read on the live Pages site 2026-09-23 and approved in one pass, after the Kris Mulkey review changes of 2026-09-22 and the run of corrections Don called while reading on 2026-09-23. Breast tenderness and bloating drop \"Common\" for \"May occur\".",
             "superseded": {
               "signedBy": "Donald Stevenson, PA-C",
               "role": "Director of Clinical Operations and Lead Provider",
-              "date": "2026-09-17",
-              "fingerprint": "fp-174b6821-11389",
-              "covers": "10869 characters, 17 headings",
-              "attests": "Reviewed this patient handout as rendered - the clinical content, the dosing and administration guidance, the storage and travel instructions, the side effect and safety sections and the instructions on when to make contact - and approve it for release to patients."
+              "date": "2026-09-21",
+              "fingerprint": "fp-6b671e2f-12372",
+              "covers": "11832 characters, 18 headings",
+              "attests": "Reviewed this patient handout as rendered - the clinical content, the dosing and administration guidance, the storage and travel instructions, the side effect and safety sections and the instructions on when to make contact - and approve it for release to patients.",
+              "note": "Re-read on the live Pages site 2026-09-21 and approved. What moved since the 2026-09-17 signature: the estradiol patch is now stated as TWO patches that are not interchangeable, one changed once a week and one twice a week, with the label telling the patient which. Don: \"hormone therapy is good.\"",
+              "superseded": {
+                "signedBy": "Donald Stevenson, PA-C",
+                "role": "Director of Clinical Operations and Lead Provider",
+                "date": "2026-09-17",
+                "fingerprint": "fp-174b6821-11389",
+                "covers": "10869 characters, 17 headings",
+                "attests": "Reviewed this patient handout as rendered - the clinical content, the dosing and administration guidance, the storage and travel instructions, the side effect and safety sections and the instructions on when to make contact - and approve it for release to patients."
+              }
             }
           }
         }
