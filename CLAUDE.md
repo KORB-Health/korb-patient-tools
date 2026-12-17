@@ -36,6 +36,29 @@ checked for in the others, because nobody could say what had been pushed where.
 
 ---
 
+## TESTOSTERONE IS TEXAS ONLY, DON PRESCRIBING. EMPOWER RETIRED. (Don, 2026-12-17)
+
+KORB is closing its paid California office address. KORB holds no California DEA
+registration and prescribes no testosterone outside Texas. Testosterone, men's TRT and
+women's testosterone products alike, is **Texas only, prescribed by Don Stevenson, PA-C**.
+
+- `korb-pharmacies.js` v1.22: Empower retired (top level and `programs.trt`), so
+  `statesFor('empower','trt')` is empty and Men's Health routes `{ TX: premier }`. California
+  CURES is out of `pdmp`.
+- `korb-mens-data.js` v1.10: California prescribers, the Empower prescribing section and the
+  CURES line removed. The Men's Clinical Reference now carries 9 prescribing blocks, not 18.
+- `korb-womens-data.js` v1.2: `testosterone.states` is `['TX']`, Premier is the source. The
+  three Belmar testosterone Tebra entries are still in the file but no state reaches them in
+  the tool (Belmar does not serve Texas). The Women's Clinical Reference still prints them:
+  remove them at that document's next review.
+- `korb-patient-ed-data.js`: Men's Health and Women's Health overviews and the Hormone Therapy
+  guide say Texas only. Pricing Internal page and the scheduler intake staff flag updated.
+- `korb-glp1-data.js` v2.49: California is off `brandRules.availableStates`; the California
+  practice address is gone with the office. California brand GLP-1 is local pharmacy only.
+- **Needs Don's re-read and re-sign**, stale on purpose: rx `mens:mens`; artifacts `tool:mens`,
+  `tool:womens`, `page:menshealth_program_overview`, `page:womenshealth_program_overview`,
+  `handout:hormonetherapy`.
+
 ## CJC-1295 / IPAMORELIN IS OUT OF FH&L. PEAK IS ONE PROGRAM. (Don, 2026-12-09)
 
 Stops now (Don, 9 Dec evening, changed from 1 Jan 2027): no new CJC prescriptions.
@@ -2259,8 +2282,9 @@ testosterone" was either already gone or never in it.
    tool's typed list matched byte for byte. Every one of the 51 resolves, and
    `hydrate()` throws rather than leaving a state unrouted.
 
-   Women's testosterone is Schedule III and is **Texas and California only** -
-   the only states where a KORB provider holds the DEA registration.
+   Women's testosterone is Schedule III and is **Texas only** (Don, 2026-12-17;
+   it was Texas and California until then) - the only state where KORB holds the
+   DEA registration.
 
    `KORB_Womens_Health_Clinical_Reference` is generated, 9 sections. It carried no
    prescribing blocks when first built - the Tebra entries are per-hormone and
@@ -3335,10 +3359,10 @@ testosterone" was either already gone or never in it.
 
    | | |
    |---|---|
-   | Testosterone, Men's AND Women's | **TX, CA** - the two states with the Schedule III DEA registration |
+   | Testosterone, Men's AND Women's | **TX** only since 2026-12-17 - the one state with the Schedule III DEA registration |
    | FH&L | **31 open**, 18 closed |
 
-   **California is open for testosterone and CLOSED for peptides.** That single
+   **(Until 2026-12-17) California was open for testosterone and CLOSED for peptides.** That single
    fact is why a hand-typed list is dangerous here: it is the kind of thing a
    person writing a state list from memory gets wrong.
 

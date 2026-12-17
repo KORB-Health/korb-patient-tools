@@ -2192,7 +2192,7 @@ var KORB_PATIENT_ED = {
             ]
           ],
           after: [
-            '**Testosterone is currently available to KORB patients in Texas and California only.** If you live elsewhere, ask your provider about other options that may fit your goals.',
+            '**Testosterone is currently available to KORB patients in Texas only.** If you live elsewhere, ask your provider about other options that may fit your goals.',
             '**Labs are not optional.** Testosterone affects your red blood cell count, your prostate and your hormone balance, and those changes are not always something you can feel. Regular lab work is how your provider keeps your dose in the right range and catches problems early.'
           ]
         },
@@ -2247,7 +2247,7 @@ var KORB_PATIENT_ED = {
         }
       ],
       keyReminders: [
-        'Testosterone is available to KORB patients in Texas and California only.',
+        'Testosterone is available to KORB patients in Texas only.',
         'Labs are required before starting and at every follow-up. They are not optional.',
         'Follow-up is every 12 weeks, or sooner if your provider recommends it.',
         'Never take KORB Rise with nitrates for chest pain.'
@@ -2300,7 +2300,7 @@ var KORB_PATIENT_ED = {
             ]
           ],
           after: [
-            'Testosterone is currently available to KORB patients in Texas and California only. Estradiol and progesterone are available everywhere we operate.',
+            'Testosterone is currently available to KORB patients in Texas only. Estradiol and progesterone are available everywhere we operate.',
             '**If you still have your uterus, you will always be prescribed progesterone alongside estrogen. This is not optional and it is not an upsell.** Estrogen on its own thickens the lining of the uterus over time, which raises cancer risk. Progesterone prevents that.'
           ]
         },
@@ -2343,7 +2343,7 @@ var KORB_PATIENT_ED = {
       ],
       keyReminders: [
         'If you still have your uterus, progesterone is always prescribed alongside estrogen. This is not optional.',
-        'Testosterone is available in Texas and California only. Estradiol and progesterone are available everywhere we operate.',
+        'Testosterone is available in Texas only. Estradiol and progesterone are available everywhere we operate.',
         'Hormone therapy works best started under 60 and within about ten years of your last period.',
         'This program is guided by your symptoms, not by a lab number.'
       ]
@@ -3071,7 +3071,7 @@ var KORB_PATIENT_ED = {
               ['Testosterone',
                'Used for libido, energy, mood and muscle. Women make it too, and ' +
                'it falls at menopause.',
-               'A cream you apply daily. Available in Texas and California only.']
+               'A cream you apply daily. Available in Texas only.']
             ]
           }
         },

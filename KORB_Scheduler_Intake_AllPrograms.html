@@ -2076,7 +2076,7 @@
     if(goal==='perf' && symCount>0) revs.push('Main goal is performance or physique, symptoms also reported');
 
     var st=$('state').value;
-    if(st && st!=='Texas') revs.push('Testosterone is live in Texas only right now, California in progress. Patient is in '+st);
+    if(st && st!=='Texas') revs.push('Testosterone is Texas only. Patient is in '+st);
 
     return {na:false, minor:false, referral:(a!==null && a>=18 && a<25),
             scope:scope, bmi:null, meets:null, stops:stops, revs:revs};

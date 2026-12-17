@@ -40,15 +40,22 @@
 var KORB_WOMENS = {
 
   meta: {
-    version: '1.1',
+    version: '1.2',
     created: '2026-09-16',
-    updated: '2026-09-17',
+    updated: '2026-12-17',
     owner: 'Director of Clinical Operations',
     entity: 'KORB Health Medical Texas PA',
     extractedFrom: 'Provider_Reference/KORB_Womens_Health_Provider_Tool.html as at 2026-09-16',
     scope: 'Menopausal hormone therapy for women. Male testosterone replacement ' +
            'is korb-mens-data.js.',
     changelog: [
+      '2026-12-17 (v1.2): TESTOSTERONE IS TEXAS ONLY, DON PRESCRIBING. Don, ' +
+      '2026-12-17: the California office address is closing, KORB holds no ' +
+      'California DEA registration, and no testosterone is prescribed outside ' +
+      'Texas. testosterone.states is [TX], the California prescribers are ' +
+      'removed, and Texas testosterone comes from Premier. The Belmar testosterone ' +
+      'entries stay in the Tebra list for now but no state can reach them: Belmar ' +
+      'does not serve Texas. Estradiol, progesterone and estriol are unchanged.',
       '2026-09-16 (v1.0): CREATED. Open item 6, second half. Extracted from the ' +
       'hand-built provider tool, which already carried the current model. The ' +
       'November 2025 programme document was NOT used as the source: Don confirmed ' +
@@ -205,8 +212,8 @@ var KORB_WOMENS = {
       estradiolCream: ['0.2% (0.5 mg/click)', '0.4% (1 mg/click)', '0.8% (2 mg/click)'],
       estradiolPatch: false,
       progesterone: 'Compounded only.',
-      testosterone: 'Every state except Texas - but see the testosterone restriction: ' +
-                    'in practice that means California only.'
+      testosterone: 'Not used. Testosterone is Texas only (2026-12-17), and Texas ' +
+                    'testosterone comes from Premier.'
     }
   },
 
@@ -382,17 +389,17 @@ var KORB_WOMENS = {
 
   /* -- TESTOSTERONE RESTRICTION -----------------------------------------------
      Women's testosterone is the same Schedule III molecule as male TRT, so the
-     same DEA constraint applies and it is much narrower than the programme. */
+     same DEA constraint applies and it is much narrower than the programme.
+     Texas only from 2026-12-17 (Don): the California office address is closing
+     and KORB holds no California DEA registration. */
   testosterone: {
-    states: ['TX', 'CA'],
-    prescribers: { TX: 'Don Stevenson, PA-C', CA: 'Larisa Hammond, NP or LaTonya King, DNP' },
-    why: 'Texas and California only, because those are the only states where a ' +
-         'KORB provider holds the required DEA registration.',
-    outsideRule: 'Outside those two states, remove testosterone from the plan. ' +
+    states: ['TX'],
+    prescribers: { TX: 'Don Stevenson, PA-C' },
+    why: 'Texas only, prescribed by Don Stevenson, PA-C. Texas is the only state ' +
+         'where KORB holds the DEA registration testosterone requires.',
+    outsideRule: 'Outside Texas, remove testosterone from the plan. ' +
       'Every other hormone in the programme is still available.',
-    sourceRule: 'Testosterone comes from Belmar, except in Texas where it comes ' +
-      'from Premier - which follows from the routing rule rather than being a ' +
-      'separate one.',
+    sourceRule: 'Testosterone comes from Premier, the Texas pharmacy.',
     prescriberRule: 'Testosterone may only be prescribed in a state by the provider ' +
       'named for it. If that is not you, do not send the prescription.'
   },
@@ -672,7 +679,7 @@ var KORB_WOMENS = {
     },
     {
       name: 'Testosterone - cream, compounded',
-      firstLine: 'Texas and California only. See the testosterone restriction.',
+      firstLine: 'Texas only. See the testosterone restriction.',
       does: 'Supports libido, energy, mood, muscle strength and cognition.',
       dosing: 'Begin at one click daily of 2% cream - 5 mg per click - from a 30 mL ' +
               'dispenser, then adjust to response and side effects.',
@@ -1375,7 +1382,7 @@ var KORB_WOMENS = {
         ]
       },
       {
-        id: 'testosterone', heading: 'Testosterone - two states only',
+        id: 'testosterone', heading: 'Testosterone - Texas only',
         render: 'bullets',
         warn: true,
         body: [W.testosterone.why],

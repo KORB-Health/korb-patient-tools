@@ -280,8 +280,8 @@ body{background:var(--cream);}
      to sexual health. It reads the data file now.
      ORDER MATTERS - korb-pharmacies.js must load first or the data file
      throws by name rather than routing from an empty footprint. -->
-<script src="../korb-pharmacies.js?v=3b55fb7a"></script>
-<script src="../korb-womens-data.js?v=83cd874b"></script>
+<script src="../korb-pharmacies.js?v=a26556cd"></script>
+<script src="../korb-womens-data.js?v=6ac98c05"></script>
 <script>
 if (typeof KORB_WOMENS === "undefined" || typeof KORB_PHARMACIES === "undefined") {
   document.addEventListener("DOMContentLoaded", function () {
@@ -539,8 +539,9 @@ destSel.addEventListener("change", function () {
 document.getElementById("ut").addEventListener("change", render);
 
 /* Testosterone is Schedule III and may only be written in the states where a
-   KORB provider holds the DEA registration - Texas and California. Until now
-   the tool WARNED but did not stop: outside those two you could still tick it,
+   KORB provider holds the DEA registration - Texas only since 2026-12-17
+   (California ended with the California office and DEA). Until 2026-09-16
+   the tool WARNED but did not stop: outside the allowed states you could still tick it,
    pick a product, and it landed in the plan AND counted toward the ingredient
    tier, so a Florida visit billed WMNHlth2 at $250 for two hormones, one of
    which cannot be dispensed there. Same class of fault as the pharmacy select,
@@ -757,7 +758,7 @@ function render(){
          + 'Check the PMP before every testosterone prescription.<br>' + pmpButton(st) + '</div>';
     } else {
       /* BACKSTOP. gateHormones() makes this unreachable by unticking and
-         disabling testosterone outside its two states, so reaching here means
+         disabling testosterone outside its allowed states, so reaching here means
          the gate failed. Kept deliberately: the cost of a redundant warning is
          nothing, and the cost of a silent Schedule III prescription in the
          wrong state is not. */

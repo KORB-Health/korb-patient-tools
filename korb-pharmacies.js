@@ -108,13 +108,14 @@
 
 var KORB_PHARMACIES = {
   meta: {
-    version: "1.21",
+    version: "1.22",
     created: "2026-09-11",
-    updated: "2026-12-07",
+    updated: "2026-12-17",
     owner: "Director of Clinical Operations",
     derivedFrom: "korb-glp1-data.js v2.15",
     note: "Products live in the per-program files. This file holds pharmacies and states only.",
     changelog: [
+      "2026-12-17 (v1.22): TESTOSTERONE IS TEXAS ONLY. EMPOWER RETIRED. Don Stevenson, PA-C, 2026-12-17: KORB is closing its California office address, holds no California DEA registration, and prescribes no testosterone outside Texas. Testosterone, men's and women's, is Texas only, prescribed by Don. Empower Pharmacy, which existed in this file only for California male TRT, is retired: top-level status and programs.trt.status are retired, so statesFor('empower', 'trt') returns nothing and korb-mens-data.js routes TRT to Texas (Premier) alone. The California CURES entry is removed from pdmp, because no state outside Texas offers a controlled substance; the Texas entry is unchanged.",
       "2026-12-07 (v1.21): NOVOCARE TEBRA SEARCH TIP. Don, 2026-12-07: Novocare is not EPCS certified, so it does not appear in Tebra's Find a Pharmacy while the EPCS Certified box is checked. New field tebraSearch on novocare, printed in the dispensing pharmacy box of the generated brand references and in the GLP-1 Provider Reference tool.",
       "2026-12-07 (v1.20): NOVOCARE MOVED TO BOISE. Don Stevenson, PA-C, 2026-12-07: brand Wegovy prescriptions sent to the Orlando listing (now 'NovoCare Legacy' in Tebra, CoAssist Pharmacy) were being bounced to an unrelated compounding pharmacy. Novo's prescriber page (novocare.com/hcp/delivery.html, read 2026-12-07) names Lifefill I, LLC d/b/a Novocare as the prescribe-to pharmacy: 12639 W Explorer Dr, Ste 125, Boise, ID 83713, phone (866) 898-9368, fax (855) 251-0222, NCPDP 1311961, NPI 1225959968. dispensingName, address1, cityStateZip and phone updated; fax, ncpdp, npi and a doNotUse note added. Do not send to NovoCare Legacy.",
       "2026-11-27 (v1.19): FARMAKEIO ADD-ONS ON HOLD; NO ADD-ONS IN ARKANSAS. Don Stevenson, PA-C, 2026-11-27: FarmaKeio is used for Arkansas semaglutide and tirzepatide injections, and it is the only pharmacy that ships to Arkansas; nothing for Arkansas goes to Premier, Belmar or any other pharmacy. FarmaKeio add-ons stay out until KORB decides on them, so farmakeio.programs.addons is retired and statesFor('farmakeio', 'addons') is empty. KORB_Optimization_Products.html drops the Arkansas FarmaKeio checkbox and shows no add-ons for Arkansas. FarmaKeio GLP-1 in Arkansas is unchanged. WOMEN'S HEALTH IN ARKANSAS, same day (Don): local pharmacy only. belmar.programs.womens excludes AR, and korb-womens-data.js routes Arkansas to the patient's own pharmacy for commercial products; no compounded hormones in Arkansas until KORB says otherwise.",
@@ -142,16 +143,15 @@ var KORB_PHARMACIES = {
       "name": "Empower Pharmacy",
       "type": "compounding",
       "visibility": "provider",
-      "status": "active",
+      "status": "retired",
+      "statusNote": "RETIRED 2026-12-17 (Don Stevenson, PA-C). Empower was used for one thing, California male TRT, and KORB no longer prescribes testosterone in California: the California office address is closing and KORB holds no California DEA registration. Send nothing here. Testosterone is Texas only, through Premier.",
       "billing": "Bill to office, ship to patient",
       "footprint": [
         "CA"
       ],
       "footprintExcludes": [],
-      "footprintNote": "California only, and used for one thing: commercial testosterone for male TRT. Confirmed with Don Stevenson 2026-09-10.",
-      "preferredStates": [
-        "CA"
-      ],
+      "footprintNote": "Kept as a record: California only, used for one thing, commercial testosterone for male TRT (confirmed with Don Stevenson 2026-09-10). It routes nothing since 2026-12-17.",
+      "preferredStates": [],
       "programs": {
         "glp1": {
           "status": "not-offered"
@@ -163,13 +163,18 @@ var KORB_PHARMACIES = {
           "status": "not-offered"
         },
         "trt": {
-          "status": "active",
+          "status": "retired",
+          "retiredOn": "2026-12-17",
+          "movesTo": null,
+          "decidedBy": "Don Stevenson, PA-C",
+          "reason": "Testosterone is Texas only from 2026-12-17. KORB is closing its California office address, holds no California DEA registration, and prescribes no testosterone outside Texas.",
+          "opsAction": "Place no Empower order. A California patient asking for testosterone is not prescribed it and is offered other programs.",
           "only": ["CA"],
           "note": "Commercial testosterone for male TRT. California only, which is also Empower's whole footprint, so `only` is redundant here and stated anyway - it makes the Schedule III scope explicit rather than a side effect of the footprint happening to be one state.",
           "suppliesKit": true,
           "suppliesKitNote": "Empower ships the injection kit with the vial - alcohol pads, syringes and both needles, counted to the injections the prescription covers. Premier does not, so the Tebra pharmacy note differs by PHARMACY, not by state.",
           "sourcedFrom": "KORB_Mens_Health_Provider_Tool.html, 2026-09-16",
-          "inUse": "LIVE for California. Don confirmed 2026-09-19 that Empower is a yes rather than pending. The earlier note read 'test prescriptions submitted and approved; no live patient prescription yet', which described VOLUME and was taken as READINESS - routing and licensure were verified on 2026-09-16 and never changed.",
+          "inUse": "RETIRED 2026-12-17. Previously: LIVE for California. Don confirmed 2026-09-19 that Empower is a yes rather than pending. The earlier note read 'test prescriptions submitted and approved; no live patient prescription yet', which described VOLUME and was taken as READINESS - routing and licensure were verified on 2026-09-16 and never changed.",
           "verified": true,
           "verifiedBy": "Don Stevenson, PA-C",
           "verifiedOn": "2026-09-16",
@@ -909,11 +914,8 @@ var KORB_PHARMACIES = {
   pdmp: {
     TX: { name: "Texas Prescription Monitoring Program (PMP Aware)", short: "Texas PMP Aware",
           url: "https://texas.pmpaware.net/login", verified: true,
-          source: "Don, 2026-11-12. The system KORB uses daily." },
-    CA: { name: "CURES - Controlled Substance Utilization Review and Evaluation System", short: "California CURES",
-          url: "https://cures.doj.ca.gov/", verified: true,
-          source: "California Department of Justice. Don opened it 2026-11-12 and confirmed it lands on " +
-                  "the CURES login (cures.doj.ca.gov/login)." }
+          source: "Don, 2026-11-12. The system KORB uses daily." }
+    /* California CURES removed 2026-12-17: testosterone is Texas only. */
   },
 
   pdmpFor: function (abbr) { return this.pdmp[abbr] || null; },

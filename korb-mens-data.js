@@ -36,6 +36,12 @@
    to Texas. korb-pharmacies.js v1.6 gained `only` on a program so it can narrow
    a footprint rather than subtract 37 states from it by hand.
 
+   TEXAS ONLY FROM 2026-12-17 (Don). KORB is closing its California office
+   address, holds no California DEA registration, and prescribes no
+   testosterone outside Texas. Empower is retired in korb-pharmacies.js, so
+   hydrate() routes TRT to Texas (Premier) alone. The paragraph below is the
+   history of the two-state routing and is kept as a record.
+
    VERIFIED 2026-09-16, and CALIFORNIA UPGRADED 2026-09-19. Don confirmed the
    routing. Premier is in live use for Texas patients today. Empower is LIVE for
    California - Don confirmed 2026-09-19 that it is a yes rather than pending.
@@ -57,15 +63,22 @@
 var KORB_MENS = {
 
   meta: {
-    version: '1.9',
+    version: '1.10',
     created: '2026-09-16',
-    updated: '2026-11-16',
+    updated: '2026-12-17',
     owner: 'Director of Clinical Operations',
     extractedFrom: 'Provider_Reference/KORB_Mens_Health_Provider_Tool.html as at 2026-09-16',
     scope: 'Male testosterone replacement only. Female testosterone is a women\'s ' +
            'health question and belongs in korb-womens-data.js, not here.',
     entity: 'KORB Health Medical Texas PA',
     changelog: [
+      '2026-12-17 (v1.10): TESTOSTERONE IS TEXAS ONLY, DON PRESCRIBING. Don, ' +
+      '2026-12-17: the California office address is closing, KORB holds no ' +
+      'California DEA registration, and no testosterone is prescribed outside ' +
+      'Texas. Empower is retired in korb-pharmacies.js v1.22, so routing is ' +
+      '{ TX: premier } and the PMP list is Texas only. The California prescribers, ' +
+      'the Empower prescribing section and the CURES line are removed. Dose, ' +
+      'labs, safety and the Premier prescribing blocks are unchanged.',
       '2026-11-16 (v1.9): THE 300 ng/dL THRESHOLD. Don asked for it on the tool. The ' +
       'follow-up screen asks the morning total testosterone band (under 300, 300 to 400, ' +
       'over 400 ng/dL) and, under 300, how many low draws; the eligibility gates state ' +
@@ -274,6 +287,9 @@ var KORB_MENS = {
         'provider holds the DEA registration for Schedule III.',
       decidedBy: 'Don Stevenson, PA-C',
       decidedOn: '2026-09-19',
+      supersededOn: '2026-12-17',
+      supersededBy: 'Testosterone is Texas only, Don prescribing (Don, 2026-12-17). ' +
+        'California ended with the California office address and DEA; Empower is retired.',
       supersedes: {
         decidedOn: '2026-09-16',
         answer: 'Empower has accepted and approved test prescriptions for ' +
@@ -310,8 +326,8 @@ var KORB_MENS = {
     drug: 'Testosterone Cypionate 200mg per mL inj (commercial generic)',
     commercial: true,
     compounded: false,
-    dispensingNote: 'Dispensed BY a compounding pharmacy - Premier in TX, Empower ' +
-      'in CA - but the product itself is commercial. Those are different facts, and ' +
+    dispensingNote: 'Dispensed BY a compounding pharmacy - Premier, in Texas - ' +
+      'but the product itself is commercial. Those are different facts, and ' +
       'conflating them is what produced the original Compounded Drug Favorite entry ' +
       'on a commercial generic. Confirmed by Don 2026-09-16.',
     storage: 'Room temperature. Do NOT refrigerate at any point, including in ' +
@@ -651,7 +667,7 @@ var KORB_MENS = {
      Empty in source and filled by hydrate(). A typed fallback here would be a
      second copy of a pharmacy fact, and a stale one answers confidently. */
   states: {
-    /* COMPUTED AT LOAD. { TX: 'premier', CA: 'empower' } */
+    /* COMPUTED AT LOAD. { TX: 'premier' } since 2026-12-17. */
     routing: {},
     /* COMPUTED AT LOAD. Every state where any pharmacy can fill TRT. */
     offered: []
@@ -664,9 +680,10 @@ var KORB_MENS = {
      consistency on 2026-09-16 after seeing "Larisa or LaTonya" here against
      "Latanya" elsewhere. korb-licensing is the register; these are copied from
      korb-providers.js in that repo, not typed from memory. */
+  /* Texas only from 2026-12-17 (Don). California is gone: the California
+     office address is closing and KORB holds no California DEA registration. */
   prescribers: {
     TX: 'Don Stevenson, PA-C',
-    CA: 'Larisa Hammond, NP or LaTonya King, DNP',
     warning: 'Testosterone may only be prescribed in a state by the provider named ' +
              'for it. If that is not you, do not send the prescription. Route the ' +
              'patient to a provider registered in that state.'
@@ -1130,7 +1147,7 @@ var KORB_MENS = {
       'refill and lab dates for a specific patient and produces the same ' +
       'prescribing fields shown here; both read this data file, so they cannot ' +
       'disagree.',
-    pharmacyOrder: ['premier', 'empower'],
+    pharmacyOrder: ['premier'],
     sections: []   /* built below - see documentBuild() */
   },
 
@@ -1237,14 +1254,6 @@ var KORB_MENS = {
                'rather than factored - a provider copies a whole block into Tebra.']
       },
       {
-        id: 'rx-empower', heading: 'Prescribing - Empower Pharmacy',
-        render: 'trtPrescribing', pharmacy: 'empower',
-        warnBefore: T.fertility.standingWarning,
-        body: ['Empower ships the injection kit with the vial, so the pharmacy ' +
-               'instructions carry the supply counts. That is the only difference from ' +
-               'the Premier entries above.']
-      },
-      {
         id: 'labs', heading: 'Standard lab panel',
         render: 'table',
         columns: ['Test', 'Quest code'],
@@ -1313,10 +1322,8 @@ var KORB_MENS = {
                'applies are these.'],
         bullets: [
           T.scheduling.pdmpRule,
-          'Texas: ' + T.scheduling.pdmp.TX.name + '.',
-          'California: ' + T.scheduling.pdmp.CA.name + '. ' +
-            (T.scheduling.pdmp.CA.verified ? '' : 'CONFIRM the login link before the first ' +
-             'California prescription - it has not been opened from a KORB login.'),
+          'Texas: ' + T.scheduling.pdmp.TX.name + '. Testosterone is prescribed in ' +
+            'Texas only.',
           'The pharmacy can release the prescription written at this visit no earlier ' +
             'than the PMP last fill date plus the days supply.',
           'The next visit, the lab order and the next prescription count from the visit ' +

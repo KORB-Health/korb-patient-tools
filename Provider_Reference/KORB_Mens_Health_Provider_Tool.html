@@ -227,9 +227,8 @@ body{background:var(--cream);}
         <select id="state">
           <option value="">Select…</option>
           <option value="TX">Texas (TX)</option>
-          <option value="CA">California (CA)</option>
         </select>
-        <span class="hint">Sets the pharmacy</span>
+        <span class="hint">Testosterone is Texas only</span>
       </div>
       <div class="cg fu-only">
         <label for="dose">Weekly dose</label>
@@ -391,8 +390,8 @@ body{background:var(--cream);}
      They now come from korb-mens-data.js. ORDER MATTERS - korb-pharmacies.js
      must load first or the data file throws by name rather than answering
      from an empty footprint. -->
-<script src="../korb-pharmacies.js?v=3b55fb7a"></script>
-<script src="../korb-mens-data.js?v=87dca215"></script>
+<script src="../korb-pharmacies.js?v=a26556cd"></script>
+<script src="../korb-mens-data.js?v=941271b3"></script>
 <script>
 if (typeof KORB_MENS === "undefined" || typeof KORB_PHARMACIES === "undefined") {
   document.addEventListener("DOMContentLoaded", function () {
@@ -419,7 +418,8 @@ var STATE_NAME = KORB_PHARMACIES.stateNames;
 var PRESCRIBER = T.prescribers;
 
 /* Which pharmacy fills a state comes from the shared layer, not from here.
-   T.states.routing is { TX: "premier", CA: "empower" }, computed at load. */
+   T.states.routing is { TX: "premier" }, computed at load. Texas only from
+   2026-12-17 (Don): California ended with the California office and DEA. */
 function pharmFor(st){
   var key = T.states.routing[st];
   if (!key) return null;
@@ -570,7 +570,7 @@ els.forEach(function(id){ document.getElementById(id).addEventListener("change",
    korb-pharmacies.js pdmp. The patient's state is highlighted once picked. */
 (function(){
   var box = document.getElementById("pmpLinks"), PD = KORB_PHARMACIES.pdmp || {};
-  box.innerHTML = '<span class="lbl">Check the PMP:</span>' + ["TX","CA"].filter(function(s){ return PD[s]; })
+  box.innerHTML = '<span class="lbl">Check the PMP:</span>' + T.states.offered.filter(function(s){ return PD[s]; })
     .map(function(s){
       return '<a class="pmp-btn" data-st="'+s+'" href="'+PD[s].url+'" target="_blank" rel="noopener" title="'+PD[s].name+'">'
            + 'Open '+PD[s].short+(PD[s].verified ? '' : '<span class="unv">(link not yet confirmed)</span>')+'</a>';
@@ -776,7 +776,7 @@ function render(){
 
   /* STANDARD PRESCRIPTION, not a Compounded Drug Favorite.
      Testosterone cypionate 200 mg/mL is a COMMERCIAL product. It is dispensed by
-     a compounding pharmacy - Premier in TX, Empower in CA - and that is a
+     a compounding pharmacy - Premier, in Texas - and that is a
      different fact. Conflating the two is what gave this page a "Reason for
      Compounding" row on a commercial generic until 2026-09-16.
      So: the drug is SELECTED from the Tebra drop-down rather than pasted, there

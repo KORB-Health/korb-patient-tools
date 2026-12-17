@@ -883,7 +883,7 @@ var KORB_GLP1 = {
 
 
   meta: {
-    version: '2.48',
+    version: '2.49',
     created: '2026-08-06',
     lastUpdated: '2026-12-07',
     owner: 'Director of Clinical Operations',
@@ -903,6 +903,10 @@ var KORB_GLP1 = {
       'Zepbound_and_Oral_Wegovy'
     ],
     changelog: [
+      '2026-12-17 (v2.49): CALIFORNIA OFF THE BRAND MANUFACTURER-PROGRAM LIST (Don, 17 Dec). KORB is closing its '+
+      'California office address, so it no longer has a California practice address to give LillyDirect or NovoCare. '+
+      'brandRules.availableStates and practiceAddresses drop CA. A California patient can still have a brand-name '+
+      'GLP-1 sent to their own local pharmacy. No dose, price, code or compounded routing change.',
       '2026-12-10 (v2.48): DOTS 10 MG AND 20 MG AS A 30-DAY SUPPLY (Don, 10 Dec). premier_oral_sema gains '+
       '10 mg (30 days) and 20 mg (30 days), Oral Dot #30, one Dot daily, same directions as the 5 mg 30-day. '+
       'Both bill FITSemOrlFUL_30 ($199 in Nick\u2019s sheet, KORB Get Fit Oral Semaglutide 10mg/20mg MID/HIGH 30 Day); '+
@@ -2483,8 +2487,9 @@ var KORB_GLP1 = {
        639.2351), one renewing, and have been prescribing there; the
        licensing record had simply not caught up. AZ, IL and MO are left off
        because those leases have ended (Don, 2026-10-02). NJ and NY have
-       ended too. */
-    availableStates: ['TX', 'CA', 'AL', 'WI', 'NV'],
+       ended too. CA removed 2026-12-17: the California office address is
+       closing (Don). */
+    availableStates: ['TX', 'AL', 'WI', 'NV'],
     availableStatesNote:
       'Brand-name GLP-1 through the manufacturer programs is only available in states ' +
       'where KORB has a practice address for LillyDirect or NovoCare. ' +
@@ -2495,7 +2500,6 @@ var KORB_GLP1 = {
       'state. Give the address for the state the patient lives in.',
     practiceAddresses: {
       TX: { address: '6801 N Capital of Texas Hwy, Suite 100, Austin, TX 78731' },
-      CA: { address: '1750 Howe Avenue, Suite 300, Sacramento, CA 95825' },
       AL: { address: '445 Dexter Avenue, Suite 4050, Montgomery, AL 36104' },
       WI: { address: '11 Scott St, 1st Floor, Wausau, WI 54403' },
       NV: { address: '9805 Double R Blvd, Suite 300, Reno, NV 89521' }
