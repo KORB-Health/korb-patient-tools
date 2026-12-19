@@ -128,11 +128,11 @@ var KORB_WOMENS = {
       "tool:womens": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-27",
-        "fingerprint": "fp-4112c4d3-91047",
-        "covers": "51 states, 46 prescribing blocks",
+        "date": "2026-12-19",
+        "fingerprint": "fp-a8c46b89-90131",
+        "covers": "51 states, 44 prescribing blocks",
         "attests": "Reviewed this tool as rendered - the states it covers, the pharmacies and products it offers for each of them, what it blocks and where, and the Tebra prescribing blocks it produces - and approve it for use by the provider team.",
-        "note": "Re-signed 2026-11-27 on Don's instruction in chat (\"re-sign the Women's Health Provider Tool\"). One change since the 2026-11-21 signature: 3b2a4d5 (11/27), Arkansas Women's Health is the patient's own pharmacy only, for commercial products; Belmar no longer offered in Arkansas (states.localOnly). Belmar 10 states to 9.",
+        "note": "Re-signed 2026-12-19 on Don's instruction in chat (\"reviewed, re-sign all six\") after reviewing the live page. Went stale on 2026-12-17 (korb-patient-tools 9b7402e): testosterone is Texas only, Don prescribing; California and Empower removed.",
         "superseded": {
           "signedBy": "Donald Stevenson, PA-C",
           "role": "Director of Clinical Operations and Lead Provider",

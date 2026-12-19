@@ -191,10 +191,10 @@ var KORB_MENS = {
       "mens:mens": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-09-16",
-        "dataVersion": "1.4",
-        "fingerprint": "fp-cf8e8b4e-39860",
-        "blocks": 18,
+        "date": "2026-12-19",
+        "dataVersion": "1.10",
+        "fingerprint": "fp-9fbe2a3a-19931",
+        "blocks": 9,
         "attests": "Reviewed the prescribing blocks on this document as rendered - drug formulation, Tebra favorite name, quantity, unit, refill, days supply, patient instructions, pharmacy instructions and the charge codes - and approve them for use in prescribing."
       }
     }
@@ -210,11 +210,11 @@ var KORB_MENS = {
       "tool:mens": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-21",
-        "fingerprint": "fp-7346640d-18002",
-        "covers": "2 states, 18 prescribing blocks",
+        "date": "2026-12-19",
+        "fingerprint": "fp-c8d9f77f-13567",
+        "covers": "1 states, 9 prescribing blocks",
         "attests": "Reviewed this tool as rendered - the states it covers, the pharmacies and products it offers for each of them, what it blocks and where, and the Tebra prescribing blocks it produces - and approve it for use by the provider team.",
-        "note": "Re-signed 2026-11-21 on Don's instruction in chat (\"Re-sign the Men's Health Provider Tool\"). Bisected before signing: the 2026-10-21 signature held through 1b9fe95 and went stale at 2636643 (2026-11-16, korb-mens-data v1.9), the 300 ng/dL total testosterone threshold: the follow-up screen asks the morning band (under 300, then how many low draws, one with documented symptoms being provider discretion per SOP 1.1; 300 to 400, add free T and SHBG first; over 400, look for other causes), with matching eligibility gates. The same commit made the probe press every choice answer, so this signature covers the flag wording of every answer on the screen. The fingerprint now equals the one at 2636643: nothing else has moved. Tebra blocks (18) and TX/CA routing unchanged. Scheduling dates remain outside the probe.",
+        "note": "Re-signed 2026-12-19 on Don's instruction in chat (\"reviewed, re-sign all six\") after reviewing the live page. Went stale on 2026-12-17 (korb-patient-tools 9b7402e): testosterone is Texas only, Don prescribing; California and Empower removed.",
         "superseded": {
           "signedBy": "Donald Stevenson, PA-C",
           "role": "Director of Clinical Operations and Lead Provider",

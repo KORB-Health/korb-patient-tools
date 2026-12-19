@@ -261,11 +261,11 @@ var KORB_PATIENT_ED = {
       "page:menshealth_program_overview": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-11-25",
-        "fingerprint": "fp-daced0f3-3610",
-        "covers": "3382 characters, 6 headings",
+        "date": "2026-12-19",
+        "fingerprint": "fp-4e5eedbd-3580",
+        "covers": "3352 characters, 6 headings",
         "attests": "Reviewed this patient page as rendered and approve it for release to patients.",
-        "note": "Re-signed 2026-11-25 on Don's instruction in chat (\"Sign all 38\") after a sentence-level review of every change since his last signature, each before-render verified against the signed fingerprint: the 2026-11-21 contact block (\"Questions? Contact KORB\", four rows, emergency line), \"our Care Team\" in place of \"KORB Operations\", the Men's Health overview no longer naming Functional Health & Longevity, \"Patient Portal\" capitalised on the Sexual Health handout, and on the injectable GLP-1 medication pages the vial check box of 2026-11-25 (ee82a16).",
+        "note": "Re-signed 2026-12-19 on Don's instruction in chat (\"reviewed, re-sign all six\") after reviewing the live page. Went stale on 2026-12-17 (korb-patient-tools 9b7402e): testosterone is Texas only, Don prescribing; California and Empower removed.",
         "superseded": {
           "signedBy": "Donald Stevenson, PA-C",
           "role": "Director of Clinical Operations and Lead Provider",
@@ -450,11 +450,11 @@ var KORB_PATIENT_ED = {
       "page:womenshealth_program_overview": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-12-09",
-        "fingerprint": "fp-78d6cee6-4479",
-        "covers": "4184 characters, 9 headings",
+        "date": "2026-12-19",
+        "fingerprint": "fp-1e85bb96-4449",
+        "covers": "4154 characters, 9 headings",
         "attests": "Reviewed this patient page as rendered and approve it for release to patients.",
-        "note": "Re-signed 2026-12-09 on Don's instruction in chat (\"sign both\") after he was given the changed lines and the live links. One change since his last signature: the KORB Electric nitrate warning no longer says sildenafil is \"the same active as Viagra\" (patient-tools 0e0f94b). The compounding policy, POL-COMPOUND v1.1, lists that phrase under Do not say. Fingerprint from node artifact-signoff.js --sign page:womenshealth_program_overview.",
+        "note": "Re-signed 2026-12-19 on Don's instruction in chat (\"reviewed, re-sign all six\") after reviewing the live page. Went stale on 2026-12-17 (korb-patient-tools 9b7402e): testosterone is Texas only, Don prescribing; California and Empower removed.",
         "superseded": {
           "signedBy": "Donald Stevenson, PA-C",
           "role": "Director of Clinical Operations and Lead Provider",
@@ -881,11 +881,11 @@ var KORB_PATIENT_ED = {
       "handout:hormonetherapy": {
         "signedBy": "Donald Stevenson, PA-C",
         "role": "Director of Clinical Operations and Lead Provider",
-        "date": "2026-12-15",
-        "fingerprint": "fp-e1fa6c78-13918",
-        "covers": "13369 characters, 19 headings",
+        "date": "2026-12-19",
+        "fingerprint": "fp-27d9611d-13903",
+        "covers": "13354 characters, 19 headings",
         "attests": "Reviewed this patient handout as rendered - the clinical content, the dosing and administration guidance, the storage and travel instructions, the side effect and safety sections and the instructions on when to make contact - and approve it for release to patients.",
-        "note": "Re-signed on Don's instruction in chat (\"sign the Hormone Therapy Guide\"), after the patch change went live on Pages (commit 655c8ec) and Don was given the live link to re-read. What moved since the 2026-11-25 signature: step 2 adds \"with no lotion or oil\"; the falls-off callout now says reattach the same patch first, tape the edges only, a new patch only if it won't stay on, keep the usual change day, and call the Care Team after a replacement. Don's 2026-11-27 ruling from the estradiol patch labels, matching the Women's Health Day 30 journey email.",
+        "note": "Re-signed 2026-12-19 on Don's instruction in chat (\"reviewed, re-sign all six\") after reviewing the live page. Went stale on 2026-12-17 (korb-patient-tools 9b7402e): testosterone is Texas only, Don prescribing; California and Empower removed.",
         "superseded": {
           "signedBy": "Donald Stevenson, PA-C",
           "role": "Director of Clinical Operations and Lead Provider",
